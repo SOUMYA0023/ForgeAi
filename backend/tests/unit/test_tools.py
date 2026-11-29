@@ -72,6 +72,8 @@ async def test_csv_lookup_accepts_small_model_argument_shapes():
         {"column": "code", "value": "B-2"},
         {"code": "B-2"},
         {"filter": {"code": "B-2"}, "limit": "5"},
+        {"filters": [{"column": "code", "value": "B-2"}], "columns": "['name', 'price']"},
+        {"filters": [{"column": "code", "value": "B-2"}], "columns": ["['name'", "'price']", "colour"]},
     ):
         r = await REGISTRY["csv_lookup"].execute(args, ctx)
         assert r.ok and r.output["rows"][0]["name"] == "Nut", (args, r.error)

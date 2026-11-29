@@ -43,7 +43,11 @@ def normalize_args(raw) -> dict:
             out[k] = a[k]
     cols = a.get("columns")
     if isinstance(cols, str):
-        cols = [c.strip() for c in cols.split(",") if c.strip()]
+        cols = cols.split(",")
+    if isinstance(cols, list):
+        # '["unit_price", "currency"]' arrives as one string or as fragments with brackets and quotes
+        cols = [str(c).strip().strip("[]'\" ").strip() for c in cols]
+        cols = [c for c in cols if c]
     if cols:
         out["columns"] = cols
     if a.get("limit") not in (None, ""):
@@ -127,7 +131,14 @@ def run_query(table: CsvTable, args: dict) -> dict:
                     where.append(f"lower(trim({col})) {op} ?")
                     params.append(str(val).lower().strip())
 
-        out_cols = [_resolve_column(table, c) for c in args.get("columns") or []] or table.header
+        # Unknown output columns are ignored (all columns returned) rather than failing the lookup
+        out_cols = []
+        for c in args.get("columns") or []:
+            try:
+                out_cols.append(_resolve_column(table, c))
+            except ToolError:
+                continue
+        out_cols = list(dict.fromkeys(out_cols)) or table.header
         select_sql = ", ".join(_quote_ident(c) for c in out_cols) + ", __row"
         sql = f"SELECT {select_sql} FROM t"
         if where:
