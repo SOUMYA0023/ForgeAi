@@ -1,0 +1,53 @@
+{
+  "build_id": "badbdfcc107742f0bc3fc57ed5a4ce86",
+  "serial": "WO-0010",
+  "status": "completed",
+  "readiness": "not_ready",
+  "final_score": 0.6364,
+  "unattended": true,
+  "models": {
+    "agent_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b",
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_provider": "openai",
+    "judge_base_url": "http://localhost:11434/v1"
+  },
+  "budget": {},
+  "created_at": "2026-11-29T16:29:10.244831+00:00",
+  "started_at": "2026-11-29T16:29:10.275994+00:00",
+  "finished_at": "2026-11-29T16:49:33.455378+00:00",
+  "error": null,
+  "notes": [
+    "Run 3. Run 1 (8/22) and run 2 (10/17, eval set below 20) are kept in _previous_runs. Fixes between runs were factory-wide (judge calibration control, short-answer fact rule, two-family unanswerability check with quote relevance, false-premise subject check, groundability verdicts decided by code from verified quotes plus retrieval evidence, key facts must answer their question, capabilities must trace to the brief, tool arguments normalised, calibration perturbation fixed); nothing was tuned to this fixture."
+  ],
+  "budget_final": {
+    "calls": 212,
+    "tokens": 158681,
+    "minutes": 20.39,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "brief_sha": "a29d88bd86cd921c",
+  "documents": [
+    {
+      "id": "2689230cf3e94787835aa926a8b3c602",
+      "filename": "account_and_password_runbook.md",
+      "sha256": "e8719da4fe6717ba1b52a8c4d802fc50a2fe19675b18142213c573901d509065"
+    },
+    {
+      "id": "f9a66b0936f54e12826aa3bb57af82fe",
+      "filename": "hardware_and_incident_runbook.md",
+      "sha256": "55fbd1946b19b8f94263577978e5641f22d53bd09c8683856edf12509ad42f8e"
+    },
+    {
+      "id": "68ab12c37cc54470ac8804a818c600c5",
+      "filename": "vpn_and_remote_access_runbook.md",
+      "sha256": "85477b5f6021ebecfd94dfafc1a7dcac4c504641af28271c348a57da474e5b39"
+    }
+  ],
+  "agent_id": "0eb27420fa6e4c799d95c7ac0897b3ac",
+  "agent_current_version": 3,
+  "is_demo": false
+}

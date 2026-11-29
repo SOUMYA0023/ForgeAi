@@ -1,0 +1,58 @@
+{
+  "mode": "unattended",
+  "dropped": [
+    {
+      "reason": "model marked it as answered by the brief",
+      "question": "Who is the assistant talking to?"
+    }
+  ],
+  "answered": 0,
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "Should the assistant provide step-by-step instructions for employees to report security incidents, or only direct them to contact the right person?",
+      "effective": "Direct them to contact the right person.",
+      "why_it_matters": "Decides how much guidance is needed for security incidents.",
+      "default_assumption": "Direct them to contact the right person."
+    },
+    {
+      "id": "Q2",
+      "topic": "scope",
+      "answer": null,
+      "assumed": true,
+      "question": "What is the assistant's role in handling security incidents?",
+      "effective": "Direct them to contact the right person.",
+      "why_it_matters": "Determines the scope of the assistant's knowledge.",
+      "default_assumption": "Direct them to contact the right person."
+    },
+    {
+      "id": "Q3",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "Should the assistant provide general advice on password security or only refer to the password runbook?",
+      "effective": "Only refer to the password runbook.",
+      "why_it_matters": "Decides whether the assistant is too helpful or not.",
+      "default_assumption": "Only refer to the password runbook."
+    },
+    {
+      "id": "Q4",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "How should the assistant handle requests for new laptops?",
+      "effective": "Direct them to contact the right person.",
+      "why_it_matters": "Decides how much guidance is needed for hardware requests.",
+      "default_assumption": "Direct them to contact the right person."
+    }
+  ],
+  "assumptions": [
+    "Should the assistant provide step-by-step instructions for employees to report security incidents, or only direct them to contact the right person? -> assumed: Direct them to contact the right person.",
+    "What is the assistant's role in handling security incidents? -> assumed: Direct them to contact the right person.",
+    "Should the assistant provide general advice on password security or only refer to the password runbook? -> assumed: Only refer to the password runbook.",
+    "How should the assistant handle requests for new laptops? -> assumed: Direct them to contact the right person."
+  ]
+}

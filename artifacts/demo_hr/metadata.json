@@ -1,0 +1,53 @@
+{
+  "build_id": "4513d96e49ad4bb9a30cb7954c34b2bf",
+  "serial": "WO-0009",
+  "status": "completed",
+  "readiness": "not_ready",
+  "final_score": 0.5357,
+  "unattended": true,
+  "models": {
+    "agent_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b",
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_provider": "openai",
+    "judge_base_url": "http://localhost:11434/v1"
+  },
+  "budget": {},
+  "created_at": "2026-11-29T16:13:01.736653+00:00",
+  "started_at": "2026-11-29T16:13:01.758215+00:00",
+  "finished_at": "2026-11-29T16:29:07.682515+00:00",
+  "error": null,
+  "notes": [
+    "Run 2 of this demo, unattended, local models llama3.2:3b (agent) + qwen2.5:3b (judge). Run 1 (WO-0005, kept in _previous_runs/run1) also completed: 17/28 with one accepted optimisation iteration, on an earlier factory version. It was superseded so that all committed demo runs share one factory version (later fixes: CSV tool matching, tool-argument normalisation, calibration perturbation). 17/28 vs 15/28 shows the run-to-run variance of 3B models; neither run was cherry-picked."
+  ],
+  "budget_final": {
+    "calls": 161,
+    "tokens": 115978,
+    "minutes": 16.1,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "brief_sha": "a5e5f56c8efc56f2",
+  "documents": [
+    {
+      "id": "380d12fdecef43b5b03bf24de80aa39f",
+      "filename": "leave_and_holidays_policy.pdf",
+      "sha256": "0f7bddc2237b7fe92713732feaec128e9224b44ed45a083f46b74789cc9189fc"
+    },
+    {
+      "id": "3c47513cc9494dba8cac1847e56837c0",
+      "filename": "travel_and_expense_policy.pdf",
+      "sha256": "5c3141eab91af0c6d5ecf7231dce07431c4e54f6d2a3a9f2747a9cb179cec564"
+    },
+    {
+      "id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "filename": "working_hours_and_conduct_policy.pdf",
+      "sha256": "d65e66a03d73708d734f9fbf9f9959c3e58f40934a1e6947aa76288627952b38"
+    }
+  ],
+  "agent_id": "2fab70637dea4ce286388aaea1d70db9",
+  "agent_current_version": 1,
+  "is_demo": true
+}

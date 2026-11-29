@@ -1,0 +1,34 @@
+{
+  "rejected": [
+    {
+      "name": "csv_lookup",
+      "reason": "not proposed: no requirement needs it",
+      "proposed_by": null,
+      "justification": null
+    },
+    {
+      "name": "calculator",
+      "reason": "not proposed: no requirement needs it",
+      "proposed_by": null,
+      "justification": null
+    },
+    {
+      "name": "weather",
+      "reason": "not proposed: no requirement needs it",
+      "proposed_by": null,
+      "justification": null
+    },
+    {
+      "name": "current_datetime",
+      "reason": "not proposed: no requirement needs it",
+      "proposed_by": null,
+      "justification": null
+    }
+  ],
+  "selected": [],
+  "generation": {
+    "fallback": false,
+    "repaired": false
+  },
+  "model_proposals": []
+}

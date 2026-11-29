@@ -59,6 +59,15 @@ export default function BuildPage() {
   const stations = stationStates(b?.stages);
   const stageStatus = new Map((b?.stages || []).map((s) => [s.name, s.status]));
 
+  // Deep links: /builds/WO-0005#evaluation opens that tab
+  useEffect(() => {
+    const h = window.location.hash.replace("#", "");
+    if (TABS.some((t) => t.key === h)) {
+      userPicked.current = true;
+      setTab(h);
+    }
+  }, []);
+
   // Follow the line: switch to the tab of the furthest reached stage unless the user picked one
   useEffect(() => {
     if (!b || userPicked.current) return;

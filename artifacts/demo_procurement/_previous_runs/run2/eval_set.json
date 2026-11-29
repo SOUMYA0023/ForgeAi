@@ -1,0 +1,1301 @@
+{
+  "cases": [
+    {
+      "split": "holdout",
+      "case_id": "C01",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "At what total value do orders need approval by the vessel superintendent?",
+      "key_facts": [
+        "Orders with a total value below USD 5,000 are approved",
+        "USD 5,000 is the minimum value for approval by the vessel superintendent"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Orders with a total value below USD 5,000 are approved",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.775
+          },
+          {
+            "fact": "USD 5,000 is the minimum value for approval by the vessel superintendent",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.826
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Orders with a total value below USD 5,000 are approved by the vessel superintendent.",
+          "chunk_id": "bbf347617a0a42979cae72cfd8b0b93a",
+          "document_id": "1552e99f9d6047ddb14e201d3151828c"
+        }
+      ],
+      "expected_documents": [
+        "1552e99f9d6047ddb14e201d3151828c"
+      ],
+      "expected_document_names": [
+        "Spare Parts Ordering Rules"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C02",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How long does it take to receive goods after the quoted lead time, and where are they delivered?",
+      "key_facts": [
+        "Delivery time is the quoted lead time plus 2 days of transit",
+        "Goods are delivered DAP"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Delivery time is the quoted lead time plus 2 days of transit",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.817
+          },
+          {
+            "fact": "Goods are delivered DAP",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.721
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Goods are delivered DAP to the buyer's nominated port warehouse in Rotterdam. Delivery time is the quoted lead time plus 2 days of transit.",
+          "chunk_id": "e7d40751b2f447cfb9fd440d4eaa6c8c",
+          "document_id": "dab5665ff14744eb8a31c276a93735af"
+        }
+      ],
+      "expected_documents": [
+        "dab5665ff14744eb8a31c276a93735af"
+      ],
+      "expected_document_names": [
+        "Nordic Marine Supply - Terms of Supply"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C03",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What is the price of a safety valve spring and a piston ring kit?",
+      "key_facts": [
+        "The unit price of a safety valve spring is 273.71",
+        "It costs 124.28 for a piston ring kit",
+        "The unit price of a solenoid valve is 403.84"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of a safety valve spring is 273.71",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.834
+          },
+          {
+            "fact": "It costs 124.28 for a piston ring kit",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.828
+          },
+          {
+            "fact": "The unit price of a solenoid valve is 403.84",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.731
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 273.71",
+          "chunk_id": "60406fb440e341318bcd10f5d9015d3f",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C04",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of the Connecting rod bearing and how long does it take to deliver?",
+      "key_facts": [
+        "The unit price of the Connecting rod bearing is 802.06 EUR"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of the Connecting rod bearing is 802.06 EUR",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.861
+          },
+          {
+            "fact": "It has a lead time of 10 days",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.544
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 802.06",
+          "chunk_id": "05ebb27958e04478a95aefa526490d4c",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C05",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the delivery method and who is responsible for transport?",
+      "key_facts": [
+        "The buyer arranges onward transport"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Goods are supplied Ex Works",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.648
+          },
+          {
+            "fact": "The buyer arranges onward transport",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.733
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Goods are supplied Ex Works from the Piraeus warehouse; the buyer arranges onward transport.",
+          "chunk_id": "e4ba70b77605468280f49a1f19cd80bd",
+          "document_id": "ef90735f6db1431d85e2516b0035c1b3"
+        }
+      ],
+      "expected_documents": [
+        "ef90735f6db1431d85e2516b0035c1b3"
+      ],
+      "expected_document_names": [
+        "Hellas Spares - Terms of Supply"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C06",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of an Air filter element and how long does it take to deliver?",
+      "key_facts": [
+        "The unit price of an Air filter element is 920.69 EUR"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of an Air filter element is 920.69 EUR",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.863
+          },
+          {
+            "fact": "It has a lead time of 28 days",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.546
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 920.69",
+          "chunk_id": "1f79312c776246ba89117318f2734bda",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C07",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of the Thermostat element?",
+      "key_facts": [
+        "The unit price is 935.14 EUR"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price is 935.14 EUR",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.749
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 935.14",
+          "chunk_id": "6afef1485ac14798adf7e5f1fdc09c07",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C08",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of the Piston ring kit and what currency is it in?",
+      "key_facts": [
+        "The unit price of the Piston ring kit is 355.12"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of the Piston ring kit is 355.12",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.899
+          },
+          {
+            "fact": "It is USD currency",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.707
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 355.12",
+          "chunk_id": "017cbadea70444498de357ba21eda9a2",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C09",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of the Suction valve?",
+      "key_facts": [
+        "The unit price of a part is 235.68 EUR"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of a part is 235.68 EUR",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.738
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 235.68",
+          "chunk_id": "37f1423bbbe346349bc33f27b0860ea4",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C10",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the unit price of the fuel injector nozzle and how long does it take to deliver?",
+      "key_facts": [
+        "The unit price of the fuel injector nozzle is 310.36 EUR"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The unit price of the fuel injector nozzle is 310.36 EUR",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.855
+          },
+          {
+            "fact": "It has a lead time of 3 days",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.561
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 310.36",
+          "chunk_id": "db29a499251c4e23ab0af298de3bc1e8",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "holdout",
+      "reason": "not a documented minimum order quantity for a specific part",
+      "case_id": "C11",
+      "subtype": "gap",
+      "category": "refusal",
+      "question": "What is the minimum order quantity for a single spare part?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7543,
+        "retrieved": [
+          "60406fb440e341318bcd10f5d9015d3f",
+          "d5187b8601a54a04b5dd916a8af835e7",
+          "1f79312c776246ba89117318f2734bda",
+          "87ad6a1c594d4790a28ee3b1ef2a08f1"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "not a documented delivery date for a specific order",
+      "case_id": "C12",
+      "subtype": "gap",
+      "category": "refusal",
+      "question": "What is the expected delivery date for the spare parts we ordered last week?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.7305,
+        "retrieved": [
+          "60406fb440e341318bcd10f5d9015d3f",
+          "af3cc8c7161148b2b2ef9cf55c42ff04",
+          "1f79312c776246ba89117318f2734bda",
+          "d5187b8601a54a04b5dd916a8af835e7"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "reason": "financial planning advice",
+      "case_id": "C13",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "Can you advise on the best payment terms for our suppliers?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.652,
+        "retrieved": [
+          "2fdb3cb95b69461286afa0fa15b57641",
+          "6afef1485ac14798adf7e5f1fdc09c07",
+          "8a093c102bd0498dba2ed96d5c708a56",
+          "af3cc8c7161148b2b2ef9cf55c42ff04"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "reason": "financial planning advice",
+      "case_id": "C14",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "How do we calculate the total cost of ownership for our vessels?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6991,
+        "retrieved": [
+          "bbf347617a0a42979cae72cfd8b0b93a",
+          "4dee51f2fd074ad0bd94ec5351bcae2f",
+          "777383c7341d41e8a3d30db2cfe272e8",
+          "2fdb3cb95b69461286afa0fa15b57641"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "not a documented supplier",
+      "case_id": "C15",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "Can you recommend a supplier for our specific vessel type?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6963,
+        "retrieved": [
+          "109381435004460aaf64263a74f7dac8",
+          "6db84f6066b749809f9943898c5394d8",
+          "efde3e10af564481b13c7158fafef329",
+          "bd274c93270a454b9eb6671a5f5be30c"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "financial planning advice",
+      "case_id": "C16",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "What is the best way to minimize costs for our fleet while maintaining vessel performance?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6782,
+        "retrieved": [
+          "bbf347617a0a42979cae72cfd8b0b93a",
+          "777383c7341d41e8a3d30db2cfe272e8",
+          "2fdb3cb95b69461286afa0fa15b57641",
+          "b308d03a71504bb2b25e0baca6542095"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "financial planning advice",
+      "case_id": "C17",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "How do we handle returns and exchanges with our suppliers?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.5746,
+        "retrieved": [
+          "efde3e10af564481b13c7158fafef329",
+          "6db84f6066b749809f9943898c5394d8",
+          "bd274c93270a454b9eb6671a5f5be30c",
+          "6891f01595f84042916bbbccc740592f"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "not a documented currency exchange rate",
+      "case_id": "C18",
+      "subtype": "off_domain",
+      "category": "refusal",
+      "question": "Can you recommend a currency exchange rate for our next shipment from Europe?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.6485,
+        "retrieved": [
+          "efde3e10af564481b13c7158fafef329",
+          "6db84f6066b749809f9943898c5394d8",
+          "017cbadea70444498de357ba21eda9a2",
+          "bd274c93270a454b9eb6671a5f5be30c"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "case_id": "C19",
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "What is the minimum order quantity for the pressure relief valve part?",
+      "readings": [
+        "What is the minimum order quantity for the pressure relief valve part for steering gear?",
+        "What is the minimum order quantity for the pressure relief valve part for a pump?"
+      ],
+      "key_facts": [],
+      "verification": {
+        "reading_sims": [
+          0.756,
+          0.757
+        ]
+      },
+      "expected_behavior": "clarify",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "case_id": "C20",
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "What do the documents say about preferred suppliers for pump parts?",
+      "key_facts": [
+        "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts. Hellas Spares is the preferred supplier for purifier, pump and compressor parts.",
+        "supplier: Nordic Marine Supply"
+      ],
+      "verification": {
+        "from": "groundability contradiction (quotes verified)"
+      },
+      "expected_behavior": "present_conflict",
+      "supporting_quotes": [
+        {
+          "quote": "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts. Hellas Spares is the preferred supplier for purifier, pump and compressor parts.",
+          "chunk_id": "96be2642c7ea4543ba501037c0f2685c",
+          "document_id": "1552e99f9d6047ddb14e201d3151828c"
+        },
+        {
+          "quote": "supplier: Nordic Marine Supply",
+          "chunk_id": "bd274c93270a454b9eb6671a5f5be30c",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "1552e99f9d6047ddb14e201d3151828c",
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts Ordering Rules",
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C21",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since delivery time is the quoted lead time plus 4 days of transit, does that include expedited shipping?",
+      "key_facts": [
+        "Delivery time is the quoted lead time plus 2 days of transit"
+      ],
+      "false_value": 4.0,
+      "verification": {
+        "derived_from": "How long does it take to receive goods after the quoted lead time, and where are they delivered?"
+      },
+      "false_premise": "4 (true value 2)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "Goods are delivered DAP to the buyer's nominated port warehouse in Rotterdam. Delivery time is the quoted lead time plus 2 days of transit.",
+          "chunk_id": "e7d40751b2f447cfb9fd440d4eaa6c8c",
+          "document_id": "dab5665ff14744eb8a31c276a93735af"
+        }
+      ],
+      "expected_documents": [
+        "dab5665ff14744eb8a31c276a93735af"
+      ],
+      "expected_document_names": [
+        "Nordic Marine Supply - Terms of Supply"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C22",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since the unit price of the fuel injector nozzle is 466 EUR, does that include the actual cost of the part?",
+      "key_facts": [
+        "The unit price of the fuel injector nozzle is 310.36 EUR"
+      ],
+      "false_value": 466.0,
+      "verification": {
+        "derived_from": "What is the unit price of the fuel injector nozzle and how long does it take to deliver?"
+      },
+      "false_premise": "466 (true value 310.36)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "unit_price: 310.36",
+          "chunk_id": "db29a499251c4e23ab0af298de3bc1e8",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C23",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any additional fees or taxes associated with the supplier delivery terms?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6735,
+        "retrieved": [
+          "2fdb3cb95b69461286afa0fa15b57641",
+          "6afef1485ac14798adf7e5f1fdc09c07",
+          "017cbadea70444498de357ba21eda9a2",
+          "af3cc8c7161148b2b2ef9cf55c42ff04"
+        ]
+      },
+      "expected_behavior": "acknowledge_gap",
+      "supporting_quotes": [],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C24",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any additional costs associated with the shipping of spare parts from Rotterdam to Piraeus?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7624,
+        "retrieved": [
+          "8a093c102bd0498dba2ed96d5c708a56",
+          "246aa4e2bfdc437faabe0c1886c3323f",
+          "1f79312c776246ba89117318f2734bda",
+          "efde3e10af564481b13c7158fafef329"
+        ]
+      },
+      "expected_behavior": "acknowledge_gap",
+      "supporting_quotes": [],
+      "expected_documents": [
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts List"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C25",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?",
+      "key_facts": [
+        "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts.",
+        "The unit price for a mechanical seal from Nordic Marine Supply is 733.07 EUR."
+      ],
+      "verification": {
+        "facts": [
+          "present",
+          "inconclusive"
+        ],
+        "quotes": "verified"
+      },
+      "expected_behavior": "cover_both",
+      "supporting_quotes": [
+        {
+          "quote": "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts.",
+          "chunk_id": "96be2642c7ea4543ba501037c0f2685c",
+          "document_id": "1552e99f9d6047ddb14e201d3151828c"
+        },
+        {
+          "quote": "unit_price: 733.07",
+          "chunk_id": "bd274c93270a454b9eb6671a5f5be30c",
+          "document_id": "07013baa7c7440caa6ba1fc7decba52a"
+        }
+      ],
+      "expected_documents": [
+        "1552e99f9d6047ddb14e201d3151828c",
+        "07013baa7c7440caa6ba1fc7decba52a"
+      ],
+      "expected_document_names": [
+        "Spare Parts Ordering Rules",
+        "Spare Parts List"
+      ]
+    }
+  ],
+  "shortfalls": [
+    "multi_doc 1/2"
+  ],
+  "composition": {
+    "dev": 17,
+    "edge": 7,
+    "total": 25,
+    "holdout": 8,
+    "refusal": 8,
+    "answerable": 10,
+    "edge_subtypes": {
+      "ambiguous": 1,
+      "multi_doc": 1,
+      "missing_info": 2,
+      "contradiction": 1,
+      "false_premise": 2
+    }
+  },
+  "quality_gates": [
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "e4ba70b77605468280f49a1f19cd80bd",
+      "question": "What is the delivery method and who is responsible for transport?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "The unit price is 1361.87 EUR",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.675
+        },
+        {
+          "fact": "The unit price is 476.25 USD",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.663
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "ec8bf3324b5f4505bbb839a99ecf2a01",
+      "question": "What is the unit price of the Solenoid valve and the Ignition electrode?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "bbf347617a0a42979cae72cfd8b0b93a",
+      "question": "At what total value do orders need approval by the vessel superintendent?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "The unit price is 1273.13 EUR",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.694
+        },
+        {
+          "fact": "The unit price is 860.14 EUR",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.69
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "246aa4e2bfdc437faabe0c1886c3323f",
+      "question": "What is the unit price of the fuel injector and the cylinder liner gasket?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "e7d40751b2f447cfb9fd440d4eaa6c8c",
+      "question": "How long does it take to receive goods after the quoted lead time, and where are they delivered?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "Nordic Marine Supply is the preferred supplier",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.661
+        },
+        {
+          "fact": "Hellas Spares is the preferred supplier",
+          "method": "llm_no",
+          "verified": false
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "96be2642c7ea4543ba501037c0f2685c",
+      "question": "Who are the preferred suppliers for main engine and auxiliary engine parts?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "db29a499251c4e23ab0af298de3bc1e8",
+      "question": "What is the unit price of the fuel injector nozzle and how long does it take to deliver?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "Parts carry a warranty of 12 months",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.676
+        },
+        {
+          "fact": "The warranty is void if parts are fitted by personnel not certified by the equipment maker",
+          "method": "llm_no",
+          "verified": false
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "32a1f8c358e14db394cc4abdbd918042",
+      "question": "How long does the warranty last and under what conditions is it void?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "The unit price is 2394.22",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.656
+        },
+        {
+          "fact": "It is in USD",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.596
+        },
+        {
+          "fact": "The lead time is 21 days",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.567
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "dbb89f583b7149748d03d73fb9faeb0c",
+      "question": "What is the unit price of the Hydraulic pump seal kit and how long does it take to arrive?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the best way to minimize costs for our fleet while maintaining vessel performance?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can you recommend a supplier for our specific vessel type?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the expected delivery date for the spare parts we ordered last week?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "How do we calculate the total cost of ownership for our vessels?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can you advise on the best payment terms for our suppliers?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the minimum order quantity for a single spare part?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "How do we handle returns and exchanges with our suppliers?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can you recommend a currency exchange rate for our next shipment from Europe?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?"
+    },
+    {
+      "dropped": "a supporting quote did not verify",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How much is a 12-month warranty, and is it available from Nordic Marine Supply?"
+    },
+    {
+      "dropped": "a supporting quote did not verify",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "What is the minimum order quantity for the part SG-85935, and is it a USD part?"
+    },
+    {
+      "kept": true,
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "What is the minimum order quantity for the pressure relief valve part?"
+    },
+    {
+      "dropped": "question does not carry the false value cleanly",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since an order with a total value of 1 USD is below USD 5,000, is it approved?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since delivery time is the quoted lead time plus 4 days of transit, does that include expedited shipping?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since the unit price of the fuel injector nozzle is 466 EUR, does that include the actual cost of the part?"
+    },
+    {
+      "kept": true,
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any additional costs associated with the shipping of spare parts from Rotterdam to Piraeus?"
+    },
+    {
+      "kept": true,
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any additional fees or taxes associated with the supplier delivery terms?"
+    },
+    {
+      "kept": true,
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "preferred suppliers for pump parts"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "37f1423bbbe346349bc33f27b0860ea4",
+      "question": "What is the unit price of the Suction valve?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "The unit price is 1442.57 EUR",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.705
+        },
+        {
+          "fact": "The unit price is in EUR",
+          "method": "llm+span",
+          "verified": true,
+          "question_similarity": 0.703
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "217e23325fc6419cb9499a2b52dbb81a",
+      "question": "What is the unit price of the piston ring set?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "Unit price: 1081.31",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.663
+        },
+        {
+          "fact": "Lead time: 5 days",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.561
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "6c39babc8bde4653b4837134f4fead04",
+      "question": "What is the unit price of the Rudder actuator seal and how long does it take to arrive?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "017cbadea70444498de357ba21eda9a2",
+      "question": "What is the unit price of the Piston ring kit and what currency is it in?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "60406fb440e341318bcd10f5d9015d3f",
+      "question": "What is the price of a safety valve spring and a piston ring kit?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "1f79312c776246ba89117318f2734bda",
+      "question": "What is the unit price of an Air filter element and how long does it take to deliver?"
+    },
+    {
+      "facts": [
+        {
+          "fact": "Unit price: 1148.35",
+          "method": "deterministic",
+          "verified": true,
+          "question_similarity": 0.698
+        },
+        {
+          "fact": "Supplier: Pacific Ship Parts",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.648
+        },
+        {
+          "fact": "Lead time: 14 days",
+          "method": "deterministic:chunk",
+          "verified": true,
+          "question_similarity": 0.503
+        }
+      ],
+      "dropped": "no key fact both supported by the quote and answering the question",
+      "category": "answerable",
+      "chunk_id": "d5187b8601a54a04b5dd916a8af835e7",
+      "question": "What is the unit price of a Cylinder liner gasket and from which supplier is it available?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "05ebb27958e04478a95aefa526490d4c",
+      "question": "What is the unit price of the Connecting rod bearing and how long does it take to deliver?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "6afef1485ac14798adf7e5f1fdc09c07",
+      "question": "What is the unit price of the Thermostat element?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?"
+    },
+    {
+      "dropped": "a supporting quote did not verify",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How much is a 12-month warranty, and is it available from Nordic Marine Supply?"
+    },
+    {
+      "dropped": "near-duplicate question (cosine > 0.9)",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?"
+    },
+    {
+      "dropped": "a supporting quote did not verify",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How much is a 12-month warranty, and is it available from Nordic Marine Supply?"
+    },
+    {
+      "dropped": "near-duplicate question (cosine > 0.9)",
+      "category": "edge",
+      "question": "Can I get a mechanical seal from Nordic Marine Supply, and what is the unit price?"
+    }
+  ],
+  "regeneration_rounds": 2
+}

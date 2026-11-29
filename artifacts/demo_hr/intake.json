@@ -1,0 +1,44 @@
+{
+  "mode": "unattended",
+  "dropped": [
+    {
+      "reason": "model marked it as answered by the brief",
+      "question": "Who is the assistant talking to?"
+    },
+    {
+      "reason": "model marked it as answered by the brief",
+      "question": "Should the assistant provide legal advice or discuss individual employees' personal cases?"
+    },
+    {
+      "reason": "model marked it as answered by the brief",
+      "question": "What is the scope of the assistant's knowledge?"
+    }
+  ],
+  "answered": 0,
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "scope",
+      "answer": null,
+      "assumed": true,
+      "question": "Should the assistant provide detailed explanations of the salary bands for each job grade?",
+      "effective": "Yes, provide detailed explanations.",
+      "why_it_matters": "Decides whether the assistant provides in-depth information.",
+      "default_assumption": "Yes, provide detailed explanations."
+    },
+    {
+      "id": "Q2",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "What happens when the assistant cannot find the answer to a question in the policy documents?",
+      "effective": "Cite the relevant policy document or say the answer is not found.",
+      "why_it_matters": "Ensures the assistant provides helpful responses.",
+      "default_assumption": "Cite the relevant policy document or say the answer is not found."
+    }
+  ],
+  "assumptions": [
+    "Should the assistant provide detailed explanations of the salary bands for each job grade? -> assumed: Yes, provide detailed explanations.",
+    "What happens when the assistant cannot find the answer to a question in the policy documents? -> assumed: Cite the relevant policy document or say the answer is not found."
+  ]
+}

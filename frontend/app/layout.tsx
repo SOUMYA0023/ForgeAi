@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Give ForgeAI a brief and documents; it builds, tests and honestly reports on a grounded agent.",
 };
 
-const themeScript = `(function(){try{var t=localStorage.getItem('forge.theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'night':'day'}document.documentElement.dataset.theme=t}catch(e){}})();`;
+const themeScript = `(function(){try{var q=new URLSearchParams(location.search).get('theme');if(q==='day'||q==='night'){localStorage.setItem('forge.theme',q)}var t=localStorage.getItem('forge.theme');if(!t){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'night':'day'}document.documentElement.dataset.theme=t}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -1,0 +1,27 @@
+{
+  "turns": [
+    {
+      "answer": "Multi-factor authentication (MFA) is required for email, VPN and the finance system.",
+      "case_id": "C01",
+      "refused": false,
+      "question": "What authentication methods are required for email, VPN, and the finance system?",
+      "citations": 1,
+      "latency_ms": 8029,
+      "tool_calls": 0,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    },
+    {
+      "answer": "That is outside the scope of the IT helpdesk. Please contact the relevant department for assistance.",
+      "case_id": "C11",
+      "refused": true,
+      "question": "How do I connect to the VPN using my company-issued device?",
+      "citations": 0,
+      "latency_ms": 24,
+      "tool_calls": 0,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    }
+  ],
+  "passed": true
+}

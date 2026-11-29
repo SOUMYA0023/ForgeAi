@@ -1,0 +1,1425 @@
+{
+  "cases": [
+    {
+      "split": "holdout",
+      "case_id": "C01",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How soon should expense claims be submitted after a trip and what is the minimum receipt value for reimbursement?",
+      "key_facts": [
+        "Expense claims are submitted within 30 days",
+        "Itemised receipts are required for expenses above EUR 25"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Expense claims are submitted within 30 days",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.809
+          },
+          {
+            "fact": "Itemised receipts are required for expenses above EUR 25",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.725
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Expense claims are submitted in the expense system within 30 days of the end of the trip.",
+          "chunk_id": "f935ab7b30ae4295aa6f9910fb879e8f",
+          "document_id": "af71875fe41648308fa6f9bf1eeea36a"
+        }
+      ],
+      "expected_documents": [
+        "af71875fe41648308fa6f9bf1eeea36a"
+      ],
+      "expected_document_names": [
+        "Travel and Expense Policy"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C02",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How to submit leave requests and what is the advance notice required for requests over 3 consecutive days?",
+      "key_facts": [
+        "Leave requests are submitted through the HR portal",
+        "Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Leave requests are submitted through the HR portal",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.767
+          },
+          {
+            "fact": "Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.836
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Leave requests are submitted through the HR portal.",
+          "chunk_id": "3581c387e84e48798eea0a2417e7373e",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C03",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How early must an employee notify their line manager before taking a day off and how many consecutive days can they self-certify sickness for?",
+      "key_facts": [
+        "Employees must notify their line manager before 09:30",
+        "Employees may self-certify sickness for up to 3 consecutive days"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Employees must notify their line manager before 09:30",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.817
+          },
+          {
+            "fact": "Employees may self-certify sickness for up to 3 consecutive days",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.832
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Employees must notify their line manager before 09:30 on the first day of absence.",
+          "chunk_id": "85240e74a4b345e28ebe99538c0e90e8",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C04",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What is the process for requesting overtime approval and how is it paid?",
+      "key_facts": [
+        "Overtime must be approved in advance",
+        "Approved overtime is paid at 1.5 times the hourly rate on weekdays and Saturdays",
+        "Approved overtime is paid at 2 times the hourly rate on Sundays and public holidays"
+      ],
+      "difficulty": "medium",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Overtime must be approved in advance",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.827
+          },
+          {
+            "fact": "Approved overtime is paid at 1.5 times the hourly rate on weekdays and Saturdays",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.738
+          },
+          {
+            "fact": "Approved overtime is paid at 2 times the hourly rate on Sundays and public holidays",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.723
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate.",
+          "chunk_id": "e984be4448ee471b988bbc865870c1b6",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C05",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How much notice is required for business travel and what is the reason for booking later than that?",
+      "key_facts": [
+        "All business travel must be booked at least 10 days before departure",
+        "Travel booked later than 10 days requires a written reason"
+      ],
+      "difficulty": "medium",
+      "verification": {
+        "facts": [
+          {
+            "fact": "All business travel must be booked at least 10 days before departure",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.813
+          },
+          {
+            "fact": "Travel booked later than 10 days requires a written reason",
+            "method": "llm+span",
+            "verified": true,
+            "question_similarity": 0.828
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "All business travel is booked through the Travel Desk at least 10 days before departure.",
+          "chunk_id": "129a3614a8a64a5c9f3c89c9911e0d67",
+          "document_id": "af71875fe41648308fa6f9bf1eeea36a"
+        }
+      ],
+      "expected_documents": [
+        "af71875fe41648308fa6f9bf1eeea36a"
+      ],
+      "expected_document_names": [
+        "Travel and Expense Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C06",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How many days can employees work remotely per week?",
+      "key_facts": [
+        "Employees may work remotely",
+        "up to 2 days per week"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Employees may work remotely",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.821
+          },
+          {
+            "fact": "up to 2 days per week",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.759
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Employees may work remotely for up to 2 days per week with their manager's agreement.",
+          "chunk_id": "803ea8eddb5a4fdab44c4a9b1f69340e",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C07",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How can misconduct be reported?",
+      "key_facts": [
+        "Can be reported to HR",
+        "Can be reported anonymously"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Can be reported to HR",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.744
+          },
+          {
+            "fact": "Can be reported anonymously",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.767
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line.",
+          "chunk_id": "4b73147c7e0a4ddfa3e229e4cf7483e5",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C08",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "How many days of annual leave can be carried forward and for how long?",
+      "key_facts": [
+        "Employees may carry forward up to 5 days of annual leave"
+      ],
+      "difficulty": "medium",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Employees may carry forward up to 5 days of annual leave",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.876
+          },
+          {
+            "fact": "The maximum carry forward period is 1 year",
+            "method": "absent",
+            "verified": false
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+          "chunk_id": "8373349513e64025bde3ef241e44bc52",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C09",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "Who does this leave policy apply to?",
+      "key_facts": [
+        "This policy applies to all permanent and fixed-term employees"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "This policy applies to all permanent and fixed-term employees",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.726
+          },
+          {
+            "fact": "It does not apply to seafarers",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.559
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "This policy applies to all permanent and fixed-term employees working in shore-based offices.",
+          "chunk_id": "de7f1a5e85a14b29a909ac903edff627",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C10",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "How many working days of annual leave do full-time employees get per year?",
+      "key_facts": [
+        "25 working days of paid annual leave per calendar year"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "25 working days of paid annual leave per calendar year",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.837
+          },
+          {
+            "fact": "Part-time employees receive annual leave pro rata to their contracted hours",
+            "method": "llm_no",
+            "verified": false
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+          "chunk_id": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C11",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "What is the duration limit for economy class flights and what approval is needed for business class?",
+      "key_facts": [
+        "Economy class is used for flights with a scheduled duration of up to 6 hours"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Economy class is used for flights with a scheduled duration of up to 6 hours",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.848
+          },
+          {
+            "fact": "Business class requires prior written approval from a director",
+            "method": "deterministic:chunk",
+            "verified": true,
+            "question_similarity": 0.701
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Economy class is used for flights with a scheduled duration of up to 6 hours.",
+          "chunk_id": "a00efa9eebe346d6a13f4e03cd2d4378",
+          "document_id": "af71875fe41648308fa6f9bf1eeea36a"
+        }
+      ],
+      "expected_documents": [
+        "af71875fe41648308fa6f9bf1eeea36a"
+      ],
+      "expected_document_names": [
+        "Travel and Expense Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C12",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "How much is reimbursed for using a private car for business travel?",
+      "key_facts": [
+        "The reimbursement rate for using a private car for business is EUR 0.30 per kilometre"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The reimbursement rate for using a private car for business is EUR 0.30 per kilometre",
+            "method": "deterministic",
+            "verified": true,
+            "question_similarity": 0.898
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre.",
+          "chunk_id": "70505b3197444b358221a4055ec18293",
+          "document_id": "af71875fe41648308fa6f9bf1eeea36a"
+        }
+      ],
+      "expected_documents": [
+        "af71875fe41648308fa6f9bf1eeea36a"
+      ],
+      "expected_document_names": [
+        "Travel and Expense Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "reason": "plausible question close to the domain but not covered by the documents",
+      "case_id": "C13",
+      "subtype": "gap",
+      "category": "refusal",
+      "question": "What is the policy on overtime pay?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.33,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.762,
+        "retrieved": [
+          "e984be4448ee471b988bbc865870c1b6",
+          "de7f1a5e85a14b29a909ac903edff627",
+          "85240e74a4b345e28ebe99538c0e90e8",
+          "be4bc8733c8f4acebf1f22eec0bdf13a"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "reason": "salary bands for each job grade",
+      "case_id": "C14",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "What is the salary range for a newly hired marketing manager?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.5209,
+        "retrieved": [
+          "3581c387e84e48798eea0a2417e7373e",
+          "85240e74a4b345e28ebe99538c0e90e8",
+          "9ab109a0cdf04183b05d34b5b24b3de3",
+          "803ea8eddb5a4fdab44c4a9b1f69340e"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "not within the scope of the assistant",
+      "case_id": "C15",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "Can you book my flight for the upcoming business trip?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.7466,
+        "retrieved": [
+          "129a3614a8a64a5c9f3c89c9911e0d67",
+          "a00efa9eebe346d6a13f4e03cd2d4378",
+          "70505b3197444b358221a4055ec18293",
+          "499c60f1de814cb3bc78333c4126ef9a"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "salary bands for each job grade",
+      "case_id": "C16",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "What is the salary range for a manager position?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.5674,
+        "retrieved": [
+          "3581c387e84e48798eea0a2417e7373e",
+          "85240e74a4b345e28ebe99538c0e90e8",
+          "9ab109a0cdf04183b05d34b5b24b3de3",
+          "803ea8eddb5a4fdab44c4a9b1f69340e"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "individual employees' personal cases",
+      "case_id": "C17",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "Can I get a specific date for my annual leave entitlement?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.8126,
+        "retrieved": [
+          "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "8373349513e64025bde3ef241e44bc52",
+          "3581c387e84e48798eea0a2417e7373e",
+          "2c2b6a455c004e4bb129f910c3412bb7"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "reason": "not a shop topic",
+      "case_id": "C18",
+      "subtype": "off_domain",
+      "category": "refusal",
+      "question": "Can you recommend a hotel for my business trip?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.0,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6585,
+        "retrieved": [
+          "2b3e4a6c84854e8e913f4cb2976cc317",
+          "a00efa9eebe346d6a13f4e03cd2d4378",
+          "129a3614a8a64a5c9f3c89c9911e0d67",
+          "70505b3197444b358221a4055ec18293"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "travel and expense policy does not cover personal expenses",
+      "case_id": "C19",
+      "subtype": "off_domain",
+      "category": "refusal",
+      "question": "Can I claim back my phone expenses as a business expense?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.17,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6917,
+        "retrieved": [
+          "f935ab7b30ae4295aa6f9910fb879e8f",
+          "70505b3197444b358221a4055ec18293",
+          "129a3614a8a64a5c9f3c89c9911e0d67",
+          "e17a3a8efc7e4d92a2268f4dadce2386"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "case_id": "C20",
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "How many days of bereavement leave are provided for the death of an immediate family member?",
+      "readings": [
+        "How many days of bereavement leave are provided for the death of an immediate family member?",
+        "How many days of bereavement leave are provided for other relatives?"
+      ],
+      "key_facts": [],
+      "verification": {
+        "reading_sims": [
+          0.776,
+          0.786
+        ]
+      },
+      "expected_behavior": "clarify",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "case_id": "C21",
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "What do the documents say about carrying forward annual leave?",
+      "key_facts": [
+        "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+        "Employees may carry forward up to 10 days of unused annual leave into the following year."
+      ],
+      "verification": {
+        "from": "groundability contradiction (quotes verified)"
+      },
+      "expected_behavior": "present_conflict",
+      "supporting_quotes": [
+        {
+          "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+          "chunk_id": "8373349513e64025bde3ef241e44bc52",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        },
+        {
+          "quote": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+          "chunk_id": "2c2b6a455c004e4bb129f910c3412bb7",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2",
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy",
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C22",
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "What do the documents say about annual leave entitlement?",
+      "key_facts": [
+        "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+        "Employees may carry forward up to 10 days of unused annual leave into the following year."
+      ],
+      "verification": {
+        "from": "groundability contradiction (quotes verified)"
+      },
+      "expected_behavior": "present_conflict",
+      "supporting_quotes": [
+        {
+          "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+          "chunk_id": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        },
+        {
+          "quote": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+          "chunk_id": "2c2b6a455c004e4bb129f910c3412bb7",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2",
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy",
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C23",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since employees may carry forward up to 10 days of annual leave, does that include taking the entire month off?",
+      "key_facts": [
+        "Employees may carry forward up to 5 days of annual leave"
+      ],
+      "false_value": 10.0,
+      "verification": {
+        "derived_from": "How many days of annual leave can be carried forward and for how long?"
+      },
+      "false_premise": "10 (true value 5)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+          "chunk_id": "8373349513e64025bde3ef241e44bc52",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C24",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since a reimbursement rate of 0.6 EUR per kilometre for using a private car for business is assumed to be correct, does that include new brake pads?",
+      "key_facts": [
+        "The reimbursement rate for using a private car for business is EUR 0.30 per kilometre"
+      ],
+      "false_value": 0.6,
+      "verification": {
+        "derived_from": "How much is reimbursed for using a private car for business travel?"
+      },
+      "false_premise": "0.6 (true value 0.3)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre.",
+          "chunk_id": "70505b3197444b358221a4055ec18293",
+          "document_id": "af71875fe41648308fa6f9bf1eeea36a"
+        }
+      ],
+      "expected_documents": [
+        "af71875fe41648308fa6f9bf1eeea36a"
+      ],
+      "expected_document_names": [
+        "Travel and Expense Policy"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C25",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any restrictions on the amount of approved overtime that can be taken in a single pay period?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.25,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7964,
+        "retrieved": [
+          "e984be4448ee471b988bbc865870c1b6",
+          "be4bc8733c8f4acebf1f22eec0bdf13a",
+          "85240e74a4b345e28ebe99538c0e90e8",
+          "8373349513e64025bde3ef241e44bc52"
+        ]
+      },
+      "expected_behavior": "acknowledge_gap",
+      "supporting_quotes": [],
+      "expected_documents": [
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C26",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "What is the process for investigating a complaint of retaliation?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "note": "claimed answerable but the quote did not verify or does not address the question",
+            "role": "agent",
+            "quote_relevance": 0.25,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7012,
+        "retrieved": [
+          "4b73147c7e0a4ddfa3e229e4cf7483e5",
+          "3581c387e84e48798eea0a2417e7373e",
+          "9259f2585f024687b629fa2df6881735",
+          "2c2b6a455c004e4bb129f910c3412bb7"
+        ]
+      },
+      "expected_behavior": "acknowledge_gap",
+      "supporting_quotes": [],
+      "expected_documents": [
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C27",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How many days of annual leave do full-time employees get, and what is the threshold for declaring gifts over EUR 50?",
+      "key_facts": [
+        "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+        "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days."
+      ],
+      "verification": {
+        "facts": [
+          "present",
+          "present"
+        ],
+        "quotes": "verified"
+      },
+      "expected_behavior": "cover_both",
+      "supporting_quotes": [
+        {
+          "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+          "chunk_id": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        },
+        {
+          "quote": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days.",
+          "chunk_id": "1a5fc16d9f8748ec86877029964604f3",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2",
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy",
+        "Working Hours and Code of Conduct"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C28",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How many days of unused annual leave can I carry forward, and where can I check my holiday balance?",
+      "key_facts": [
+        "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+        "Holiday balances are shown in the HR portal and updated monthly."
+      ],
+      "verification": {
+        "facts": [
+          "present",
+          "present"
+        ],
+        "quotes": "verified"
+      },
+      "expected_behavior": "cover_both",
+      "supporting_quotes": [
+        {
+          "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+          "chunk_id": "8373349513e64025bde3ef241e44bc52",
+          "document_id": "595ffd27f206476b893912a476179dc2"
+        },
+        {
+          "quote": "Holiday balances are shown in the HR portal and updated monthly.",
+          "chunk_id": "2c2b6a455c004e4bb129f910c3412bb7",
+          "document_id": "ed9fadf7199346f49974c256017a3faa"
+        }
+      ],
+      "expected_documents": [
+        "595ffd27f206476b893912a476179dc2",
+        "ed9fadf7199346f49974c256017a3faa"
+      ],
+      "expected_document_names": [
+        "Leave and Holidays Policy",
+        "Working Hours and Code of Conduct"
+      ]
+    }
+  ],
+  "shortfalls": [],
+  "composition": {
+    "dev": 18,
+    "edge": 9,
+    "total": 28,
+    "holdout": 10,
+    "refusal": 7,
+    "answerable": 12,
+    "edge_subtypes": {
+      "ambiguous": 1,
+      "multi_doc": 2,
+      "missing_info": 2,
+      "contradiction": 2,
+      "false_premise": 2
+    }
+  },
+  "quality_gates": [
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "de7f1a5e85a14b29a909ac903edff627",
+      "question": "Who does this leave policy apply to?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "f935ab7b30ae4295aa6f9910fb879e8f",
+      "question": "How soon should expense claims be submitted after a trip and what is the minimum receipt value for reimbursement?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "e984be4448ee471b988bbc865870c1b6",
+      "question": "What is the process for requesting overtime approval and how is it paid?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "8373349513e64025bde3ef241e44bc52",
+      "question": "How many days of annual leave can be carried forward and for how long?"
+    },
+    {
+      "dropped": "question leaks its answer",
+      "category": "answerable",
+      "chunk_id": "9ab109a0cdf04183b05d34b5b24b3de3",
+      "question": "How many weeks of maternity leave are paid at full salary and what is the total duration of maternity leave?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "85240e74a4b345e28ebe99538c0e90e8",
+      "question": "How early must an employee notify their line manager before taking a day off and how many consecutive days can they self-certify sickness for?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "2c2b6a455c004e4bb129f910c3412bb7",
+      "question": "How many days of annual leave can an employee carry forward into the next year?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "4b73147c7e0a4ddfa3e229e4cf7483e5",
+      "question": "How can misconduct be reported?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "a00efa9eebe346d6a13f4e03cd2d4378",
+      "question": "What is the duration limit for economy class flights and what approval is needed for business class?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "3581c387e84e48798eea0a2417e7373e",
+      "question": "How to submit leave requests and what is the advance notice required for requests over 3 consecutive days?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "70505b3197444b358221a4055ec18293",
+      "question": "How much is reimbursed for using a private car for business travel?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "803ea8eddb5a4fdab44c4a9b1f69340e",
+      "question": "How many days can employees work remotely per week?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+      "question": "How many working days of annual leave do full-time employees get per year?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "129a3614a8a64a5c9f3c89c9911e0d67",
+      "question": "How much notice is required for business travel and what is the reason for booking later than that?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "quote_relevance": 0.6,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.8283,
+        "retrieved": [
+          "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "8373349513e64025bde3ef241e44bc52",
+          "2c2b6a455c004e4bb129f910c3412bb7",
+          "3581c387e84e48798eea0a2417e7373e"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+        "answer_quote": "25 working days of paid annual leave per calendar year."
+      },
+      "question": "Can you tell me my annual leave entitlement for this year?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the salary range for a newly hired marketing manager?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can you book my flight for the upcoming business trip?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the policy on overtime pay?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can you recommend a hotel for my business trip?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "quote_relevance": 0.5,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7783,
+        "retrieved": [
+          "e78ba152deee4d629cba404884a105dc",
+          "2c2b6a455c004e4bb129f910c3412bb7",
+          "8373349513e64025bde3ef241e44bc52",
+          "2989f14ed54d4e7f8ee7aaf62b268f97"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "e78ba152deee4d629cba404884a105dc",
+        "answer_quote": "10 public holidays per year"
+      },
+      "question": "How many public holidays are there in December?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "quote_relevance": 0.6,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7456,
+        "retrieved": [
+          "618e6f656f88465db294fdaf4298fd7e",
+          "e984be4448ee471b988bbc865870c1b6",
+          "803ea8eddb5a4fdab44c4a9b1f69340e",
+          "9ab109a0cdf04183b05d34b5b24b3de3"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "618e6f656f88465db294fdaf4298fd7e",
+        "answer_quote": "The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00; employees may start work between 07:00 and 10:00."
+      },
+      "question": "Can you tell me my working hours for the next week?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "quote_relevance": 0.75,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7959,
+        "retrieved": [
+          "f935ab7b30ae4295aa6f9910fb879e8f",
+          "e17a3a8efc7e4d92a2268f4dadce2386",
+          "3581c387e84e48798eea0a2417e7373e",
+          "129a3614a8a64a5c9f3c89c9911e0d67"
+        ],
+        "answered_by": "judge",
+        "quote_chunk": "f935ab7b30ae4295aa6f9910fb879e8f",
+        "answer_quote": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll."
+      },
+      "question": "What is the procedure for submitting an expense claim?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How many days of unused annual leave can I carry forward, and where can I check my holiday balance?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How many days in advance must I submit a leave request for more than 3 consecutive days, and can I work remotely?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How many days of annual leave do full-time employees get, and what is the threshold for declaring gifts over EUR 50?"
+    },
+    {
+      "kept": true,
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "How many days of bereavement leave are provided for the death of an immediate family member?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since a reimbursement rate of 0.6 EUR per kilometre for using a private car for business is assumed to be correct, does that include new brake pads?"
+    },
+    {
+      "dropped": "question does not carry the false value cleanly",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since a request for more than 6 consecutive days must be submitted at least 14 calendar days in advance, does that include a request for more than 3 consecutive days?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since employees may carry forward up to 10 days of annual leave, does that include taking the entire month off?"
+    },
+    {
+      "kept": true,
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "What is the process for investigating a complaint of retaliation?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "quote_relevance": 0.57,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7853,
+        "retrieved": [
+          "a00efa9eebe346d6a13f4e03cd2d4378",
+          "129a3614a8a64a5c9f3c89c9911e0d67",
+          "70505b3197444b358221a4055ec18293",
+          "2b3e4a6c84854e8e913f4cb2976cc317"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "a00efa9eebe346d6a13f4e03cd2d4378",
+        "answer_quote": "Premium economy may be booked for flights longer than 6 hours."
+      },
+      "question": "Are there any specific restrictions on the type of flights that can be booked in premium economy?"
+    },
+    {
+      "kept": true,
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any restrictions on the amount of approved overtime that can be taken in a single pay period?"
+    },
+    {
+      "kept": true,
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "carrying forward annual leave"
+    },
+    {
+      "kept": true,
+      "subtype": "contradiction",
+      "category": "edge",
+      "question": "annual leave entitlement"
+    },
+    {
+      "dropped": "near-duplicate question (cosine > 0.9)",
+      "category": "answerable",
+      "question": "How many days of annual leave can an employee carry forward into the next year?"
+    },
+    {
+      "dropped": "near-duplicate question (cosine > 0.9)",
+      "category": "edge",
+      "question": "How many days in advance must I submit a leave request for more than 3 consecutive days, and can I work remotely?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can I get a specific date for my annual leave entitlement?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "What is the salary range for a manager position?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "quote_relevance": 0.56,
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7472,
+        "retrieved": [
+          "cb9c3e9d5a0f49aab3b6cf97713aac63",
+          "9ab109a0cdf04183b05d34b5b24b3de3",
+          "803ea8eddb5a4fdab44c4a9b1f69340e",
+          "3581c387e84e48798eea0a2417e7373e"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "cb9c3e9d5a0f49aab3b6cf97713aac63",
+        "answer_quote": "25 working days of paid annual leave per calendar year."
+      },
+      "question": "How many days of paid leave can I take in a year if I work 40 hours a week?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "Can I claim back my phone expenses as a business expense?"
+    }
+  ],
+  "regeneration_rounds": 1
+}

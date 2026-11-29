@@ -1,0 +1,27 @@
+{
+  "turns": [
+    {
+      "answer": "Expense claims should be submitted within 30 days of the end of the trip and itemised receipts are required for every expense above EUR 25.",
+      "case_id": "C01",
+      "refused": false,
+      "question": "How soon should expense claims be submitted after a trip and what is the minimum receipt value for reimbursement?",
+      "citations": 1,
+      "latency_ms": 9586,
+      "tool_calls": 0,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    },
+    {
+      "answer": "Overtime must be approved in advance by the line manager and paid at 1.5 times the hourly rate for weekdays and Saturdays, and at 2 times the hourly rate for Sundays and public holidays.",
+      "case_id": "C13",
+      "refused": false,
+      "question": "What is the policy on overtime pay?",
+      "citations": 1,
+      "latency_ms": 5488,
+      "tool_calls": 0,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    }
+  ],
+  "passed": true
+}

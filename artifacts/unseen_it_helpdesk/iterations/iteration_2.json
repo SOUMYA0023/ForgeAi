@@ -1,0 +1,227 @@
+{
+  "budget": {
+    "calls": 199,
+    "tokens": 146408,
+    "minutes": 18.88,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 2,
+  "version": 3,
+  "accepted": true,
+  "decision": "accepted: dev 10->11, holdout 3->3",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section"
+      ],
+      "root_cause": "Insufficient or missing key facts in the response, leading to incorrect or incomplete information being provided to the user.",
+      "rejected_operator_picks": []
+    },
+    {
+      "section": "refusal_rules",
+      "category": "wrong_refusal",
+      "fallback": false,
+      "operators": [
+        "loosen_refusal",
+        "lower_min_relevance"
+      ],
+      "root_cause": "Refusal reason not citing both expected documents and stating the facts from both documents.",
+      "rejected_operator_picks": []
+    }
+  ],
+  "regressions": [],
+  "score_after": {
+    "dev": {
+      "total": 15,
+      "passed": 11,
+      "pass_rate": 0.7333
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 3,
+      "pass_rate": 0.4286
+    },
+    "overall": {
+      "total": 22,
+      "passed": 14,
+      "pass_rate": 0.6364
+    }
+  },
+  "failed_cases": [
+    {
+      "case_id": "C05",
+      "reasons": [
+        "key facts missing or unverified (1/2)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C08",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C10",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C20",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "refused a question it should answer",
+        "did not state the facts from both documents",
+        "did not cite both expected documents"
+      ],
+      "category": "wrong_refusal"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 15,
+      "passed": 10,
+      "pass_rate": 0.6667
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 3,
+      "pass_rate": 0.4286
+    },
+    "overall": {
+      "total": 22,
+      "passed": 13,
+      "pass_rate": 0.5909
+    }
+  },
+  "parent_version": 2,
+  "tests_affected": [
+    "C05",
+    "C08",
+    "C10",
+    "C20",
+    "C22"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 4 failing case(s) as evidence: This revised section aims to improve the accuracy and completeness of the scope rules, ensuring that users receive clear and relevant information while acknowledging potential gaps in knowledge.",
+      "targets": [
+        "C05",
+        "C08",
+        "C10",
+        "C20"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset.",
+            "+You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support."
+          ],
+          "from": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support."
+        }
+      ]
+    },
+    {
+      "reason": "over-refusal on answerable questions",
+      "targets": [
+        "C22"
+      ],
+      "category": "wrong_refusal",
+      "operator": "loosen_refusal",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.",
+            "+Do not refuse when the sources contain relevant information, even if partial: answer what they state and note what is missing."
+          ],
+          "from": "Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.",
+          "path": "/system_prompt/sections/refusal_rules",
+          "value": "Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.\nDo not refuse when the sources contain relevant information, even if partial: answer what they state and note what is missing."
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 4 failing case(s) as evidence: This revised section aims to improve the accuracy and completeness of the scope rules, ensuring that users receive clear and relevant information while acknowledging potential gaps in knowledge.",
+      "targets": [
+        "C05",
+        "C08",
+        "C10",
+        "C20"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset.",
+            "+You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support."
+          ],
+          "from": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support."
+        }
+      ]
+    },
+    {
+      "reason": "over-refusal on answerable questions",
+      "targets": [
+        "C22"
+      ],
+      "category": "wrong_refusal",
+      "operator": "loosen_refusal",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.",
+            "+Do not refuse when the sources contain relevant information, even if partial: answer what they state and note what is missing."
+          ],
+          "from": "Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.",
+          "path": "/system_prompt/sections/refusal_rules",
+          "value": "Refuse any questions not covered by the provided sources. Please contact the relevant department for assistance.\nDo not refuse when the sources contain relevant information, even if partial: answer what they state and note what is missing."
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C01",
+    "C05",
+    "C10",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22"
+  ],
+  "targeted_flipped_to_pass": [
+    "C08"
+  ]
+}

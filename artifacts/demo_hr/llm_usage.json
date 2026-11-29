@@ -1,0 +1,130 @@
+{
+  "by_stage": [
+    {
+      "role": "agent",
+      "calls": 37,
+      "model": "llama3.2:3b",
+      "stage": "generate_evals",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 12004,
+      "latency_ms": 265859,
+      "tokens_out": 2601
+    },
+    {
+      "role": "judge",
+      "calls": 16,
+      "model": "qwen2.5:3b",
+      "stage": "generate_evals",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 4750,
+      "latency_ms": 114912,
+      "tokens_out": 332
+    },
+    {
+      "role": "agent",
+      "calls": 28,
+      "model": "llama3.2:3b",
+      "stage": "evaluate_initial",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 35691,
+      "latency_ms": 519114,
+      "tokens_out": 1650
+    },
+    {
+      "role": "agent",
+      "calls": 1,
+      "model": "llama3.2:3b",
+      "stage": "intake",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 648,
+      "latency_ms": 13845,
+      "tokens_out": 334
+    },
+    {
+      "role": "agent",
+      "calls": 1,
+      "model": "llama3.2:3b",
+      "stage": "requirements",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 762,
+      "latency_ms": 12196,
+      "tokens_out": 265
+    },
+    {
+      "role": "agent",
+      "calls": 14,
+      "model": "llama3.2:3b",
+      "stage": "optimize",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 16661,
+      "latency_ms": 221219,
+      "tokens_out": 926
+    },
+    {
+      "role": "agent",
+      "calls": 2,
+      "model": "llama3.2:3b",
+      "stage": "runtime_smoke",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 2498,
+      "latency_ms": 14872,
+      "tokens_out": 136
+    },
+    {
+      "role": "judge",
+      "calls": 18,
+      "model": "qwen2.5:3b",
+      "stage": "groundability",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 6985,
+      "latency_ms": 112624,
+      "tokens_out": 969
+    },
+    {
+      "role": "agent",
+      "calls": 2,
+      "model": "llama3.2:3b",
+      "stage": "generate_agent",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 989,
+      "latency_ms": 14340,
+      "tokens_out": 268
+    },
+    {
+      "role": "judge",
+      "calls": 30,
+      "model": "qwen2.5:3b",
+      "stage": "evaluate_initial",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 15891,
+      "latency_ms": 409565,
+      "tokens_out": 3844
+    },
+    {
+      "role": "judge",
+      "calls": 12,
+      "model": "qwen2.5:3b",
+      "stage": "optimize",
+      "failed": 0,
+      "repaired": 0,
+      "tokens_in": 6509,
+      "latency_ms": 134380,
+      "tokens_out": 1265
+    }
+  ],
+  "total_calls": 161,
+  "failed_calls": 0,
+  "repaired_calls": 0,
+  "total_tokens_in": 103388,
+  "total_tokens_out": 12590
+}

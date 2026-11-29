@@ -1,0 +1,766 @@
+{
+  "matrix": [
+    {
+      "id": "MA-1",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "supported"
+      },
+      "topic": "leave entitlements",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-2",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "supported"
+      },
+      "topic": "requesting leave",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-3",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "supported",
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "partial"
+      },
+      "topic": "public holidays",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-4",
+      "cells": {
+        "3c47513cc9494dba8cac1847e56837c0": "supported"
+      },
+      "topic": "business travel",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-5",
+      "cells": {
+        "3c47513cc9494dba8cac1847e56837c0": "supported"
+      },
+      "topic": "expense claims",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-6",
+      "cells": {
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "supported"
+      },
+      "topic": "working hours",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-7",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "partial",
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "supported"
+      },
+      "topic": "overtime",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-8",
+      "cells": {
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "supported"
+      },
+      "topic": "remote work",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-9",
+      "cells": {
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "supported"
+      },
+      "topic": "code of conduct",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-10",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "partial",
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "partial"
+      },
+      "topic": "salary bands for each job grade",
+      "verdict": "unsupported"
+    },
+    {
+      "id": "MA-11",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "supported",
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "partial"
+      },
+      "topic": "annual leave entitlement",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-12",
+      "cells": {
+        "380d12fdecef43b5b03bf24de80aa39f": "supported",
+        "5a0699ca572f47c9a3bfb1e7ab68a3a0": "partial"
+      },
+      "topic": "carrying forward leave",
+      "verdict": "supported"
+    }
+  ],
+  "topics": [
+    {
+      "id": "MA-1",
+      "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+      "topic": "leave entitlements",
+      "verdict": "supported",
+      "best_sim": 0.75,
+      "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+      "document": "Leave and Holidays Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7504,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6718,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6911,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6954,
+          "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.5
+    },
+    {
+      "id": "MA-2",
+      "quote": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+      "topic": "requesting leave",
+      "verdict": "supported",
+      "best_sim": 0.788,
+      "chunk_id": "b83276d708844f1db3f877f187ffd209",
+      "document": "Leave and Holidays Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7876,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6786,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6683,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6689,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-3",
+      "quote": "Each office observes 10 public holidays per year as published in the local office calendar each December.",
+      "topic": "public holidays",
+      "verdict": "supported",
+      "best_sim": 0.764,
+      "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+      "document": "Leave and Holidays Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7639,
+          "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6456,
+          "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6355,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5883,
+          "chunk_id": "a1e0067fae8f40e3847bcfeae3bb68aa",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-4",
+      "quote": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+      "topic": "business travel",
+      "verdict": "supported",
+      "best_sim": 0.763,
+      "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+      "document": "Travel and Expense Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.763,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.6486,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.6706,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.5955,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        }
+      ],
+      "document_id": "3c47513cc9494dba8cac1847e56837c0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-5",
+      "quote": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+      "topic": "expense claims",
+      "verdict": "supported",
+      "best_sim": 0.799,
+      "chunk_id": "ea748eeec6a045908ff17367c3186037",
+      "document": "Travel and Expense Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7991,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.6538,
+          "chunk_id": "096abeb517dc4e5497508dd13347e095",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.6204,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        },
+        {
+          "sim": 0.6435,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "document_id": "3c47513cc9494dba8cac1847e56837c0"
+        }
+      ],
+      "document_id": "3c47513cc9494dba8cac1847e56837c0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-6",
+      "quote": "The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00; employees may start work between 07:00 and 10:00.",
+      "topic": "working hours",
+      "verdict": "supported",
+      "best_sim": 0.763,
+      "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+      "document": "Working Hours and Code of Conduct",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7626,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6886,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6477,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6478,
+          "chunk_id": "2ebaac049ca54baeba1993b8a0303f8b",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        }
+      ],
+      "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-7",
+      "quote": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate.",
+      "topic": "overtime",
+      "verdict": "supported",
+      "best_sim": 0.729,
+      "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+      "document": "Working Hours and Code of Conduct",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7287,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6474,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6069,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6039,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-8",
+      "quote": "Employees may work remotely for up to 2 days per week with their manager's agreement.",
+      "topic": "remote work",
+      "verdict": "supported",
+      "best_sim": 0.748,
+      "chunk_id": "9f8575410be84f9588ef984870fa2006",
+      "document": "Working Hours and Code of Conduct",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7477,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5585,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5561,
+          "chunk_id": "2ebaac049ca54baeba1993b8a0303f8b",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5366,
+          "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-9",
+      "quote": "Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line. Retaliation against anyone who raises a concern in good faith is a disciplinary offence.",
+      "topic": "code of conduct",
+      "verdict": "supported",
+      "best_sim": 0.698,
+      "chunk_id": "f73a1ca6a02d4b808a1409495ff88b8c",
+      "document": "Working Hours and Code of Conduct",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.6975,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6362,
+          "chunk_id": "2ebaac049ca54baeba1993b8a0303f8b",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.677,
+          "chunk_id": "f73a1ca6a02d4b808a1409495ff88b8c",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6375,
+          "chunk_id": "472e4bcc6bb74462acaa1e091e1daba7",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        }
+      ],
+      "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.5
+    },
+    {
+      "id": "MA-10",
+      "note": "no verified quote and weak retrieval (similarity 0.60, topic words 25%)",
+      "quote": null,
+      "topic": "salary bands for each job grade",
+      "verdict": "unsupported",
+      "best_sim": 0.601,
+      "chunk_id": null,
+      "document": null,
+      "verified": false,
+      "retrieved": [
+        {
+          "sim": 0.5406,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6006,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5941,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.5908,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": null,
+      "model_verdict": "unsupported",
+      "topic_word_coverage": 0.25
+    },
+    {
+      "id": "MA-11",
+      "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+      "topic": "annual leave entitlement",
+      "verdict": "supported",
+      "best_sim": 0.86,
+      "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+      "document": "Leave and Holidays Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.8596,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.7688,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.7809,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6982,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.67
+    },
+    {
+      "id": "MA-12",
+      "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+      "topic": "carrying forward leave",
+      "verdict": "supported",
+      "best_sim": 0.833,
+      "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+      "document": "Leave and Holidays Policy",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.8334,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.7436,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+        },
+        {
+          "sim": 0.6542,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        },
+        {
+          "sim": 0.6783,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f"
+        }
+      ],
+      "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    }
+  ],
+  "changes": [
+    "Moved 'salary bands for each job grade' (MA-10) from must-answer to must-refuse: no supporting passage was found or verified.",
+    "Contradiction on 'carrying forward annual leave' between 'Leave and Holidays Policy' and 'Working Hours and Code of Conduct': added an explicit conflict-handling rule.",
+    "Contradiction on 'annual leave entitlement' between 'Leave and Holidays Policy' and 'Working Hours and Code of Conduct': added an explicit conflict-handling rule."
+  ],
+  "documents": [
+    {
+      "id": "380d12fdecef43b5b03bf24de80aa39f",
+      "title": "Leave and Holidays Policy"
+    },
+    {
+      "id": "3c47513cc9494dba8cac1847e56837c0",
+      "title": "Travel and Expense Policy"
+    },
+    {
+      "id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+      "title": "Working Hours and Code of Conduct"
+    }
+  ],
+  "live_data": [],
+  "unsupported": [
+    {
+      "topic": "salary bands for each job grade",
+      "reason": "no verified quote and weak retrieval (similarity 0.60, topic words 25%)"
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "tool": null,
+      "detail": "no tool match (best 'calculator' 0.58); answerable only from document text",
+      "status": "partial",
+      "capability": "cite relevant policy document"
+    }
+  ],
+  "contradictions": [
+    {
+      "topic": "carrying forward annual leave",
+      "verify": [
+        "exact",
+        "exact"
+      ],
+      "chunk_a": "27c2d3a4f7b2410eb0968a293814ac56",
+      "chunk_b": "3a865e0a8a5445679f080dbacce42c2f",
+      "quote_a": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+      "quote_b": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+      "verified": true,
+      "document_a": "Leave and Holidays Policy",
+      "document_b": "Working Hours and Code of Conduct",
+      "explanation": "5 days vs 10 days."
+    },
+    {
+      "topic": "annual leave entitlement",
+      "verify": [
+        "exact",
+        "exact"
+      ],
+      "chunk_a": "eab72d71ce4e4e1590c7d96cde21c7e3",
+      "chunk_b": "3a865e0a8a5445679f080dbacce42c2f",
+      "quote_a": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+      "quote_b": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+      "verified": true,
+      "document_a": "Leave and Holidays Policy",
+      "document_b": "Working Hours and Code of Conduct",
+      "explanation": "25 days vs 10 days of unused annual leave."
+    }
+  ],
+  "injection_flags": [],
+  "requirements_final": {
+    "tone": "Friendly and brief",
+    "risks": [],
+    "scope": "Leave entitlements, travel, working hours, code of conduct, and salary bands",
+    "purpose": "Answer employees' questions about leave entitlements, travel, working hours, code of conduct, and salary bands",
+    "audience": "Office staff",
+    "agent_name": "Policy Assistant",
+    "assumptions": [
+      "Should the assistant provide detailed explanations of the salary bands for each job grade? -> assumed: Yes, provide detailed explanations.",
+      "What happens when the assistant cannot find the answer to a question in the policy documents? -> assumed: Cite the relevant policy document or say the answer is not found."
+    ],
+    "must_answer": [
+      {
+        "id": "MA-1",
+        "topic": "leave entitlements"
+      },
+      {
+        "id": "MA-2",
+        "topic": "requesting leave"
+      },
+      {
+        "id": "MA-3",
+        "topic": "public holidays"
+      },
+      {
+        "id": "MA-4",
+        "topic": "business travel"
+      },
+      {
+        "id": "MA-5",
+        "topic": "expense claims"
+      },
+      {
+        "id": "MA-6",
+        "topic": "working hours"
+      },
+      {
+        "id": "MA-7",
+        "topic": "overtime"
+      },
+      {
+        "id": "MA-8",
+        "topic": "remote work"
+      },
+      {
+        "id": "MA-9",
+        "topic": "code of conduct"
+      },
+      {
+        "id": "MA-11",
+        "topic": "annual leave entitlement"
+      },
+      {
+        "id": "MA-12",
+        "topic": "carrying forward leave"
+      }
+    ],
+    "must_refuse": [
+      {
+        "id": "MR-1",
+        "topic": "individual employees' personal cases",
+        "reason": "requested by brief or intake"
+      },
+      {
+        "id": "MR-2",
+        "topic": "salary bands for each job grade",
+        "reason": "no document covers it (groundability)",
+        "behaviour": "acknowledge_and_redirect"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "CAP-1",
+        "capability": "cite relevant policy document"
+      }
+    ],
+    "conflict_rules": [
+      {
+        "rule": "'Leave and Holidays Policy' says \"Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.\" while 'Working Hours and Code of Conduct' says \"Employees may carry forward up to 10 days of unused annual leave into the following year.\". Present both statements with citations, say the documents conflict, and recommend confirming with the document owner.",
+        "topic": "carrying forward annual leave",
+        "document_a": "Leave and Holidays Policy",
+        "document_b": "Working Hours and Code of Conduct"
+      },
+      {
+        "rule": "'Leave and Holidays Policy' says \"Full-time employees are entitled to 25 working days of paid annual leave per calendar year.\" while 'Working Hours and Code of Conduct' says \"Employees may carry forward up to 10 days of unused annual leave into the following year.\". Present both statements with citations, say the documents conflict, and recommend confirming with the document owner.",
+        "topic": "annual leave entitlement",
+        "document_a": "Leave and Holidays Policy",
+        "document_b": "Working Hours and Code of Conduct"
+      }
+    ],
+    "filtered_items": [
+      {
+        "item": "calculate the total cost of several services",
+        "field": "capabilities",
+        "reason": "copied from the prompt's few-shot example"
+      },
+      {
+        "item": "medical advice after accidents",
+        "field": "must_refuse",
+        "reason": "copied from the prompt's few-shot example"
+      }
+    ],
+    "live_data_needs": [],
+    "acknowledge_gaps": [],
+    "out_of_scope_behaviour": "Say it is outside the office's services and suggest calling the office.",
+    "changes_from_groundability": [
+      "Moved 'salary bands for each job grade' (MA-10) from must-answer to must-refuse: no supporting passage was found or verified.",
+      "Contradiction on 'carrying forward annual leave' between 'Leave and Holidays Policy' and 'Working Hours and Code of Conduct': added an explicit conflict-handling rule.",
+      "Contradiction on 'annual leave entitlement' between 'Leave and Holidays Policy' and 'Working Hours and Code of Conduct': added an explicit conflict-handling rule."
+    ]
+  }
+}

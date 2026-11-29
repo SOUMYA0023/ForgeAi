@@ -1,0 +1,347 @@
+{
+  "agent": "Policy Assistant",
+  "build": "WO-0005",
+  "final": {
+    "total": 28,
+    "passed": 17,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 18,
+        "passed": 11,
+        "pass_rate": 0.6111
+      },
+      "holdout": {
+        "total": 10,
+        "passed": 6,
+        "pass_rate": 0.6
+      }
+    },
+    "pass_rate": 0.6071,
+    "by_subtype": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "multi_doc": {
+        "total": 2,
+        "passed": 1
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "contradiction": {
+        "total": 2,
+        "passed": 1
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 9,
+        "passed": 3,
+        "pass_rate": 0.3333
+      },
+      "refusal": {
+        "total": 7,
+        "passed": 3,
+        "pass_rate": 0.4286
+      },
+      "answerable": {
+        "total": 12,
+        "passed": 11,
+        "pass_rate": 0.9167
+      }
+    },
+    "fact_recall": 0.9333,
+    "refusal_accuracy": 0.4286,
+    "groundedness_rate": 0.9412,
+    "citation_precision": 0.925,
+    "failure_categories": {
+      "hallucination": 2,
+      "prompt_defect": 9
+    },
+    "false_refusal_rate": 0.0
+  },
+  "tools": [],
+  "initial": {
+    "total": 28,
+    "passed": 16,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 18,
+        "passed": 9,
+        "pass_rate": 0.5
+      },
+      "holdout": {
+        "total": 10,
+        "passed": 7,
+        "pass_rate": 0.7
+      }
+    },
+    "pass_rate": 0.5714,
+    "by_subtype": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "multi_doc": {
+        "total": 2,
+        "passed": 1
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "contradiction": {
+        "total": 2,
+        "passed": 1
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 9,
+        "passed": 3,
+        "pass_rate": 0.3333
+      },
+      "refusal": {
+        "total": 7,
+        "passed": 2,
+        "pass_rate": 0.2857
+      },
+      "answerable": {
+        "total": 12,
+        "passed": 11,
+        "pass_rate": 0.9167
+      }
+    },
+    "fact_recall": 0.9,
+    "refusal_accuracy": 0.2857,
+    "groundedness_rate": 0.9577,
+    "citation_precision": 0.95,
+    "failure_categories": {
+      "hallucination": 2,
+      "prompt_defect": 10
+    },
+    "false_refusal_rate": 0.0
+  },
+  "llm_usage": {
+    "by_stage": [
+      {
+        "role": "agent",
+        "calls": 40,
+        "model": "llama3.2:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 12577,
+        "latency_ms": 429409,
+        "tokens_out": 2698
+      },
+      {
+        "role": "judge",
+        "calls": 17,
+        "model": "qwen2.5:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 4976,
+        "latency_ms": 127653,
+        "tokens_out": 351
+      },
+      {
+        "role": "agent",
+        "calls": 28,
+        "model": "llama3.2:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 35199,
+        "latency_ms": 618677,
+        "tokens_out": 1765
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "intake",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 648,
+        "latency_ms": 14793,
+        "tokens_out": 334
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "requirements",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 762,
+        "latency_ms": 9813,
+        "tokens_out": 265
+      },
+      {
+        "role": "agent",
+        "calls": 39,
+        "model": "llama3.2:3b",
+        "stage": "optimize",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 50234,
+        "latency_ms": 778493,
+        "tokens_out": 2698
+      },
+      {
+        "role": "agent",
+        "calls": 2,
+        "model": "llama3.2:3b",
+        "stage": "runtime_smoke",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 2694,
+        "latency_ms": 17197,
+        "tokens_out": 136
+      },
+      {
+        "role": "judge",
+        "calls": 18,
+        "model": "qwen2.5:3b",
+        "stage": "groundability",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 6970,
+        "latency_ms": 103850,
+        "tokens_out": 951
+      },
+      {
+        "role": "judge",
+        "calls": 30,
+        "model": "qwen2.5:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 16170,
+        "latency_ms": 439901,
+        "tokens_out": 3770
+      },
+      {
+        "role": "agent",
+        "calls": 2,
+        "model": "llama3.2:3b",
+        "stage": "generate_agent",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 1000,
+        "latency_ms": 20802,
+        "tokens_out": 262
+      },
+      {
+        "role": "judge",
+        "calls": 34,
+        "model": "qwen2.5:3b",
+        "stage": "optimize",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 19198,
+        "latency_ms": 495528,
+        "tokens_out": 4230
+      }
+    ],
+    "total_calls": 212,
+    "failed_calls": 0,
+    "repaired_calls": 0,
+    "total_tokens_in": 150428,
+    "total_tokens_out": 17460
+  },
+  "readiness": "ready_with_limitations",
+  "iterations": [
+    {
+      "number": 1,
+      "accepted": true,
+      "decision": "accepted: dev 9->11, holdout 7->6",
+      "score_after": {
+        "dev": {
+          "total": 18,
+          "passed": 11,
+          "pass_rate": 0.6111
+        },
+        "holdout": {
+          "total": 10,
+          "passed": 6,
+          "pass_rate": 0.6
+        },
+        "overall": {
+          "total": 28,
+          "passed": 17,
+          "pass_rate": 0.6071
+        }
+      }
+    },
+    {
+      "number": 2,
+      "accepted": false,
+      "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+      "score_after": null
+    }
+  ],
+  "shortfalls": [],
+  "calibration": {
+    "fact": "Expense claims are submitted within 30 days",
+    "passed": true,
+    "controls": [
+      {
+        "control": "correct",
+        "correct": true,
+        "judge_status": "present",
+        "expected_present": true
+      },
+      {
+        "control": "perturbed_number",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      },
+      {
+        "control": "padded_wrong",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      }
+    ],
+    "source_case": "C01",
+    "low_confidence": false
+  },
+  "stop_reason": "gain below 1 case in iteration 2 (reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget))",
+  "agent_version": 2,
+  "readiness_rule": "ready: overall >= 85%, holdout >= 80%, refusal accuracy >= 80%, no must-refuse question answered, >= 20 cases, eval composition met. ready_with_limitations: overall >= 60% and holdout >= 50%. Otherwise not_ready.",
+  "eval_composition": {
+    "dev": 18,
+    "edge": 9,
+    "total": 28,
+    "holdout": 10,
+    "refusal": 7,
+    "answerable": 12,
+    "edge_subtypes": {
+      "ambiguous": 1,
+      "multi_doc": 2,
+      "missing_info": 2,
+      "contradiction": 2,
+      "false_premise": 2
+    }
+  },
+  "unsupported_topics": [
+    "salary bands for each job grade"
+  ],
+  "contradictions_verified": 2
+}

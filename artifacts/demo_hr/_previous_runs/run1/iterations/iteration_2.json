@@ -1,0 +1,181 @@
+{
+  "budget": {
+    "calls": 210,
+    "tokens": 165058,
+    "minutes": 26.64,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 2,
+  "version": 3,
+  "accepted": false,
+  "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section"
+      ],
+      "root_cause": "The agent failed to provide a clear and consistent response to the question about annual leave entitlement, citing conflicting information from different documents.",
+      "rejected_operator_picks": [
+        "cover_both"
+      ]
+    }
+  ],
+  "regressions": [],
+  "score_after": null,
+  "failed_cases": [
+    {
+      "case_id": "C13",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C17",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C20",
+      "reasons": [
+        "neither asked for clarification nor covered both readings"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "did not cite both conflicting documents"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C26",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C28",
+      "reasons": [
+        "did not state the facts from both documents"
+      ],
+      "category": "prompt_defect"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 18,
+      "passed": 11,
+      "pass_rate": 0.6111
+    },
+    "holdout": {
+      "total": 10,
+      "passed": 6,
+      "pass_rate": 0.6
+    },
+    "overall": {
+      "total": 28,
+      "passed": 17,
+      "pass_rate": 0.6071
+    }
+  },
+  "parent_version": 2,
+  "tests_affected": [
+    "C13",
+    "C15",
+    "C17",
+    "C20",
+    "C22",
+    "C26",
+    "C28"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 7 failing case(s) as evidence: This section clarifies the scope of the assistant's knowledge and limits its responses to ensure accuracy and consistency with the provided sources.",
+      "targets": [
+        "C13",
+        "C15",
+        "C17",
+        "C20",
+        "C22",
+        "C26",
+        "C28"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources.",
+            "+You can answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources. However, you cannot provide personal advice, book travel arrangements, or discuss specific dates for annual leave entitlement. Additionally, you cannot disclose bereavement leave policies or investigate complaints of retaliation. If you're unsure about a topic or need clarification, please refer to the provided sources or contact the relevant department."
+          ],
+          "from": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources. However, you cannot provide personal advice, book travel arrangements, or discuss specific dates for annual leave entitlement. Additionally, you cannot disclose bereavement leave policies or investigate complaints of retaliation. If you're unsure about a topic or need clarification, please refer to the provided sources or contact the relevant department."
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 7 failing case(s) as evidence: This section clarifies the scope of the assistant's knowledge and limits its responses to ensure accuracy and consistency with the provided sources.",
+      "targets": [
+        "C13",
+        "C15",
+        "C17",
+        "C20",
+        "C22",
+        "C26",
+        "C28"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources.",
+            "+You can answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources. However, you cannot provide personal advice, book travel arrangements, or discuss specific dates for annual leave entitlement. Additionally, you cannot disclose bereavement leave policies or investigate complaints of retaliation. If you're unsure about a topic or need clarification, please refer to the provided sources or contact the relevant department."
+          ],
+          "from": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, MA-11 annual leave entitlement, and MA-12 carrying forward leave, using only the provided sources. However, you cannot provide personal advice, book travel arrangements, or discuss specific dates for annual leave entitlement. Additionally, you cannot disclose bereavement leave policies or investigate complaints of retaliation. If you're unsure about a topic or need clarification, please refer to the provided sources or contact the relevant department."
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C08",
+    "C13",
+    "C15",
+    "C17",
+    "C18",
+    "C20",
+    "C22",
+    "C23",
+    "C25",
+    "C26",
+    "C28"
+  ],
+  "targeted_flipped_to_pass": []
+}

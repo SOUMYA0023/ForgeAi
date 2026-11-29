@@ -63,9 +63,16 @@ permissions are enforced by the runtime (a model asking for a tool the agent was
 
 ## Groundability guard
 
-1. Topics = must-answer list; capabilities and live-data needs come from the requirements draft.
-2. Topic coverage: retrieve top-4, ask the judge model for `supported/partial/unsupported` **plus a verbatim quote**;
-   code verifies the quote in the named (or any retrieved) chunk. An unverifiable "supported" is downgraded.
+1. Topics = must-answer list (capped at 12); capabilities and live-data needs come from the requirements draft, which
+   first drops items copied from the prompt's few-shot example and capabilities the brief never asked for (word overlap
+   ≥ 0.5 with the brief, or a brief sentence with similarity ≥ 0.72). Real runs showed a 3B model copying the example's
+   "calculate the total cost of several services", which would have justified a calculator for a policy agent.
+2. Topic coverage: the judge model only **extracts** (copy the sentence about the topic, or NONE). **Code decides**:
+   - supported: the quote is found in a retrieved chunk and is about the topic (topic-word overlap ≥ 0.34 or similarity ≥ 0.62);
+   - partial: no verified quote, but retrieval evidence is strong (top similarity ≥ 0.66 or ≥ 67% of topic words present);
+   - unsupported: neither. Only these move to refusal.
+   Why: a 3B judge answered "unsupported" for topics the documents plainly cover (similarity ~0.8). Measured on real runs,
+   covered topics score 0.69–0.86 top similarity; the planted salary-band gap scored 0.60 with none of its words present.
 3. Capabilities: matched to tools by embedding similarity to each tool's `selection_signals` (threshold 0.68; unrelated
    phrases score ~0.50–0.60 with bge-small) plus a data-coverage check.
 4. Contradictions: candidate pairs from (a) relevant chunks of two documents for the same topic and (b) the most similar
@@ -86,13 +93,17 @@ Adding a tool = one class file in `backend/app/tools/` (name, description, Pydan
 
 ## Eval generation
 
-- Answerable: one passage per call; the supporting quote must be found in the chunk; each key fact must be supported by
-  the quote (numbers/codes/keywords, else a judge yes/no whose span must be in the quote); leak check; dedupe (cos > 0.9).
-- Refusal: must-refuse topics, near-domain gaps and off-domain asks; each is checked unanswerable by retrieval plus a
-  quote-backed answerability call. If the judge can quote an answer that verifies, the case is dropped.
+- Answerable: one passage per call; the model writes quote → facts → question in that order; the quote must be found in
+  the chunk; each key fact must be supported by the quote (numbers/codes/keywords, else a judge yes/no whose span must be
+  in the quote) **and** answer the question (question–fact similarity ≥ 0.72; measured: answering facts 0.76–0.92,
+  same-passage-but-unrelated facts 0.59–0.69); leak check; dedupe (cos > 0.9).
+- Refusal: must-refuse topics, near-domain gaps and off-domain asks. **Both model families** (judge and agent) check each
+  one against the retrieved passages; if either quotes an answer that code finds in a passage and that covers ≥ 40% of the
+  question's content words, the case is dropped (a small judge alone missed answers; a merely related quote is not an answer).
 - Edge: multi-document (two passages from different documents, both quotes verified), ambiguous (both readings must
-  retrieve something relevant), false premise (code perturbs a verified number; the question must carry the false value
-  and not the true one), missing information (verified unanswerable), contradiction (from verified groundability conflicts).
+  retrieve something relevant), false premise (code perturbs a verified number; the question must carry the false value,
+  not the true one, and stay on the fact's subject), missing information (two-family unanswerable check), contradiction
+  (from verified groundability conflicts).
 - Expected chunk ids are recomputed by locating each supporting quote under the agent's *current* chunking, so retrieval
   misses stay measurable after the optimizer re-chunks.
 - Stratified 70/30 dev/holdout split by (category, subtype), deterministic.
@@ -102,7 +113,8 @@ Adding a tool = one class file in `backend/app/tools/` (name, description, Pydan
 Per case, in order, all evidence stored in `case_results.judge_evidence`:
 1. Contract (code). 2. Citations must point to retrieved chunks (code). 3. Refusal flag vs refusal language (code);
 disagreement is a failure. 4. Key facts one at a time: deterministic first (numbers incl. number words, identifiers,
-keyword overlap); only inconclusive facts go to the LLM, which must answer yes/no and quote the answer span; code
+keyword overlap; a short answer passes when every fact number the question lacks is in the answer and the rest of the
+fact's words come from the question); only inconclusive facts go to the LLM, which must answer yes/no and quote the answer span; code
 verifies the quote (and that it carries the fact's numbers). 5. Groundedness: the judge lists claims with a verbatim
 supporting quote from the retrieved context or tool output; code verifies each quote; unquotable claims are unsupported.
 
@@ -110,7 +122,8 @@ Bias defences: different judge family (self-preference); facts judged one at a t
 truncated at 1500 chars with the overflow counted as an unsupported claim (verbosity); fact and passage order shuffled
 with a per-case seed (position); 3 calibration controls per eval run — the real quote, the quote with a perturbed number,
 a long padded wrong answer — and any misgrade marks the LLM judge low-confidence, after which inconclusive facts count as
-unverified and groundedness is skipped (deterministic checks decide).
+unverified and groundedness is skipped (deterministic checks decide). The "correct" control states the fact plainly;
+an earlier version used the paraphrased source quote, which made a sound judge fail calibration.
 
 ## Critic and optimizer
 
@@ -130,6 +143,8 @@ diffs → run the targeted cases first; if none flips, revert immediately (saves
 
 ## Decisions
 
+- **Local Ollama for the committed runs.** The assignment allows a local model; free hosted tiers capped requests at 50/day,
+  below one build. `scripts/forge_local.sh` runs any `forge` command on llama3.2:3b (agent) + qwen2.5:3b (judge).
 - **Render instead of Hugging Face Spaces** for the backend: the owner has a Render account. Same Dockerfile; `PORT` is honoured.
 - **Python 3.11 in Docker**, 3.11 venv locally (system Python is 3.12; both work).
 - **Alembic migration 0001 calls `metadata.create_all(checkfirst=True)`**: idempotent and fast to ship tonight; later

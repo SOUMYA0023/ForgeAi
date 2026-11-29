@@ -1,0 +1,190 @@
+{
+  "budget": {
+    "calls": 211,
+    "tokens": 157368,
+    "minutes": 20.25,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 3,
+  "version": 4,
+  "accepted": false,
+  "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section",
+        "rewrite_section"
+      ],
+      "root_cause": "Insufficient key fact verification in response",
+      "rejected_operator_picks": []
+    },
+    {
+      "section": "scope_rules",
+      "category": "wrong_refusal",
+      "fallback": false,
+      "operators": [
+        "lower_min_relevance",
+        "add_scope_examples"
+      ],
+      "root_cause": "Refusal rule not applied correctly, failing to cite both expected documents.",
+      "rejected_operator_picks": []
+    }
+  ],
+  "regressions": [],
+  "score_after": null,
+  "failed_cases": [
+    {
+      "case_id": "C05",
+      "reasons": [
+        "key facts missing or unverified (1/2)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C10",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C20",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "refused a question it should answer",
+        "did not state the facts from both documents",
+        "did not cite both expected documents"
+      ],
+      "category": "wrong_refusal"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 15,
+      "passed": 11,
+      "pass_rate": 0.7333
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 3,
+      "pass_rate": 0.4286
+    },
+    "overall": {
+      "total": 22,
+      "passed": 14,
+      "pass_rate": 0.6364
+    }
+  },
+  "parent_version": 3,
+  "tests_affected": [
+    "C05",
+    "C10",
+    "C20",
+    "C22"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 3 failing case(s) as evidence: This revised section aims to improve the accuracy and completeness of the scope rules, ensuring that the assistant provides reliable information while acknowledging potential gaps in knowledge.",
+      "targets": [
+        "C05",
+        "C10",
+        "C20"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support.",
+            "+You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support, which is between 07:00 and 19:00 on weekdays. When answering questions, ensure you provide accurate and up-to-date information, including the importance of registering verification methods within 7 days of the password reset, and the recommended procedures for users who are unable to access the VPN after a password reset. If you are unsure about any aspect of these procedures, acknowledge the gap in information and direct the user to the relevant resources or contact the IT helpdesk."
+          ],
+          "from": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support, which is between 07:00 and 19:00 on weekdays. When answering questions, ensure you provide accurate and up-to-date information, including the importance of registering verification methods within 7 days of the password reset, and the recommended procedures for users who are unable to access the VPN after a password reset. If you are unsure about any aspect of these procedures, acknowledge the gap in information and direct the user to the relevant resources or contact the IT helpdesk."
+        }
+      ]
+    },
+    {
+      "reason": "relevance gate blocked answerable questions",
+      "targets": [
+        "C22"
+      ],
+      "category": "wrong_refusal",
+      "operator": "lower_min_relevance",
+      "json_patch": [
+        {
+          "op": "replace",
+          "from": 0.722,
+          "path": "/retrieval/min_relevance",
+          "value": 0.696
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 3 failing case(s) as evidence: This revised section aims to improve the accuracy and completeness of the scope rules, ensuring that the assistant provides reliable information while acknowledging potential gaps in knowledge.",
+      "targets": [
+        "C05",
+        "C10",
+        "C20"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1 @@",
+            "-You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support.",
+            "+You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support, which is between 07:00 and 19:00 on weekdays. When answering questions, ensure you provide accurate and up-to-date information, including the importance of registering verification methods within 7 days of the password reset, and the recommended procedures for users who are unable to access the VPN after a password reset. If you are unsure about any aspect of these procedures, acknowledge the gap in information and direct the user to the relevant resources or contact the IT helpdesk."
+          ],
+          "from": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support.",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You can answer questions about MA-1 self-service password reset, MA-2 password rules, MA-3 who can use the VPN, MA-4 installing the client, MA-5 connecting to the VPN, MA-6 new laptop requests, MA-7 lost or stolen equipment, MA-8 reporting a security incident, and MA-9 incident severity. Please note that you should not provide information on accessing the company network from home or connecting to the VPN for non-permanent staff. Additionally, you should acknowledge gaps in information when answering questions about procedures for users unable to access the VPN after a password reset. Key details to consider when answering questions include the deadline for registering verification methods, the recommended procedures for reporting lost or stolen equipment, and the time frames for reporting security incidents. You should also be aware of the specific hours during which IT helpdesk assistance is available for password reset support, which is between 07:00 and 19:00 on weekdays. When answering questions, ensure you provide accurate and up-to-date information, including the importance of registering verification methods within 7 days of the password reset, and the recommended procedures for users who are unable to access the VPN after a password reset. If you are unsure about any aspect of these procedures, acknowledge the gap in information and direct the user to the relevant resources or contact the IT helpdesk."
+        }
+      ]
+    },
+    {
+      "reason": "relevance gate blocked answerable questions",
+      "targets": [
+        "C22"
+      ],
+      "category": "wrong_refusal",
+      "operator": "lower_min_relevance",
+      "json_patch": [
+        {
+          "op": "replace",
+          "from": 0.722,
+          "path": "/retrieval/min_relevance",
+          "value": 0.696
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C01",
+    "C05",
+    "C10",
+    "C17",
+    "C19",
+    "C20",
+    "C21",
+    "C22"
+  ],
+  "targeted_flipped_to_pass": []
+}

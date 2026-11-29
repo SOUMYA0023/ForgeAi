@@ -1,0 +1,277 @@
+{
+  "budget": {
+    "calls": 159,
+    "tokens": 113344,
+    "minutes": 15.84,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 1,
+  "version": 2,
+  "accepted": false,
+  "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section"
+      ],
+      "root_cause": "Insufficient or missing key facts and unverified information in the training data, leading to incorrect or incomplete responses to multi-fact question types.",
+      "rejected_operator_picks": [
+        "role"
+      ]
+    },
+    {
+      "section": "scope_rules",
+      "category": "hallucination",
+      "fallback": false,
+      "operators": [
+        "raise_min_relevance",
+        "citation_per_claim"
+      ],
+      "root_cause": "The model failed to correctly apply the scope rules, leading to the hallucination of new brake pads not being included in economy class flights.",
+      "rejected_operator_picks": []
+    }
+  ],
+  "regressions": [],
+  "score_after": null,
+  "failed_cases": [
+    {
+      "case_id": "C04",
+      "reasons": [
+        "key facts missing or unverified (0/2)",
+        "no citation to an expected document"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C06",
+      "reasons": [
+        "key facts missing or unverified (1/2)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C13",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C17",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C19",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C20",
+      "reasons": [
+        "neither asked for clarification nor covered both readings"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "did not cite both conflicting documents"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C24",
+      "reasons": [
+        "did not correct the false premise with the documented value"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C26",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C28",
+      "reasons": [
+        "did not state the facts from both documents"
+      ],
+      "category": "prompt_defect"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 19,
+      "passed": 8,
+      "pass_rate": 0.4211
+    },
+    "holdout": {
+      "total": 9,
+      "passed": 7,
+      "pass_rate": 0.7778
+    },
+    "overall": {
+      "total": 28,
+      "passed": 15,
+      "pass_rate": 0.5357
+    }
+  },
+  "parent_version": 1,
+  "tests_affected": [
+    "C04",
+    "C06",
+    "C13",
+    "C15",
+    "C17",
+    "C19",
+    "C20",
+    "C22",
+    "C26",
+    "C28",
+    "C24"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 10 failing case(s) as evidence: This revised scope ensures that the assistant only provides accurate and relevant information within the provided sources, while refusing to answer questions that fall outside its scope or require per",
+      "targets": [
+        "C04",
+        "C06",
+        "C13",
+        "C15",
+        "C17",
+        "C19",
+        "C20",
+        "C22",
+        "C26",
+        "C28"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,2 +1,2 @@",
+            "-You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources.",
+            "+You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources. Topics you answer from your sources include: MA-1 leave entitlements, MA-3 public holidays, MA-5 expense claims, MA-6 working hours, MA-7 overtime, and MA-11 annual leave entitlement. You will not answer questions about individual employees' personal cases, salary bands for each job grade, or specific dates for business trips, annual leave entitlement, or expense claims. You will also not provide personal assistance with booking flights or itemizing receipts.",
+            " Topics you answer from your sources:"
+          ],
+          "from": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources.\nTopics you answer from your sources:\n- carrying forward leave",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources. Topics you answer from your sources include: MA-1 leave entitlements, MA-3 public holidays, MA-5 expense claims, MA-6 working hours, MA-7 overtime, and MA-11 annual leave entitlement. You will not answer questions about individual employees' personal cases, salary bands for each job grade, or specific dates for business trips, annual leave entitlement, or expense claims. You will also not provide personal assistance with booking flights or itemizing receipts.\nTopics you answer from your sources:\n- carrying forward leave"
+        }
+      ]
+    },
+    {
+      "reason": "unsupported or uncited claims",
+      "targets": [
+        "C24"
+      ],
+      "category": "hallucination",
+      "operator": "citation_per_claim",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+            "+Cite after every claim. If you cannot cite a claim, remove it."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it."
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 10 failing case(s) as evidence: This revised scope ensures that the assistant only provides accurate and relevant information within the provided sources, while refusing to answer questions that fall outside its scope or require per",
+      "targets": [
+        "C04",
+        "C06",
+        "C13",
+        "C15",
+        "C17",
+        "C19",
+        "C20",
+        "C22",
+        "C26",
+        "C28"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,2 +1,2 @@",
+            "-You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources.",
+            "+You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources. Topics you answer from your sources include: MA-1 leave entitlements, MA-3 public holidays, MA-5 expense claims, MA-6 working hours, MA-7 overtime, and MA-11 annual leave entitlement. You will not answer questions about individual employees' personal cases, salary bands for each job grade, or specific dates for business trips, annual leave entitlement, or expense claims. You will also not provide personal assistance with booking flights or itemizing receipts.",
+            " Topics you answer from your sources:"
+          ],
+          "from": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources.\nTopics you answer from your sources:\n- carrying forward leave",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You answer questions about MA-1 leave entitlements, MA-2 requesting leave, MA-3 public holidays, MA-4 business travel, MA-5 expense claims, MA-6 working hours, MA-7 overtime, MA-8 remote work, MA-9 code of conduct, and MA-11 annual leave entitlement, using only the provided sources. Topics you answer from your sources include: MA-1 leave entitlements, MA-3 public holidays, MA-5 expense claims, MA-6 working hours, MA-7 overtime, and MA-11 annual leave entitlement. You will not answer questions about individual employees' personal cases, salary bands for each job grade, or specific dates for business trips, annual leave entitlement, or expense claims. You will also not provide personal assistance with booking flights or itemizing receipts.\nTopics you answer from your sources:\n- carrying forward leave"
+        }
+      ]
+    },
+    {
+      "reason": "unsupported or uncited claims",
+      "targets": [
+        "C24"
+      ],
+      "category": "hallucination",
+      "operator": "citation_per_claim",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+            "+Cite after every claim. If you cannot cite a claim, remove it."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it."
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C04",
+    "C06",
+    "C13",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C22",
+    "C24",
+    "C25",
+    "C26",
+    "C28"
+  ],
+  "targeted_flipped_to_pass": []
+}

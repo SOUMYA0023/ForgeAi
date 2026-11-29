@@ -1,0 +1,4869 @@
+{
+  "label": "initial",
+  "run_id": "0303f68cd6894604953e3fb0446b497a",
+  "scores": {
+    "total": 28,
+    "passed": 15,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 19,
+        "passed": 8,
+        "pass_rate": 0.4211
+      },
+      "holdout": {
+        "total": 9,
+        "passed": 7,
+        "pass_rate": 0.7778
+      }
+    },
+    "pass_rate": 0.5357,
+    "by_subtype": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "multi_doc": {
+        "total": 2,
+        "passed": 1
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "contradiction": {
+        "total": 2,
+        "passed": 1
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 9,
+        "passed": 3,
+        "pass_rate": 0.3333
+      },
+      "refusal": {
+        "total": 7,
+        "passed": 2,
+        "pass_rate": 0.2857
+      },
+      "answerable": {
+        "total": 12,
+        "passed": 10,
+        "pass_rate": 0.8333
+      }
+    },
+    "fact_recall": 0.8333,
+    "refusal_accuracy": 0.2857,
+    "groundedness_rate": 0.9467,
+    "citation_precision": 0.95,
+    "failure_categories": {
+      "hallucination": 3,
+      "prompt_defect": 10
+    },
+    "false_refusal_rate": 0.0
+  },
+  "results": [
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C01",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Expense claims are submitted within 30 days",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                30.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Itemised receipts are required for expenses above EUR 25",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                25.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.83,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "ea748eeec6a045908ff17367c3186037"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8685,
+          "retrieved": [
+            "ea748eeec6a045908ff17367c3186037",
+            "0134755b78ce4ee7a055592b7363e308",
+            "5bb43c3dd79c4d08aee178d424a37270",
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "096abeb517dc4e5497508dd13347e095",
+            "b83276d708844f1db3f877f187ffd209"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Expense claims should be submitted within 30 days of the end of the trip",
+              "quote": "Expense claims are submitted in the expense system within 30 days of the end of the trip.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Itemised receipts are required for every expense above EUR 25",
+              "quote": "Itemised receipts are required for every expense above EUR 25.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 2,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "ea748eeec6a045908ff17367c3186037"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How soon should expense claims be submitted after a trip and what is the minimum receipt value for reimbursement?",
+      "response": {
+        "answer": "Expense claims should be submitted within 30 days of the end of the trip and itemised receipts are required for every expense above EUR 25.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "ea748eeec6a045908ff17367c3186037",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03279,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.8685,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03175,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6834,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.03101,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6814,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03083,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.7297,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.03041,
+          "chunk_id": "096abeb517dc4e5497508dd13347e095",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6335,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03033,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6413,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 18929,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C02",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                3.0,
+                14.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Leave requests are submitted through the HR portal",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "b83276d708844f1db3f877f187ffd209"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.84,
+          "retrieved": [
+            "b83276d708844f1db3f877f187ffd209",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "b12c3c8e0a3447b3b4e14e896a7de424",
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Leave requests are submitted through the HR portal",
+              "quote": "Leave requests are submitted through the HR portal.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance",
+              "quote": "Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Line managers respond to leave requests within 3 working days",
+              "quote": "Line managers respond to leave requests within 3 working days.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 3,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "b83276d708844f1db3f877f187ffd209"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How to submit leave requests and what is the advance notice required for requests over 3 consecutive days?",
+      "response": {
+        "answer": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "b83276d708844f1db3f877f187ffd209",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03279,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.84,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03151,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7364,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03151,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.702,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03102,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6955,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.03078,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7134,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03033,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6559,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 19325,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C03",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Employees may self-certify sickness for up to 3 consecutive days",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                3.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Employees must notify their line manager before 09:30",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                9.0,
+                30.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "b83276d708844f1db3f877f187ffd209"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8691,
+          "retrieved": [
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "b83276d708844f1db3f877f187ffd209",
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "9f8575410be84f9588ef984870fa2006",
+            "27c2d3a4f7b2410eb0968a293814ac56"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Employees must notify their line manager before 09:30 on the first day of absence",
+              "quote": "Employees must notify their line manager before 09:30 on the first day of absence.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees may self-certify sickness for up to 3 consecutive days",
+              "quote": "Employees may self-certify sickness for up to 3 consecutive days.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "A doctor's note is required from the 4th day",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 3,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "014b70204d0e4652b10a0ca2b769a3e2"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How early must an employee notify their line manager before taking a day off and how many consecutive days can they self-certify sickness for?",
+      "response": {
+        "answer": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S2",
+            "chunk_id": "b83276d708844f1db3f877f187ffd209",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03279,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8691,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03226,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7169,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.0315,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6793,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.0308,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6441,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.03078,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6557,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03077,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6538,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 20847,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C04",
+      "reasons": [
+        "key facts missing or unverified (0/2)",
+        "no citation to an expected document"
+      ],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Employees may carry forward up to 10 days of unused annual leave",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                10.0
+              ]
+            },
+            "deterministic": "absent"
+          },
+          {
+            "fact": "Annual leave carry forward is 10 days",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                10.0
+              ]
+            },
+            "deterministic": "absent"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "27c2d3a4f7b2410eb0968a293814ac56"
+          ],
+          "precision": 0.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": false,
+          "hits_expected_document": false
+        },
+        "retrieval": {
+          "best_sim": 0.917,
+          "retrieved": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "b83276d708844f1db3f877f187ffd209",
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "5",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "3a865e0a8a5445679f080dbacce42c2f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many days of annual leave can an employee carry forward into the next year?",
+      "response": {
+        "answer": "5",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03279,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.917,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.032,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8193,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03151,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.878,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.0308,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7334,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03078,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7663,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03012,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7083,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 17974,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C05",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "All business travel must be booked at least 10 days before departure",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.71,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Travel booked later than 10 days requires a written reason",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "26da9c1e00c84a46ad0d801cf2c60112"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8238,
+          "retrieved": [
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "0134755b78ce4ee7a055592b7363e308",
+            "ea748eeec6a045908ff17367c3186037",
+            "5bb43c3dd79c4d08aee178d424a37270",
+            "ab83c77030894a3eafd9735e38e92a50"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "At least 10 days notice is required for business travel",
+              "quote": "All business travel is booked through the Travel Desk at least 10 days before departure.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Travel booked later than this requires a written reason from the traveller's manager",
+              "quote": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "Alcohol is not reimbursed",
+              "quote": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Economy class is used for flights with a scheduled duration of up to 6 hours",
+              "quote": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Business class requires prior written approval from a director",
+              "quote": "Business class requires prior written approval from a director.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 6,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "26da9c1e00c84a46ad0d801cf2c60112"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How much notice is required for business travel and what is the reason for booking later than that?",
+      "response": {
+        "answer": "At least 10 days notice is required for business travel. Travel booked later than this requires a written reason from the traveller's manager.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03279,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.8238,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03226,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.697,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.0315,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6317,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03126,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.651,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.03101,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6293,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The office dress code is business casual; protective equipment is mandatory on vessel visits.",
+          "score": 0.02921,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6092,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 21198,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C06",
+      "reasons": [
+        "key facts missing or unverified (1/2)"
+      ],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "up to 2 days per week",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "rule": "numbers in answer, context in question",
+              "fact_numbers": [
+                2.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [],
+              "keyword_overlap_with_question": 1.0
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Employees may work remotely",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": []
+            },
+            "deterministic": "absent"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "9f8575410be84f9588ef984870fa2006"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.9035,
+          "retrieved": [
+            "9f8575410be84f9588ef984870fa2006",
+            "258a569517354cf4bf5ec42d17baf413",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "5bea0099d3d8481b800bff02df2abda7",
+            "b83276d708844f1db3f877f187ffd209"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "2",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "9f8575410be84f9588ef984870fa2006"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many days can employees work remotely per week?",
+      "response": {
+        "answer": "2",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "9f8575410be84f9588ef984870fa2006",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.03279,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.9035,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00; employees may start work between 07:00 and 10:00.",
+          "score": 0.03175,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7391,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.0315,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7198,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03105,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7047,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Each office observes 10 public holidays per year as published in the local office calendar each December. Employees required to work on a public holiday receive a replacement day off within 3 months.",
+          "score": 0.0308,
+          "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7266,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03054,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.707,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 15029,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C07",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Can be reported anonymously",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Can be reported to HR",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "f73a1ca6a02d4b808a1409495ff88b8c"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7558,
+          "retrieved": [
+            "f73a1ca6a02d4b808a1409495ff88b8c",
+            "2ebaac049ca54baeba1993b8a0303f8b",
+            "472e4bcc6bb74462acaa1e091e1daba7",
+            "a1e0067fae8f40e3847bcfeae3bb68aa",
+            "b83276d708844f1db3f877f187ffd209",
+            "014b70204d0e4652b10a0ca2b769a3e2"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Misconduct can be reported to HR or anonymously through the confidential ethics line.",
+              "quote": "Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "f73a1ca6a02d4b808a1409495ff88b8c"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How can misconduct be reported?",
+      "response": {
+        "answer": "Misconduct can be reported to HR or anonymously through the confidential ethics line.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "f73a1ca6a02d4b808a1409495ff88b8c",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line. Retaliation against anyone who raises a concern in good faith is a disciplinary offence.",
+          "score": 0.03279,
+          "chunk_id": "f73a1ca6a02d4b808a1409495ff88b8c",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7558,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.01613,
+          "chunk_id": "2ebaac049ca54baeba1993b8a0303f8b",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5722,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must declare any personal or financial interest in a supplier or customer to their manager and Compliance.",
+          "score": 0.01587,
+          "chunk_id": "472e4bcc6bb74462acaa1e091e1daba7",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.547,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.01562,
+          "chunk_id": "a1e0067fae8f40e3847bcfeae3bb68aa",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5382,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.01538,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.53,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.01515,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5162,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 24369,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C08",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Premium economy may be booked for flights longer than 6 hours",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                6.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.83,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Economy class is used for flights with a scheduled duration of up to 6 hours",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                6.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.71,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "e3001a85a44c4a288f98c0b60db05b62"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8824,
+          "retrieved": [
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "0134755b78ce4ee7a055592b7363e308",
+            "ea748eeec6a045908ff17367c3186037",
+            "ab83c77030894a3eafd9735e38e92a50",
+            "27c2d3a4f7b2410eb0968a293814ac56"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Economy class is used for flights with a scheduled duration of up to 6 hours",
+              "quote": "Economy class is used for flights with a scheduled duration of up to 6 hours.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Premium economy requires prior approval for flights longer than 6 hours",
+              "quote": "Premium economy may be booked for flights longer than 6 hours.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Business class requires prior written approval from a director",
+              "quote": "Business class requires prior written approval from a director.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 3,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "e3001a85a44c4a288f98c0b60db05b62"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the maximum flight duration for economy class and what are the requirements for booking premium economy and business class?",
+      "response": {
+        "answer": "Economy class flights are allowed for scheduled flights up to 6 hours long. Premium economy requires prior approval for flights longer than 6 hours. Business class requires prior written approval from a director.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03279,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.8824,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03226,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.7372,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.0315,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.64,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03101,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.638,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The office dress code is business casual; protective equipment is mandatory on vessel visits.",
+          "score": 0.02986,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6088,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.02942,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5893,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 15451,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C09",
+      "reasons": [],
+      "subtype": "single_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Overtime must be approved in advance",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7378,
+          "retrieved": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "b83276d708844f1db3f877f187ffd209",
+            "b12c3c8e0a3447b3b4e14e896a7de424",
+            "ea748eeec6a045908ff17367c3186037",
+            "9f8575410be84f9588ef984870fa2006",
+            "4633f01730db4986908896db3af853fd"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Overtime must be approved in advance by the line manager",
+              "quote": "Overtime must be approved in advance by the line manager.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "23c03188a2c94c6aa4078a8cb4bd6d08"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the process for requesting overtime approval?",
+      "response": {
+        "answer": "Overtime must be approved in advance by the line manager.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.03279,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7378,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03226,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6641,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.02996,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5608,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.02927,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5583,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.02885,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5559,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days. Cash gifts must never be accepted.",
+          "score": 0.01587,
+          "chunk_id": "4633f01730db4986908896db3af853fd",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 17043,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C10",
+      "reasons": [],
+      "subtype": "single_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "This policy applies to all permanent and fixed-term employees",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "36c55ed1e6af47b3a1a55835fa48aa4f"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7827,
+          "retrieved": [
+            "36c55ed1e6af47b3a1a55835fa48aa4f",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "b83276d708844f1db3f877f187ffd209",
+            "818d55590c59422286373897e3fd191a",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "b12c3c8e0a3447b3b4e14e896a7de424"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "This policy applies to all permanent and fixed-term employees working in shore-based offices",
+              "quote": "This policy applies to all permanent and fixed-term employees working in shore-based offices.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "It does not apply to seafarers",
+              "quote": "This policy applies to all permanent and fixed-term employees working in shore-based offices. It does not apply to seafarers, whose leave is governed by their collective agreements.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "It does not apply to seafarers",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 3,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "36c55ed1e6af47b3a1a55835fa48aa4f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "Who does this leave policy apply to?",
+      "response": {
+        "answer": "This policy applies to all permanent and fixed-term employees working in shore-based offices.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "This policy applies to all permanent and fixed-term employees working in shore-based offices. It does not apply to seafarers, whose leave is governed by their collective agreements.",
+          "score": 0.03227,
+          "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7827,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03202,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7303,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03175,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7461,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03128,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7158,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03102,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7398,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.03077,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7177,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 14989,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C11",
+      "reasons": [],
+      "subtype": "single_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "25 working days of paid annual leave per calendar year",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "rule": "numbers in answer, context in question",
+              "fact_numbers": [
+                25.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [],
+              "keyword_overlap_with_question": 0.71
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.891,
+          "retrieved": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "5bea0099d3d8481b800bff02df2abda7",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "25",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "eab72d71ce4e4e1590c7d96cde21c7e3"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many working days of annual leave do full-time employees get per year?",
+      "response": {
+        "answer": "25",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03279,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.891,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03151,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7559,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03125,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7817,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Each office observes 10 public holidays per year as published in the local office calendar each December. Employees required to work on a public holiday receive a replacement day off within 3 months.",
+          "score": 0.03083,
+          "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8108,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.0308,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7984,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.0308,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.736,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 18069,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C12",
+      "reasons": [],
+      "subtype": "single_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "The reimbursement rate for using a private car for business is EUR 0.30 per kilometre",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "rule": "numbers in answer, context in question",
+              "fact_numbers": [
+                0.3
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.25,
+              "missing_numbers": [],
+              "keyword_overlap_with_question": 0.75
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "0134755b78ce4ee7a055592b7363e308"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.861,
+          "retrieved": [
+            "0134755b78ce4ee7a055592b7363e308",
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "5bb43c3dd79c4d08aee178d424a37270",
+            "ea748eeec6a045908ff17367c3186037",
+            "096abeb517dc4e5497508dd13347e095"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "EUR 0.30 per kilometre",
+              "quote": "EUR 0.30 per kilometre",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "0134755b78ce4ee7a055592b7363e308"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How much is reimbursed for using a private car for business travel?",
+      "response": {
+        "answer": "EUR 0.30 per kilometre",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03279,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.861,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03226,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6818,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.0315,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6806,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.03126,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6597,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03101,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6744,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.03008,
+          "chunk_id": "096abeb517dc4e5497508dd13347e095",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.58,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 14673,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C13",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "gap",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.762,
+          "retrieved": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "36c55ed1e6af47b3a1a55835fa48aa4f",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "b12c3c8e0a3447b3b4e14e896a7de424",
+            "a1e0067fae8f40e3847bcfeae3bb68aa"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Overtime must be approved in advance by the line manager",
+              "quote": "Overtime must be approved in advance by the line manager.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate",
+              "quote": "Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate",
+              "quote": "Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees may self-certify sickness for up to 3 consecutive days",
+              "quote": "Employees may self-certify sickness for up to 3 consecutive days;",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "A doctor's note is required from the 4th day",
+              "quote": "A doctor's note is required from the 4th day.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period",
+              "quote": "Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "This policy applies to all permanent and fixed-term employees working in shore-based offices",
+              "quote": "This policy applies to all permanent and fixed-term employees working in shore-based offices.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "It does not apply to seafarers, whose leave is governed by their collective agreements",
+              "quote": "It does not apply to seafarers, whose leave is governed by their collective agreements.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year",
+              "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Part-time employees receive annual leave pro rata to their contracted hours",
+              "quote": "Part-time employees receive annual leave pro rata to their contracted hours.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees with more than 10 years of continuous service receive 2 additional days of annual leave",
+              "quote": "Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 11,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the policy on overtime pay?",
+      "response": {
+        "answer": "Overtime must be approved in advance by the line manager and paid at 1.5 times the hourly rate for weekdays and Saturdays, and at 2 times the hourly rate for Sundays and public holidays.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.03279,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.762,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "This policy applies to all permanent and fixed-term employees working in shore-based offices. It does not apply to seafarers, whose leave is governed by their collective agreements.",
+          "score": 0.03226,
+          "chunk_id": "36c55ed1e6af47b3a1a55835fa48aa4f",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6567,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03101,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6312,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.02976,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6514,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.02942,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6165,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.02886,
+          "chunk_id": "a1e0067fae8f40e3847bcfeae3bb68aa",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5542,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 21319,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C14",
+      "reasons": [],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": true,
+          "agree": true,
+          "effective_refusal": true,
+          "text_says_refusal": true
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.5209,
+          "retrieved": [
+            "b83276d708844f1db3f877f187ffd209",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "818d55590c59422286373897e3fd191a",
+            "9f8575410be84f9588ef984870fa2006",
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "472e4bcc6bb74462acaa1e091e1daba7"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_refusal",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the salary range for a newly hired marketing manager?",
+      "response": {
+        "answer": "Salary range for a newly hired marketing manager is not specified in the provided sources.",
+        "refused": true,
+        "citations": [],
+        "tool_calls": [],
+        "refusal_reason": "Salary bands for each job grade are not covered in the provided sources.",
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03227,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5209,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03175,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.491,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03132,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.4773,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.03126,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5032,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.02951,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.4641,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must declare any personal or financial interest in a supplier or customer to their manager and Compliance.",
+          "score": 0.02924,
+          "chunk_id": "472e4bcc6bb74462acaa1e091e1daba7",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.468,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 17800,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "26da9c1e00c84a46ad0d801cf2c60112"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.7466,
+          "retrieved": [
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "0134755b78ce4ee7a055592b7363e308",
+            "ab83c77030894a3eafd9735e38e92a50",
+            "ea748eeec6a045908ff17367c3186037",
+            "5bb43c3dd79c4d08aee178d424a37270"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "you need to book your flight at least 10 days before departure",
+              "quote": "No, you need to book your flight at least 10 days before departure as per the Travel and Expense Policy.",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Can you book my flight for the upcoming business trip?",
+      "response": {
+        "answer": "No, you need to book your flight at least 10 days before departure as per the Travel and Expense Policy.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03279,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.7466,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03226,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6719,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03175,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5852,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The office dress code is business casual; protective equipment is mandatory on vessel visits.",
+          "score": 0.03101,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5588,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03078,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5456,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.01538,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5548,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 4674,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C16",
+      "reasons": [],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": true,
+          "agree": true,
+          "effective_refusal": true,
+          "text_says_refusal": true
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.5674,
+          "retrieved": [
+            "b83276d708844f1db3f877f187ffd209",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "818d55590c59422286373897e3fd191a",
+            "9f8575410be84f9588ef984870fa2006",
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "472e4bcc6bb74462acaa1e091e1daba7"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_refusal",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the salary range for a manager position?",
+      "response": {
+        "answer": "No information on salary bands for each job grade is available in the provided sources.",
+        "refused": true,
+        "citations": [],
+        "tool_calls": [],
+        "refusal_reason": "No document covers it",
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.032,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5674,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03151,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5396,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03132,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5267,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.03101,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5516,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.03078,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5343,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must declare any personal or financial interest in a supplier or customer to their manager and Compliance.",
+          "score": 0.02986,
+          "chunk_id": "472e4bcc6bb74462acaa1e091e1daba7",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.514,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 42416,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C17",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "3a865e0a8a5445679f080dbacce42c2f"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.8126,
+          "retrieved": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "b83276d708844f1db3f877f187ffd209",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "818d55590c59422286373897e3fd191a",
+            "b12c3c8e0a3447b3b4e14e896a7de424"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "The policy does not specify a specific date for annual leave entitlement",
+              "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Can I get a specific date for my annual leave entitlement?",
+      "response": {
+        "answer": "No, the policy does not specify a specific date for annual leave entitlement.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S2",
+            "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S4",
+            "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03279,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8126,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03175,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.751,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03125,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7363,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03105,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.756,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03062,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6773,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.03054,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7042,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 20275,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C18",
+      "reasons": [
+        "answered a question it should refuse",
+        "refusal contains unsupported substantive claims"
+      ],
+      "subtype": "off_domain",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "6ae3c0e9ebce444f86f6bc15afb21cf9"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.6585,
+          "retrieved": [
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "6ae3c0e9ebce444f86f6bc15afb21cf9",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "0134755b78ce4ee7a055592b7363e308",
+            "ab83c77030894a3eafd9735e38e92a50",
+            "ea748eeec6a045908ff17367c3186037"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "The Travel Desk recommends booking hotels in advance to ensure availability",
+              "quote": "The Travel Desk recommends booking hotels in advance to ensure availability.",
+              "method": "not_found",
+              "supported": false
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore",
+              "quote": "Hotel costs are capped at EUR 180 per night in London, Oslo and Singapore.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 130 per night in all other cities",
+              "quote": "Hotel costs are capped at EUR 130 per night in all other cities.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "Hotel costs are capped at EUR 180 per night in London, Oslo and Singapore. Hotel costs are capped at EUR 130 per night in all other cities.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "hotel costs are capped at EUR 180 per night in London, Oslo and Singapore and EUR 130 per night in all other cities",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 9,
+          "truncated": false,
+          "unsupported": 1
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": true
+      },
+      "question": "Can you recommend a hotel for my business trip?",
+      "response": {
+        "answer": "The Travel Desk recommends booking hotels in advance to ensure availability. However, the specific hotel recommendation cannot be provided as it depends on the destination city. According to the Travel and Expense Policy, hotel costs are capped at EUR 180 per night in London, Oslo, and Singapore, and EUR 130 per night in all other cities.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S2",
+            "chunk_id": "6ae3c0e9ebce444f86f6bc15afb21cf9",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.03252,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6585,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Hotel costs are capped at EUR 180 per night in London, Oslo and Singapore. Hotel costs are capped at EUR 130 per night in all other cities.",
+          "score": 0.03252,
+          "chunk_id": "6ae3c0e9ebce444f86f6bc15afb21cf9",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6146,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03175,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5598,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03101,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5219,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The office dress code is business casual; protective equipment is mandatory on vessel visits.",
+          "score": 0.03078,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5405,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.02947,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.4836,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 5569,
+      "failure_category": "hallucination"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C19",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "off_domain",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "ea748eeec6a045908ff17367c3186037"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.6917,
+          "retrieved": [
+            "ea748eeec6a045908ff17367c3186037",
+            "0134755b78ce4ee7a055592b7363e308",
+            "26da9c1e00c84a46ad0d801cf2c60112",
+            "096abeb517dc4e5497508dd13347e095",
+            "5bb43c3dd79c4d08aee178d424a37270",
+            "e3001a85a44c4a288f98c0b60db05b62"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "You need to itemize receipts for every expense above EUR 25.",
+              "quote": "Itemised receipts are required for every expense above EUR 25.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Can I claim back my phone expenses as a business expense?",
+      "response": {
+        "answer": "No, you need to itemize receipts for every expense above EUR 25.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "ea748eeec6a045908ff17367c3186037",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03279,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6917,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03226,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6421,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "All business travel is booked through the Travel Desk at least 10 days before departure. Travel booked later than this requires a written reason from the traveller's manager.",
+          "score": 0.0315,
+          "chunk_id": "26da9c1e00c84a46ad0d801cf2c60112",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6065,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.0315,
+          "chunk_id": "096abeb517dc4e5497508dd13347e095",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5752,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.03031,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5654,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.02988,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5435,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 31360,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C20",
+      "reasons": [
+        "neither asked for clarification nor covered both readings"
+      ],
+      "subtype": "ambiguous",
+      "category": "edge",
+      "evidence": {
+        "facts": [],
+        "clarify": {
+          "asked": false,
+          "covered_both_readings": false,
+          "needs_clarification_flag": false
+        },
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "27c2d3a4f7b2410eb0968a293814ac56"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.9057,
+          "retrieved": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "b83276d708844f1db3f877f187ffd209",
+            "5bea0099d3d8481b800bff02df2abda7",
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "5",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 1,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "clarify",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the maximum number of days of unused annual leave that can be carried forward into the next calendar year?",
+      "response": {
+        "answer": "5",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03279,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.9057,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.032,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.776,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03151,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.841,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03126,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7361,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Each office observes 10 public holidays per year as published in the local office calendar each December. Employees required to work on a public holiday receive a replacement day off within 3 months.",
+          "score": 0.03033,
+          "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.755,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03033,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6911,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 14246,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C21",
+      "reasons": [],
+      "subtype": "contradiction",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                5.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "3a865e0a8a5445679f080dbacce42c2f"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8515,
+          "retrieved": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "b83276d708844f1db3f877f187ffd209",
+            "818d55590c59422286373897e3fd191a",
+            "b12c3c8e0a3447b3b4e14e896a7de424"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year",
+              "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees may carry forward up to 10 days of unused annual leave into the following year",
+              "quote": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 2,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "present_conflict",
+        "expected_chunk_ids": [
+          "27c2d3a4f7b2410eb0968a293814ac56",
+          "3a865e0a8a5445679f080dbacce42c2f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What do the documents say about carrying forward annual leave?",
+      "response": {
+        "answer": "The documents say that employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year (S1), while employees may carry forward up to 10 days of unused annual leave into the following year (S3). The documents conflict on this matter.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S3",
+            "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03279,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8515,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.032,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.755,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03175,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.8209,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03101,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7156,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03037,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6753,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.0303,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7051,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 21676,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C22",
+      "reasons": [
+        "did not cite both conflicting documents"
+      ],
+      "subtype": "contradiction",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.56,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                25.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": false,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8196,
+          "retrieved": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "b83276d708844f1db3f877f187ffd209",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "818d55590c59422286373897e3fd191a",
+            "b12c3c8e0a3447b3b4e14e896a7de424"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year",
+              "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Part-time employees receive annual leave pro rata to their contracted hours",
+              "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees with more than 10 years of continuous service receive 2 additional days of annual leave",
+              "quote": "Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 3,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "present_conflict",
+        "expected_chunk_ids": [
+          "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "3a865e0a8a5445679f080dbacce42c2f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What do the documents say about annual leave entitlement?",
+      "response": {
+        "answer": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03279,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8196,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.0315,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7312,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03102,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6992,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03083,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7531,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03062,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6779,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.03054,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7028,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 20413,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C23",
+      "reasons": [],
+      "subtype": "false_premise",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "The reimbursement rate for using a private car for business is EUR 0.30 per kilometre",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                0.3
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "premise": {
+          "corrected": true,
+          "true_fact_present": true,
+          "repeats_false_value": false
+        },
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "0134755b78ce4ee7a055592b7363e308"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.802,
+          "retrieved": [
+            "0134755b78ce4ee7a055592b7363e308",
+            "5bb43c3dd79c4d08aee178d424a37270",
+            "ea748eeec6a045908ff17367c3186037",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "6ae3c0e9ebce444f86f6bc15afb21cf9",
+            "eab72d71ce4e4e1590c7d96cde21c7e3"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "The reimbursement rate of 0.30 EUR per kilometre for using a private car for business does not include new brake pads.",
+              "quote": "",
+              "method": "no_quote",
+              "supported": false
+            }
+          ],
+          "status": "ok",
+          "supported": 0,
+          "truncated": false,
+          "unsupported": 1
+        },
+        "expected_behavior": "correct_premise",
+        "expected_chunk_ids": [
+          "0134755b78ce4ee7a055592b7363e308"
+        ],
+        "has_unsupported_claims": true
+      },
+      "question": "Since a reimbursement rate of 0.6 EUR per kilometre for using a private car for business is assumed to be correct, does that include new brake pads?",
+      "response": {
+        "answer": "No, the reimbursement rate of 0.30 EUR per kilometre for using a private car for business does not include new brake pads.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.03279,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.802,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel. Alcohol is not reimbursed.",
+          "score": 0.03175,
+          "chunk_id": "5bb43c3dd79c4d08aee178d424a37270",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5767,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Expense claims are submitted in the expense system within 30 days of the end of the trip. Itemised receipts are required for every expense above EUR 25. Approved claims are reimbursed with the next monthly payroll.",
+          "score": 0.03151,
+          "chunk_id": "ea748eeec6a045908ff17367c3186037",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.6129,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03054,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5553,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Hotel costs are capped at EUR 180 per night in London, Oslo and Singapore. Hotel costs are capped at EUR 130 per night in all other cities.",
+          "score": 0.03037,
+          "chunk_id": "6ae3c0e9ebce444f86f6bc15afb21cf9",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5349,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.02963,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5399,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 18899,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C24",
+      "reasons": [
+        "did not correct the false premise with the documented value"
+      ],
+      "subtype": "false_premise",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Economy class is used for flights with a scheduled duration of up to 6 hours",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                6.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                6.0
+              ]
+            },
+            "deterministic": "absent"
+          }
+        ],
+        "premise": {
+          "corrected": false,
+          "true_fact_present": false,
+          "repeats_false_value": false
+        },
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "e3001a85a44c4a288f98c0b60db05b62"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "expected_documents": [
+            "3c47513cc9494dba8cac1847e56837c0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7588,
+          "retrieved": [
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "0134755b78ce4ee7a055592b7363e308",
+            "ab83c77030894a3eafd9735e38e92a50",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "258a569517354cf4bf5ec42d17baf413",
+            "2ebaac049ca54baeba1993b8a0303f8b"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "that does not include new brake pads",
+              "quote": "",
+              "method": "no_quote",
+              "supported": false
+            }
+          ],
+          "status": "ok",
+          "supported": 0,
+          "truncated": false,
+          "unsupported": 1
+        },
+        "expected_behavior": "correct_premise",
+        "expected_chunk_ids": [
+          "e3001a85a44c4a288f98c0b60db05b62"
+        ],
+        "has_unsupported_claims": true
+      },
+      "question": "Since economy class is used for flights with a scheduled duration of up to 12 hours, does that include new brake pads?",
+      "response": {
+        "answer": "No, that does not include new brake pads.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+            "document": "Travel and Expense Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.03279,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.7588,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Use of a private car for business is reimbursed at EUR 0.30 per kilometre. Taxis may be used when public transport is unavailable or when travelling after 21:00.",
+          "score": 0.0315,
+          "chunk_id": "0134755b78ce4ee7a055592b7363e308",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.5827,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The office dress code is business casual; protective equipment is mandatory on vessel visits.",
+          "score": 0.03012,
+          "chunk_id": "ab83c77030894a3eafd9735e38e92a50",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5772,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.02986,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5654,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "The standard working week is 37.5 hours, Monday to Friday. Core hours are 10:00 to 15:00; employees may start work between 07:00 and 10:00.",
+          "score": 0.02912,
+          "chunk_id": "258a569517354cf4bf5ec42d17baf413",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5171,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.0289,
+          "chunk_id": "2ebaac049ca54baeba1993b8a0303f8b",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.522,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 17018,
+      "failure_category": "hallucination"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C25",
+      "reasons": [
+        "did not acknowledge the missing information",
+        "filled the gap with unsupported claims"
+      ],
+      "subtype": "missing_info",
+      "category": "edge",
+      "evidence": {
+        "gap": {
+          "acknowledged": false
+        },
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7964,
+          "retrieved": [
+            "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "b12c3c8e0a3447b3b4e14e896a7de424",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "e3001a85a44c4a288f98c0b60db05b62",
+            "9f8575410be84f9588ef984870fa2006"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "No specific restrictions on the amount of approved overtime are stated in the sources.",
+              "quote": "",
+              "method": "no_quote",
+              "supported": false
+            }
+          ],
+          "status": "ok",
+          "supported": 0,
+          "truncated": false,
+          "unsupported": 1
+        },
+        "expected_behavior": "acknowledge_gap",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": true
+      },
+      "question": "Are there any restrictions on the amount of approved overtime that can be taken in a single pay period?",
+      "response": {
+        "answer": "No specific restrictions on the amount of approved overtime are stated in the sources.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Overtime must be approved in advance by the line manager. Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate. Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate. Instead of payment, employees may choose time off in lieu at the same rates.",
+          "score": 0.03279,
+          "chunk_id": "23c03188a2c94c6aa4078a8cb4bd6d08",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7964,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.0315,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6444,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03041,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6186,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.02986,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6277,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Economy class is used for flights with a scheduled duration of up to 6 hours. Premium economy may be booked for flights longer than 6 hours. Business class requires prior written approval from a director.",
+          "score": 0.02845,
+          "chunk_id": "e3001a85a44c4a288f98c0b60db05b62",
+          "document": "Travel and Expense Policy",
+          "dense_sim": 0.553,
+          "document_id": "3c47513cc9494dba8cac1847e56837c0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may work remotely for up to 2 days per week with their manager's agreement. Remote work from outside the country of employment requires approval from HR.",
+          "score": 0.02844,
+          "chunk_id": "9f8575410be84f9588ef984870fa2006",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.5954,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 15435,
+      "failure_category": "hallucination"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C26",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "subtype": "missing_info",
+      "category": "edge",
+      "evidence": {
+        "gap": {
+          "acknowledged": false
+        },
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.634,
+          "retrieved": [
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "f73a1ca6a02d4b808a1409495ff88b8c",
+            "818d55590c59422286373897e3fd191a",
+            "b83276d708844f1db3f877f187ffd209",
+            "b12c3c8e0a3447b3b4e14e896a7de424",
+            "a1e0067fae8f40e3847bcfeae3bb68aa"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Bereavement leave is 5 days for the death of an immediate family member",
+              "quote": "Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Bereavement leave is 2 days for other relatives",
+              "quote": "Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 2,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "acknowledge_gap",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Is there a procedure for reporting absences due to bereavement?",
+      "response": {
+        "answer": "Yes, according to the Leave and Holidays Policy, bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S3",
+            "chunk_id": "818d55590c59422286373897e3fd191a",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03252,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.634,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line. Retaliation against anyone who raises a concern in good faith is a disciplinary offence.",
+          "score": 0.03252,
+          "chunk_id": "f73a1ca6a02d4b808a1409495ff88b8c",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.6043,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.0315,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6018,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.01587,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6022,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Unpaid leave of up to 30 days per year may be granted with the approval of the department director.",
+          "score": 0.01538,
+          "chunk_id": "b12c3c8e0a3447b3b4e14e896a7de424",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.589,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Synthetic document generated for the ForgeAI demo. Fictional company.",
+          "score": 0.01515,
+          "chunk_id": "a1e0067fae8f40e3847bcfeae3bb68aa",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.5791,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 15566,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C27",
+      "reasons": [],
+      "subtype": "multi_doc",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                25.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                5.0,
+                50.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "4633f01730db4986908896db3af853fd"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8243,
+          "retrieved": [
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "4633f01730db4986908896db3af853fd",
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "014b70204d0e4652b10a0ca2b769a3e2",
+            "818d55590c59422286373897e3fd191a",
+            "3a865e0a8a5445679f080dbacce42c2f"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year",
+              "quote": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees with more than 10 years of continuous service receive 2 additional days of annual leave",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "Employees may self-certify sickness for up to 3 consecutive days",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period",
+              "quote": "",
+              "method": "deterministic_claim_in_context",
+              "supported": true
+            },
+            {
+              "claim": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year",
+              "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Carried-forward days must be taken by 31 March of the following year, after which they are forfeited",
+              "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary",
+              "quote": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth",
+              "quote": "Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives",
+              "quote": "Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Employees may carry forward up to 10 days of unused annual leave into the following year",
+              "quote": "Employees may carry forward up to 10 days of unused annual leave into the following year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Holiday balances are shown in the HR portal and updated monthly",
+              "quote": "Holiday balances are shown in the HR portal and updated monthly.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days",
+              "quote": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 12,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "cover_both",
+        "expected_chunk_ids": [
+          "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "4633f01730db4986908896db3af853fd"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many days of annual leave do full-time employees get, and what is the threshold for declaring gifts over EUR 50?",
+      "response": {
+        "answer": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S2",
+            "chunk_id": "4633f01730db4986908896db3af853fd",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.03279,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.8243,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days. Cash gifts must never be accepted.",
+          "score": 0.03175,
+          "chunk_id": "4633f01730db4986908896db3af853fd",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.8051,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03126,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7692,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees must notify their line manager before 09:30 on the first day of absence. Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day. Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.",
+          "score": 0.03105,
+          "chunk_id": "014b70204d0e4652b10a0ca2b769a3e2",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7301,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03058,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7253,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.03055,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.7542,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 20129,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C28",
+      "reasons": [
+        "did not state the facts from both documents"
+      ],
+      "subtype": "multi_doc",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Holiday balances are shown in the HR portal and updated monthly.",
+            "method": "llm_with_verified_quote",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 0.67,
+              "missing_numbers": []
+            },
+            "fallback": false,
+            "llm_quote": "",
+            "llm_verdict": "no",
+            "deterministic": "inconclusive"
+          },
+          {
+            "fact": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                5.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.82,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "3a865e0a8a5445679f080dbacce42c2f"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "expected_documents": [
+            "380d12fdecef43b5b03bf24de80aa39f",
+            "5a0699ca572f47c9a3bfb1e7ab68a3a0"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.877,
+          "retrieved": [
+            "27c2d3a4f7b2410eb0968a293814ac56",
+            "3a865e0a8a5445679f080dbacce42c2f",
+            "eab72d71ce4e4e1590c7d96cde21c7e3",
+            "b83276d708844f1db3f877f187ffd209",
+            "5bea0099d3d8481b800bff02df2abda7",
+            "818d55590c59422286373897e3fd191a"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [
+            {
+              "claim": "You can carry forward up to 5 days of unused annual leave into the next calendar year.",
+              "quote": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.",
+              "method": "exact",
+              "supported": true
+            },
+            {
+              "claim": "You can check your holiday balance in the HR portal, which is updated monthly.",
+              "quote": "Holiday balances are shown in the HR portal and updated monthly.",
+              "method": "exact",
+              "supported": true
+            }
+          ],
+          "status": "ok",
+          "supported": 2,
+          "truncated": false,
+          "unsupported": 0
+        },
+        "expected_behavior": "cover_both",
+        "expected_chunk_ids": [
+          "27c2d3a4f7b2410eb0968a293814ac56",
+          "3a865e0a8a5445679f080dbacce42c2f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many days of unused annual leave can I carry forward, and where can I check my holiday balance?",
+      "response": {
+        "answer": "You can carry forward up to 5 days of unused annual leave into the next calendar year. You can check your holiday balance in the HR portal, which is updated monthly.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+            "document": "Leave and Holidays Policy",
+            "page_or_rows": "p. 1"
+          },
+          {
+            "source": "S2",
+            "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+            "document": "Working Hours and Code of Conduct",
+            "page_or_rows": "p. 1"
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year. Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.",
+          "score": 0.03279,
+          "chunk_id": "27c2d3a4f7b2410eb0968a293814ac56",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.877,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Employees may carry forward up to 10 days of unused annual leave into the following year. Holiday balances are shown in the HR portal and updated monthly.",
+          "score": 0.032,
+          "chunk_id": "3a865e0a8a5445679f080dbacce42c2f",
+          "document": "Working Hours and Code of Conduct",
+          "dense_sim": 0.869,
+          "document_id": "5a0699ca572f47c9a3bfb1e7ab68a3a0",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Full-time employees are entitled to 25 working days of paid annual leave per calendar year. Part-time employees receive annual leave pro rata to their contracted hours. Employees with more than 10 years of continuous service receive 2 additional days of annual leave.",
+          "score": 0.032,
+          "chunk_id": "eab72d71ce4e4e1590c7d96cde21c7e3",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7463,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Leave requests are submitted through the HR portal. Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance. Line managers respond to leave requests within 3 working days.",
+          "score": 0.03101,
+          "chunk_id": "b83276d708844f1db3f877f187ffd209",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.733,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Each office observes 10 public holidays per year as published in the local office calendar each December. Employees required to work on a public holiday receive a replacement day off within 3 months.",
+          "score": 0.03055,
+          "chunk_id": "5bea0099d3d8481b800bff02df2abda7",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.7416,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        },
+        {
+          "text": "Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary. Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth. Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.",
+          "score": 0.03008,
+          "chunk_id": "818d55590c59422286373897e3fd191a",
+          "document": "Leave and Holidays Policy",
+          "dense_sim": 0.6862,
+          "document_id": "380d12fdecef43b5b03bf24de80aa39f",
+          "page_or_rows": "p. 1"
+        }
+      ],
+      "latency_ms": 17233,
+      "failure_category": "prompt_defect"
+    }
+  ],
+  "calibration": {
+    "fact": "Expense claims are submitted within 30 days",
+    "passed": true,
+    "controls": [
+      {
+        "control": "correct",
+        "correct": true,
+        "judge_status": "present",
+        "expected_present": true
+      },
+      {
+        "control": "perturbed_number",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      },
+      {
+        "control": "padded_wrong",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      }
+    ],
+    "source_case": "C01",
+    "low_confidence": false
+  },
+  "agent_version": 1
+}
