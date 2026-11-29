@@ -1,0 +1,395 @@
+{
+  "$defs": {
+    "AgentMeta": {
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "default": "",
+          "title": "Description",
+          "type": "string"
+        },
+        "purpose": {
+          "default": "",
+          "title": "Purpose",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "created_by_build": {
+          "default": "",
+          "title": "Created By Build",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "AgentMeta",
+      "type": "object"
+    },
+    "ChunkingSpec": {
+      "properties": {
+        "strategy": {
+          "default": "heading_recursive",
+          "title": "Strategy",
+          "type": "string"
+        },
+        "size": {
+          "default": 500,
+          "maximum": 1500,
+          "minimum": 100,
+          "title": "Size",
+          "type": "integer"
+        },
+        "overlap": {
+          "default": 80,
+          "maximum": 400,
+          "minimum": 0,
+          "title": "Overlap",
+          "type": "integer"
+        },
+        "csv_rows_per_chunk": {
+          "default": 5,
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Csv Rows Per Chunk",
+          "type": "integer"
+        }
+      },
+      "title": "ChunkingSpec",
+      "type": "object"
+    },
+    "ErrorHandling": {
+      "properties": {
+        "on_no_context": {
+          "default": "refuse_with_reason",
+          "enum": [
+            "refuse_with_reason",
+            "acknowledge_gap"
+          ],
+          "title": "On No Context",
+          "type": "string"
+        },
+        "on_tool_error": {
+          "default": "report_and_continue",
+          "enum": [
+            "report_and_continue",
+            "refuse"
+          ],
+          "title": "On Tool Error",
+          "type": "string"
+        }
+      },
+      "title": "ErrorHandling",
+      "type": "object"
+    },
+    "Knowledge": {
+      "properties": {
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "documents": {
+          "description": "[{id, filename, title}] for readability",
+          "items": {
+            "type": "object"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "chunking": {
+          "$ref": "#/$defs/ChunkingSpec"
+        }
+      },
+      "title": "Knowledge",
+      "type": "object"
+    },
+    "ModelSpec": {
+      "properties": {
+        "provider": {
+          "default": "",
+          "title": "Provider",
+          "type": "string"
+        },
+        "model": {
+          "default": "",
+          "title": "Model",
+          "type": "string"
+        },
+        "temperature": {
+          "default": 0.2,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Temperature",
+          "type": "number"
+        },
+        "max_tokens": {
+          "default": 700,
+          "maximum": 2000,
+          "minimum": 100,
+          "title": "Max Tokens",
+          "type": "integer"
+        }
+      },
+      "title": "ModelSpec",
+      "type": "object"
+    },
+    "OutputContract": {
+      "properties": {
+        "type": {
+          "const": "json",
+          "default": "json",
+          "title": "Type",
+          "type": "string"
+        },
+        "fields": {
+          "title": "Fields",
+          "type": "object"
+        }
+      },
+      "title": "OutputContract",
+      "type": "object"
+    },
+    "PromptSections": {
+      "properties": {
+        "role": {
+          "title": "Role",
+          "type": "string"
+        },
+        "scope_rules": {
+          "title": "Scope Rules",
+          "type": "string"
+        },
+        "grounding_rules": {
+          "title": "Grounding Rules",
+          "type": "string"
+        },
+        "citation_rules": {
+          "title": "Citation Rules",
+          "type": "string"
+        },
+        "refusal_rules": {
+          "title": "Refusal Rules",
+          "type": "string"
+        },
+        "conflict_rules": {
+          "title": "Conflict Rules",
+          "type": "string"
+        },
+        "clarification_rules": {
+          "title": "Clarification Rules",
+          "type": "string"
+        },
+        "format_rules": {
+          "title": "Format Rules",
+          "type": "string"
+        },
+        "safety_rules": {
+          "title": "Safety Rules",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "scope_rules",
+        "grounding_rules",
+        "citation_rules",
+        "refusal_rules",
+        "conflict_rules",
+        "clarification_rules",
+        "format_rules",
+        "safety_rules"
+      ],
+      "title": "PromptSections",
+      "type": "object"
+    },
+    "Retrieval": {
+      "properties": {
+        "mode": {
+          "default": "hybrid",
+          "enum": [
+            "hybrid",
+            "dense",
+            "lexical"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "top_k": {
+          "default": 6,
+          "maximum": 12,
+          "minimum": 3,
+          "title": "Top K",
+          "type": "integer"
+        },
+        "rrf_k": {
+          "default": 60,
+          "maximum": 200,
+          "minimum": 1,
+          "title": "Rrf K",
+          "type": "integer"
+        },
+        "min_relevance": {
+          "default": 0.0,
+          "maximum": 0.9,
+          "minimum": 0.0,
+          "title": "Min Relevance",
+          "type": "number"
+        },
+        "query_rewrite": {
+          "default": false,
+          "title": "Query Rewrite",
+          "type": "boolean"
+        },
+        "lexical_weight": {
+          "default": 1.0,
+          "maximum": 3.0,
+          "minimum": 0.25,
+          "title": "Lexical Weight",
+          "type": "number"
+        }
+      },
+      "title": "Retrieval",
+      "type": "object"
+    },
+    "Scope": {
+      "properties": {
+        "must_answer": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Answer",
+          "type": "array"
+        },
+        "must_refuse": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Must Refuse",
+          "type": "array"
+        },
+        "acknowledge_gaps": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Acknowledge Gaps",
+          "type": "array"
+        },
+        "out_of_scope_response": {
+          "default": "I can only help with questions covered by my documents.",
+          "title": "Out Of Scope Response",
+          "type": "string"
+        }
+      },
+      "title": "Scope",
+      "type": "object"
+    },
+    "SystemPrompt": {
+      "properties": {
+        "sections": {
+          "$ref": "#/$defs/PromptSections"
+        }
+      },
+      "required": [
+        "sections"
+      ],
+      "title": "SystemPrompt",
+      "type": "object"
+    },
+    "ToolBinding": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "justification": {
+          "title": "Justification",
+          "type": "string"
+        },
+        "requirement_ref": {
+          "title": "Requirement Ref",
+          "type": "string"
+        },
+        "permissions": {
+          "title": "Permissions",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "justification",
+        "requirement_ref"
+      ],
+      "title": "ToolBinding",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "agent": {
+      "$ref": "#/$defs/AgentMeta"
+    },
+    "audience": {
+      "default": "",
+      "title": "Audience",
+      "type": "string"
+    },
+    "tone": {
+      "default": "",
+      "title": "Tone",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/Scope"
+    },
+    "system_prompt": {
+      "$ref": "#/$defs/SystemPrompt"
+    },
+    "knowledge": {
+      "$ref": "#/$defs/Knowledge"
+    },
+    "retrieval": {
+      "$ref": "#/$defs/Retrieval"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/ToolBinding"
+      },
+      "title": "Tools",
+      "type": "array"
+    },
+    "model": {
+      "$ref": "#/$defs/ModelSpec"
+    },
+    "output_contract": {
+      "$ref": "#/$defs/OutputContract"
+    },
+    "error_handling": {
+      "$ref": "#/$defs/ErrorHandling"
+    }
+  },
+  "required": [
+    "agent",
+    "scope",
+    "system_prompt",
+    "knowledge"
+  ],
+  "title": "AgentDefinition",
+  "type": "object"
+}

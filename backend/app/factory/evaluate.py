@@ -10,6 +10,7 @@ from app.factory.critic import classify
 from app.factory.judge import calibrate, judge_case
 from app.factory.verify import quote_in
 from app.llm.budget import BudgetExhausted
+from app.llm.provider import LLMError
 from app.runtime.runner import AgentRunner
 
 
@@ -88,6 +89,9 @@ async def run_cases(definition: dict, cases: list[dict], *, emit=None, low_confi
             except BudgetExhausted as e:
                 budget_hit["reason"] = str(e)
                 return {**base, "passed": False, "not_run": True, "reasons": [f"not run: {e}"], "failure_category": "not_run", "response": None, "evidence": {}}
+            except LLMError as e:
+                # A provider outage is not agent behaviour: count it as not run, never as a judged failure
+                return {**base, "passed": False, "not_run": True, "reasons": [f"not run: provider error: {str(e)[:160]}"], "failure_category": "not_run", "response": None, "evidence": {}}
             except Exception as e:
                 return {**base, "passed": False, "reasons": [f"runtime error: {type(e).__name__}: {str(e)[:200]}"], "failure_category": "prompt_defect", "response": {"answer": "", "refused": False}, "evidence": {"error": str(e)[:300]}}
         res = {

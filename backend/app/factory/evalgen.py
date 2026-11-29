@@ -211,7 +211,7 @@ async def run(ctx: BuildContext) -> dict:
             try:
                 return await coro
             except Exception as e:  # one bad generation never sinks the stage
-                if type(e).__name__ == "BudgetExhausted":
+                if type(e).__name__ in ("BudgetExhausted", "LLMError"):
                     raise
                 return None, {"dropped": f"generation error: {type(e).__name__}: {str(e)[:120]}"}
 
@@ -407,7 +407,7 @@ async def run(ctx: BuildContext) -> dict:
         try:
             await fn(TARGET[key])
         except Exception as e:
-            if type(e).__name__ == "BudgetExhausted":
+            if type(e).__name__ in ("BudgetExhausted", "LLMError"):
                 raise
             gate_log.append({"category": "edge", "subtype": key, "dropped": f"round failed: {type(e).__name__}: {str(e)[:150]}"})
     contradiction_cases()
@@ -465,7 +465,7 @@ async def run(ctx: BuildContext) -> dict:
             if "missing_info" in missing:
                 await missing_info_round(max(2, MINIMUM["edge"] - cnt["edge"]))
         except Exception as e:
-            if type(e).__name__ == "BudgetExhausted":
+            if type(e).__name__ in ("BudgetExhausted", "LLMError"):
                 raise
             gate_log.append({"category": "regeneration", "dropped": f"round {rounds} failed: {type(e).__name__}"})
         await dedupe()

@@ -2,6 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { api, ApiError, type AgentResponse, type Citation } from "@/lib/api";
@@ -92,7 +93,8 @@ function Answer({ r, onCite }: { r: AgentResponse; onCite: (c: Citation) => void
   );
 }
 
-export default function Playground({ params }: { params: { id: string } }) {
+export default function Playground() {
+  const params = useParams<{ id: string }>();
   const agent = useQuery({ queryKey: ["agent-card", params.id], queryFn: () => api<AgentInfo>(`/api/v1/agents/${params.id}`) });
   const [turns, setTurns] = useState<Turn[]>([]);
   const [session, setSession] = useState<string | null>(null);

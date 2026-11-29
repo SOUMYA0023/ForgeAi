@@ -1,0 +1,195 @@
+{
+  "$defs": {
+    "EvalCase": {
+      "properties": {
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "answerable",
+            "refusal",
+            "edge"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "subtype": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Subtype"
+        },
+        "split": {
+          "enum": [
+            "dev",
+            "holdout"
+          ],
+          "title": "Split",
+          "type": "string"
+        },
+        "question": {
+          "title": "Question",
+          "type": "string"
+        },
+        "expected_behavior": {
+          "enum": [
+            "answer",
+            "refuse",
+            "clarify",
+            "correct_premise",
+            "cover_both",
+            "acknowledge_gap",
+            "present_conflict"
+          ],
+          "title": "Expected Behavior",
+          "type": "string"
+        },
+        "key_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Key Facts",
+          "type": "array"
+        },
+        "expected_documents": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Documents",
+          "type": "array"
+        },
+        "expected_document_names": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Expected Document Names",
+          "type": "array"
+        },
+        "supporting_quotes": {
+          "items": {
+            "$ref": "#/$defs/SupportingQuote"
+          },
+          "title": "Supporting Quotes",
+          "type": "array"
+        },
+        "readings": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Readings"
+        },
+        "false_premise": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "False Premise"
+        },
+        "verification": {
+          "title": "Verification",
+          "type": "object"
+        }
+      },
+      "required": [
+        "case_id",
+        "category",
+        "subtype",
+        "split",
+        "question",
+        "expected_behavior",
+        "key_facts",
+        "expected_documents",
+        "expected_document_names",
+        "supporting_quotes"
+      ],
+      "title": "EvalCase",
+      "type": "object"
+    },
+    "SupportingQuote": {
+      "properties": {
+        "document_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Document Id"
+        },
+        "chunk_id": {
+          "title": "Chunk Id",
+          "type": "string"
+        },
+        "quote": {
+          "title": "Quote",
+          "type": "string"
+        }
+      },
+      "required": [
+        "document_id",
+        "chunk_id",
+        "quote"
+      ],
+      "title": "SupportingQuote",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "cases": {
+      "items": {
+        "$ref": "#/$defs/EvalCase"
+      },
+      "title": "Cases",
+      "type": "array"
+    },
+    "composition": {
+      "title": "Composition",
+      "type": "object"
+    },
+    "shortfalls": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Shortfalls",
+      "type": "array"
+    },
+    "quality_gates": {
+      "items": {
+        "type": "object"
+      },
+      "title": "Quality Gates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "cases",
+    "composition",
+    "shortfalls",
+    "quality_gates"
+  ],
+  "title": "EvalSet",
+  "type": "object"
+}

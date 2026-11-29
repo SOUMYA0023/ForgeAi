@@ -96,12 +96,9 @@ async def generate_structured(
         first = await client.chat(messages, prompt_name=prompt_name, temperature=temperature, max_tokens=max_tokens, json_mode=True)
     except BudgetExhausted:
         raise
-    except LLMError as e:
-        if fallback:
-            meta["fallback"] = True
-            meta["error"] = str(e)
-            return fallback(), meta
-        raise StructuredOutputError(str(e)) from e
+    except LLMError:
+        # Provider failures are never papered over with a fallback: the stage retries or fails loudly.
+        raise
 
     meta["raw"] = first.text[:4000]
     try:
@@ -125,9 +122,9 @@ async def generate_structured(
         second = await client.chat(repair_messages, prompt_name=prompt_name + ":repair", temperature=0, max_tokens=max_tokens, json_mode=True)
         obj = _validate(model_cls, second.text)
         return obj, meta
-    except BudgetExhausted:
+    except (BudgetExhausted, LLMError):
         raise
-    except (ValueError, ValidationError, LLMError) as err2:
+    except (ValueError, ValidationError) as err2:
         if fallback:
             meta["fallback"] = True
             meta["error"] = str(err2)[:500]

@@ -185,6 +185,9 @@ async def run_build(build_id: str) -> str:
         ctx = BuildContext(build, meter)
     budget_token = current_budget.set(meter)
     try:
+        s_cfg = get_settings()
+        if s_cfg.llm_provider != "fake" and (not s_cfg.llm_api_key and "localhost" not in s_cfg.llm_base_url):
+            raise StageFailed("LLM provider is not configured (LLM_API_KEY missing); refusing to run a build without a real model")
         for name, fn, kind, deps in STAGES:
             ctx.stage = name
             current_call_ctx.set(CallContext(build_id=build_id, stage=name))

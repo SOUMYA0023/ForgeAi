@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as Tabs from "@radix-ui/react-tabs";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useBuild, useBuildEvents } from "@/lib/useBuild";
 import { dateTime, duration, stampFor } from "@/lib/format";
@@ -47,7 +48,8 @@ function LogList({ events }: { events: BuildEvent[] }) {
   );
 }
 
-export default function BuildPage({ params }: { params: { id: string } }) {
+export default function BuildPage() {
+  const params = useParams<{ id: string }>();
   const build = useBuild(params.id);
   const b = build.data;
   const active = !!b && !["completed", "failed"].includes(b.status);
