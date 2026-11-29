@@ -53,10 +53,12 @@ Automatic on container start. Manually: `DATABASE_URL=<neon> python scripts/seed
 |---|---|---|---|---|---|
 | 2026-11-29 13:20 | https://forgeai-backend-40ar.onrender.com (Render, Docker, Singapore, free) | https://forgeai-ten-henna.vercel.app | `/health` ok; ready = false: database not configured, LLM key not configured; embedding model loads in-container; CORS preflight from Vercel 200 | not run (no DB / LLM) | first build failed (fastembed 0.5.1 capped pillow <11), fixed by fastembed 0.9.1 |
 
+| 2026-11-29 13:45 | Render, env set via API: Neon pooled DB, OpenRouter, free models | same | **all checks ok**: database connected, pgvector 0.8.7, embeddings loaded, agent `google/gemma-4-26b-a4b-it:free`, judge `nvidia/nemotron-3.5-lightning:free` | not run: OpenRouter account has 0 credits, so free models are capped at 50 requests/day; a build needs ~150-250 | Neon project provisioned with `neon init`/`neon deploy`; only Postgres is used by the app |
+
 ## Host limits
 - **Render free**: sleeps after ~15 min idle; cold start ~30–60 s (the embedding model is baked into the image). Wake it
   before a demo by opening `/health/ready`. 512 MB RAM: fastembed bge-small fits comfortably; keep one concurrent build.
-- **Groq free**: low RPM/TPM per model; builds are paced by the token bucket and may run past 12 minutes.
+- **OpenRouter**: `:free` models allow 20 requests/min and 50 requests/day until the account has bought $10 of credits (then 1000/day). With credits, `meta-llama/llama-3.1-8b-instruct` costs about $0.05/M input tokens.
 - **Neon free**: compute auto-suspends; the first query after idle adds ~1 s.
 
 ## Local

@@ -27,8 +27,7 @@
 - Crash responses lacked CORS headers (browser showed CORS errors); error middleware now sits inside CORS.
 
 ## Blockers (need from owner)
-1. `LLM_API_KEY` (Groq) in `.env` → unlocks T1 verification and T2 demos.
-2. Neon or Supabase pooled `DATABASE_URL` → set on the Render service (Render and Vercel are logged in and deployed).
+1. OpenRouter key and Neon DB are configured locally and on Render; live readiness is all green. Remaining blocker: OpenRouter free-model cap of 50 requests/day (0 credits purchased). A build needs ~150-250 calls. Fix: buy $10 of OpenRouter credits (unlocks 1000 free requests/day and cheap paid 8B models).
 
 ## Next actions once unblocked
 1. `forge doctor`; confirm the judge model id is offered by Groq.
