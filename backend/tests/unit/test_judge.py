@@ -51,3 +51,36 @@ async def test_calibration_controls(monkeypatch):
     cal = await judge.calibrate(case)
     assert cal["low_confidence"]
     get_settings.cache_clear()
+
+
+async def test_empty_judge_output_never_counts_as_unsupported(monkeypatch):
+    """A judge that returns nothing must not move topics to refusal (regression from a real free-tier run)."""
+    monkeypatch.setenv("LLM_PROVIDER", "fake")
+    from app.core.config import get_settings
+
+    get_settings.cache_clear()
+    fake.reset()
+    fake.set_responder("groundability/coverage", "")
+    from app.factory import groundability
+
+    async def no_search(*a, **k):
+        from app.retrieval.search import RetrievedChunk
+
+        return [RetrievedChunk("c1", "d1", "Doc", "doc.md", None, None, None, None, "Temporary passwords are valid for 24 hours.", 0.8, 0.1, 0.03)]
+
+    monkeypatch.setattr(groundability, "hybrid_search", no_search)
+
+    class S:
+        async def __aenter__(self):
+            return None
+
+        async def __aexit__(self, *a):
+            return False
+
+    monkeypatch.setattr(groundability, "session_scope", lambda: S())
+    r = await groundability.assess_topic(None, "temporary password validity", ["d1"], "h")
+    assert r["verdict"] == "unverified"
+    req = {"must_answer": [{"id": "MA-1", "topic": "x"}], "must_refuse": [], "capabilities": [], "acknowledge_gaps": [], "conflict_rules": [], "risks": []}
+    final, _ = groundability.apply_consequences(req, [{**r, "id": "MA-1", "topic": "x"}], [], [], [], [])
+    assert final["must_answer"] and not final["must_refuse"]
+    get_settings.cache_clear()

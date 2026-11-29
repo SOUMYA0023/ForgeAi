@@ -161,11 +161,15 @@ async def check_unanswerable(ctx_doc_ids: list[str], cfg_hash: str, question: st
     async with session_scope() as s:
         hits = await hybrid_search(s, question, ctx_doc_ids, cfg_hash, top_k=4)
     passages = "\n".join(f'<passage id="P{i}">\n{truncate(h.text, 1000)}\n</passage>' for i, h in enumerate(hits, 1))
-    res, _ = await generate_structured(
+    res, meta = await generate_structured(
         "evalgen/answerability", Answerability, role="judge", temperature=0, max_tokens=300, question=question, passages=passages or "(none)",
         fallback=lambda: Answerability(answerable=False),
     )
     ev = {"retrieved": [h.chunk_id for h in hits], "best_sim": max((h.dense_sim for h in hits), default=0.0), "model_says_answerable": res.answerable}
+    if meta.get("fallback"):
+        # Unanswerability could not be checked, so the case cannot be trusted as a refusal case
+        ev["note"] = "answerability check failed (judge output unusable); case dropped"
+        return False, ev
     if res.answerable:
         for h in hits:
             ok, m = quote_in(res.quote, h.text)

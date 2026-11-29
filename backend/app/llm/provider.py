@@ -108,6 +108,10 @@ class OpenAICompatibleClient:
             "max_tokens": max_tokens,
             "seed": 7,
         }
+        if "openrouter.ai" in self.base_url:
+            # Reasoning models spend hidden tokens before answering; keep effort low and leave headroom
+            payload["reasoning"] = {"effort": "low"}
+            payload["max_tokens"] = max_tokens + 800
         key = (self.base_url, self.model)
         if json_mode and key not in _json_mode_unsupported:
             payload["response_format"] = {"type": "json_object"}
@@ -119,6 +123,8 @@ class OpenAICompatibleClient:
 
         last_err = "unknown error"
         start = time.monotonic()
+        rate_limited = 0
+        empty_replies = 0
         for attempt in range(6):
             await limiter.acquire(est)
             try:
@@ -134,6 +140,12 @@ class OpenAICompatibleClient:
                 _json_mode_unsupported.add(key)
                 payload.pop("response_format", None)
                 continue
+            if resp.status_code == 429:
+                rate_limited += 1
+                if rate_limited >= 3:
+                    # Every retry counts against daily provider quotas; give up and let the stage report it
+                    last_err = "HTTP 429 (rate limited after 3 attempts)"
+                    break
             if resp.status_code == 429 or resp.status_code >= 500:
                 retry_after = resp.headers.get("retry-after")
                 try:
@@ -151,6 +163,14 @@ class OpenAICompatibleClient:
             data = resp.json()
             text = (data.get("choices") or [{}])[0].get("message", {}).get("content") or ""
             text = _THINK.sub("", text).strip()
+            if not text:
+                # No content (e.g. a reasoning model used its whole budget thinking). That is a provider
+                # failure, not an answer: retry once, then fail loudly instead of letting a fallback decide.
+                empty_replies += 1
+                last_err = "empty response (no content returned)"
+                if empty_replies >= 2:
+                    break
+                continue
             usage = data.get("usage") or {}
             result = LLMResult(
                 text=text,

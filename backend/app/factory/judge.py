@@ -200,7 +200,10 @@ async def judge_case(case: dict, turn: dict, expected_chunk_ids: list[str], low_
     else:
         ground = await groundedness_check(answer, context, seed=stable_hash(case["case_id"]))
     ev["groundedness"] = ground
-    has_unsupported = ground.get("unsupported", 0) > 0 or bool(cit["not_retrieved"])
+    # A groundedness check that could not run is not a pass: treat it as unsupported (conservative)
+    has_unsupported = ground.get("unsupported", 0) > 0 or bool(cit["not_retrieved"]) or ground.get("status") == "judge_failed"
+    if ground.get("status") == "judge_failed":
+        reasons.append("groundedness could not be verified (judge output unusable)")
     ev["has_unsupported_claims"] = has_unsupported
 
     all_facts = bool(facts) and all(f["status"] == "present" for f in facts)

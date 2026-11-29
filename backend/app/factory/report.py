@@ -110,7 +110,7 @@ async def run(ctx: BuildContext) -> dict:
           f"- **Must refuse ({len(req['must_refuse'])}):** " + ("; ".join(f"{r['topic']} ({r.get('reason', '')})" for r in req["must_refuse"]) or "none"), ""]
     L += ["## Assumptions taken", ""] + ([f"- {a}" for a in intake.get("assumptions", [])] or ["- None (all intake questions answered or none needed)."]) + [""]
     L += ["## Groundability findings", ""]
-    L += [f"- Topics checked: {len(ground['topics'])}; supported {sum(t['verdict'] == 'supported' for t in ground['topics'])}, partial {sum(t['verdict'] == 'partial' for t in ground['topics'])}, unsupported {sum(t['verdict'] == 'unsupported' for t in ground['topics'])}."]
+    L += [f"- Topics checked: {len(ground['topics'])}; supported {sum(t['verdict'] == 'supported' for t in ground['topics'])}, partial {sum(t['verdict'] == 'partial' for t in ground['topics'])}, unsupported {sum(t['verdict'] == 'unsupported' for t in ground['topics'])}, unverified (judge failed) {sum(t['verdict'] == 'unverified' for t in ground['topics'])}."]
     L += [f"- **Unsupported (moved to refusal):** " + ("; ".join(u["topic"] for u in ground["unsupported"]) or "none")]
     vc = [c for c in ground["contradictions"] if c["verified"]]
     L += [f"- **Contradictions (quotes verified):** {len(vc)}"] + [f"  - {c['topic']}: {c['document_a']} \"{c['quote_a']}\" vs {c['document_b']} \"{c['quote_b']}\"" for c in vc]

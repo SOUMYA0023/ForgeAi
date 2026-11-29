@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from app.db.models import Chunk
 from app.db.session import session_scope
-from app.factory.context import BuildContext
+from app.factory.context import BuildContext, StageFailed
 from app.factory.verify import quote_in
 from app.ingestion.embedder import cosine, embed
 from app.llm.prompts import truncate
@@ -55,8 +55,12 @@ async def assess_topic(ctx: BuildContext, topic: str, doc_ids: list[str], cfg_ha
         return result
     cov, meta = await generate_structured(
         "groundability/coverage", Coverage, role="judge", temperature=0, max_tokens=400,
-        topic=topic, passages=_passages(chunks), fallback=lambda: Coverage(verdict="unsupported", missing="model output unusable"),
+        topic=topic, passages=_passages(chunks), fallback=lambda: Coverage(verdict="unverified", missing="judge output unusable"),
     )
+    if meta.get("fallback"):
+        # The judge gave nothing usable: that is not evidence the topic is unsupported
+        result.update(verdict="unverified", note="judge output was unusable after repair; topic kept as must-answer, not assessed")
+        return result
     verdict = cov.verdict.strip().lower()
     if verdict not in ("supported", "partial", "unsupported"):
         verdict = "unsupported"
@@ -178,6 +182,8 @@ def apply_consequences(req: dict, topics: list[dict], capabilities: list[dict], 
         if t["verdict"] == "unsupported":
             add_refuse(t["topic"], "no document covers it (groundability)")
             changes.append(f"Moved '{t['topic']}' ({t['id']}) from must-answer to must-refuse: no supporting passage was found or verified.")
+        elif t["verdict"] == "unverified":
+            changes.append(f"'{t['topic']}' ({t['id']}) could not be assessed (judge output unusable); kept as must-answer without a coverage claim.")
         elif t["verdict"] == "partial":
             req["acknowledge_gaps"].append({"topic": t["topic"], "instruction": "Answer only what the documents state and say clearly which details are not covered."})
             changes.append(f"'{t['topic']}' ({t['id']}) is only partially covered: added an uncertainty instruction.")
@@ -260,6 +266,9 @@ async def run(ctx: BuildContext) -> dict:
             return r
 
     topics = list(await asyncio.gather(*[one(m) for m in req["must_answer"]]))
+    unverified = [t for t in topics if t["verdict"] == "unverified"]
+    if topics and len(unverified) * 2 > len(topics):
+        raise StageFailed(f"the judge model gave no usable verdict for {len(unverified)} of {len(topics)} topics; refusing to guess coverage")
     for t in topics:
         await ctx.emit(f"{t['id']} '{t['topic']}': {t['verdict']}" + (f" (quote verified in {t['document']})" if t.get("verified") else ""), kind="groundability", payload={"topic": t["topic"], "verdict": t["verdict"]})
 
