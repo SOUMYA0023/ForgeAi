@@ -14,10 +14,15 @@
 | T5 Stretch | Partly in core | Human requirements checkpoint (API + UI) built; budget early stopping built; tournament/regression/baseline not started |
 
 ## Test results (2026-11-29)
-- `pytest`: **40 passed** (39 unit + 1 full-pipeline integration with FakeLLM). Unit coverage: tools (valid/invalid/timeout/injection), calculator safety, chunking, parsers/upload validation, RRF, JSON extraction, quote verification, judge deterministic checks, fabricated-quote rejection, calibration controls, critic decision tree (one test per branch), score computation, readiness rule.
+- `pytest`: **41 passed** (40 unit + 1 full-pipeline integration with FakeLLM). Unit coverage: tools (valid/invalid/timeout/injection), calculator safety, chunking, parsers/upload validation, RRF, JSON extraction, quote verification, judge deterministic checks, fabricated-quote rejection, calibration controls, critic decision tree (one test per branch), score computation, readiness rule.
 - Generality guard: **pass**.
 - Frontend: `tsc`, `next lint`, `next build`: **pass**.
 - Real-provider end-to-end: **not run** (no key).
+
+## First real-provider run (2026-11-29, OpenRouter free tier)
+- WO-0001 on the unseen fixture, unattended, against the live Neon DB. Reached generate_evals; ended by the call budget (32) chosen to fit the 50 requests/day free cap.
+- Exposed two real defects, both fixed: (1) empty replies from a reasoning judge were treated as 'unsupported' and moved every topic to refusal; empty replies are now provider errors and unusable judge verdicts are 'unverified'; (2) repeated 429 retries burned the daily quota; now capped at 3.
+- Full build still not completed on a real model: needs a provider without the 50/day cap.
 
 ## Defects found and fixed during the phase gate
 - Unjustified tool (weather) passed the signal check: bge-small scores unrelated phrases ~0.55; threshold recalibrated to 0.66/0.68 with measured similarities.
