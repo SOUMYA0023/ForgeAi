@@ -7,7 +7,7 @@ fails (at most 3 times, keeping only measured gains), and hands back a working a
 
 Every stage is designed for a small, imperfect open model (8B class). Wherever a check can be code, it is code.
 
-- **Live:** not deployed yet (see `DEPLOYMENT.md` for status)
+- **Live:** frontend https://forgeai-ten-henna.vercel.app · backend https://forgeai-backend-40ar.onrender.com (database and LLM key not configured yet, so builds cannot run; see `DEPLOYMENT.md`)
 - **Stack:** FastAPI · Postgres + pgvector · fastembed · Next.js 15 · any OpenAI-compatible provider (Groq by default)
 - **Design:** the UI is a work order on an assembly line: stamped status, a stage ruler, test tapes, redline revision sheets.
 

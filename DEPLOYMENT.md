@@ -51,7 +51,7 @@ Automatic on container start. Manually: `DATABASE_URL=<neon> python scripts/seed
 ## Verification log
 | When (UTC) | Backend | Frontend | Readiness | Unseen build | Notes |
 |---|---|---|---|---|---|
-| — | not deployed yet | not deployed yet | — | — | blocked on credentials (see PROJECT_STATE.md) |
+| 2026-11-29 13:20 | https://forgeai-backend-40ar.onrender.com (Render, Docker, Singapore, free) | https://forgeai-ten-henna.vercel.app | `/health` ok; ready = false: database not configured, LLM key not configured; embedding model loads in-container; CORS preflight from Vercel 200 | not run (no DB / LLM) | first build failed (fastembed 0.5.1 capped pillow <11), fixed by fastembed 0.9.1 |
 
 ## Host limits
 - **Render free**: sleeps after ~15 min idle; cold start ~30–60 s (the embedding model is baked into the image). Wake it
