@@ -3,7 +3,7 @@ services:
   - type: web
     name: forgeai-backend
     runtime: docker
-    dockerfilePath: ./docker/backend.Dockerfile
+    dockerfilePath: ./Dockerfile
     dockerContext: .
     plan: free
     healthCheckPath: /health

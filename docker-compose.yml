@@ -13,7 +13,7 @@ services:
       interval: 5s
       retries: 10
   backend:
-    build: { context: ., dockerfile: docker/backend.Dockerfile }
+    build: { context: ., dockerfile: Dockerfile }
     env_file: .env
     environment:
       DATABASE_URL: postgresql+asyncpg://forge:forge@db:5432/forgeai
