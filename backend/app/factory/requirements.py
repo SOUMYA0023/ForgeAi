@@ -5,9 +5,14 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.factory.context import BuildContext
 from app.factory.intake import inventory_text
+from app.factory.verify import is_near_duplicate, normalize, overlap_ratio
+from app.ingestion.embedder import cosine, embed
 from app.llm.structured import generate_structured
 
 MAX_MUST_ANSWER = 12
+# A capability must be traceable to the brief: shared words, or a brief sentence that says the same thing
+BRIEF_OVERLAP = 0.5
+BRIEF_SIM = 0.72
 
 
 class RequirementsDraft(BaseModel):
@@ -90,6 +95,52 @@ def to_markdown(req: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _example_items(prompt_name: str) -> list[str]:
+    """String values inside the prompt's few-shot example, used to catch copied example content."""
+    from app.llm.prompts import load_prompt
+
+    t = load_prompt(prompt_name)
+    example = t.system.split("Example", 1)[1] if "Example" in t.system else ""
+    return [normalize(x) for x in re.findall(r'"([^"]{6,})"', example)]
+
+
+async def filter_draft(draft: RequirementsDraft, brief: str) -> tuple[RequirementsDraft, list[dict]]:
+    """Deterministic guards against two small-model failure modes:
+    1. copying the prompt's few-shot example into the output;
+    2. inventing capabilities or live-data needs the brief never asked for (which would justify tools)."""
+    removed: list[dict] = []
+    examples = _example_items("requirements/draft")
+
+    def copied(item: str) -> bool:
+        n = normalize(item)
+        return any(n == e or (len(n) > 12 and (n in e or e in n)) or is_near_duplicate(n, e) for e in examples)
+
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", brief) if len(x.strip()) > 8] or [brief]
+    svecs = await embed(sentences)
+
+    async def grounded_in_brief(item: str) -> tuple[bool, float, float]:
+        ov = overlap_ratio(item, brief)
+        v = (await embed([item]))[0]
+        sim = max(cosine(v, sv) for sv in svecs)
+        return ov >= BRIEF_OVERLAP or sim >= BRIEF_SIM, round(ov, 2), round(sim, 3)
+
+    data = draft.model_dump()
+    for field in ("must_answer", "capabilities", "must_refuse", "live_data_needs"):
+        kept = []
+        for item in data[field]:
+            if copied(item):
+                removed.append({"field": field, "item": item, "reason": "copied from the prompt's few-shot example"})
+                continue
+            if field in ("capabilities", "live_data_needs"):
+                ok, ov, sim = await grounded_in_brief(item)
+                if not ok:
+                    removed.append({"field": field, "item": item, "reason": f"not asked for in the brief (word overlap {ov}, best sentence similarity {sim})"})
+                    continue
+            kept.append(item)
+        data[field] = kept
+    return RequirementsDraft.model_validate(data), removed
+
+
 async def run(ctx: BuildContext) -> dict:
     ingest = await ctx.load("ingest")
     intake = await ctx.load("intake")
@@ -106,7 +157,11 @@ async def run(ctx: BuildContext) -> dict:
     )
     if meta.get("fallback"):
         await ctx.emit("Requirements model output was unusable after repair; used a deterministic draft from the brief and document outline.", level="warning")
+    draft, removed = await filter_draft(draft, ctx.brief)
+    for r in removed:
+        await ctx.emit(f"Removed {r['field']} item '{r['item']}': {r['reason']}.", kind="consequence")
     req = with_ids(draft, intake)
+    req["filtered_items"] = removed
     await ctx.emit(
         f"Drafted requirements for '{req['agent_name']}': {len(req['must_answer'])} must-answer topics, {len(req['capabilities'])} capabilities, {len(req['must_refuse'])} must-refuse.",
         kind="requirements",

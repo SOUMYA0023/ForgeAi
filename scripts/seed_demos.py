@@ -9,6 +9,7 @@ chunks and embeddings are rebuilt locally (deterministic fastembed), so citation
 import argparse
 import asyncio
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -18,7 +19,7 @@ for candidate in (ROOT / "backend", ROOT):
     if (candidate / "app").exists():
         sys.path.insert(0, str(candidate))
         break
-ART = ROOT / "artifacts"
+ART = Path(os.environ.get("SEED_ARTIFACTS_DIR", ROOT / "artifacts"))
 
 TABLES = ["builds", "documents", "artifacts", "agents", "agent_versions", "eval_cases", "eval_runs", "case_results", "iterations", "stage_runs", "events", "llm_calls"]
 
@@ -79,8 +80,8 @@ async def load(if_empty: bool) -> None:
         await conn.run_sync(lambda c: M.Base.metadata.create_all(c, checkfirst=True))
     model_of = {m.__tablename__: m for m in [M.Build, M.Document, M.Artifact, M.Agent, M.AgentVersion, M.EvalCase, M.EvalRun, M.CaseResult, M.Iteration, M.StageRun, M.Event, M.LLMCall]}
     async with session_scope() as s:
-        if if_empty and await s.scalar(select(func.count()).select_from(M.Build).where(M.Build.is_demo.is_(True))):
-            print("demo builds already present; skipping seed")
+        if if_empty and await s.scalar(select(func.count()).select_from(M.Build).where(M.Build.status == "completed")):
+            print("completed builds already present; skipping seed")
             return
     for seed in sorted(ART.glob("*/_seed/db.json")):
         folder = seed.parent.parent
@@ -91,7 +92,6 @@ async def load(if_empty: bool) -> None:
                 print(f"{folder.name}: already seeded")
                 continue
             b = {k: _deser(v) for k, v in data["builds"][0].items()}
-            b["is_demo"] = True
             taken = await s.scalar(select(M.Build.id).where(M.Build.serial == b["serial"]))
             if taken:
                 n = await s.scalar(select(func.count()).select_from(M.Build))
