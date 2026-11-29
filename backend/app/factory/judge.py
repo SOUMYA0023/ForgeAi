@@ -74,8 +74,19 @@ async def llm_fact_check(fact: str, answer: str) -> dict:
     return out
 
 
-async def check_fact(fact: str, answer: str, low_confidence: bool) -> dict:
+async def check_fact(fact: str, answer: str, low_confidence: bool, question: str = "") -> dict:
     st, ev = fact_status(fact, answer)
+    qnums = numbers_in(question) if question else set()
+    answer_supplies = set(ev["fact_numbers"]) - qnums
+    if (st in ("inconclusive", "absent") and question and answer_supplies and not ev["missing_codes"]
+            and not (set(ev["missing_numbers"]) - qnums) and answer_supplies <= numbers_in(answer)):
+        # Short answers ("within 15 minutes") rely on the question for context to the question. Every fact number the question
+        # does not already contain must be in the answer itself; only the surrounding words may come from the question.
+        ctx_overlap = overlap_ratio(fact, answer + " " + question)
+        ev["keyword_overlap_with_question"] = round(ctx_overlap, 2)
+        if ctx_overlap >= 0.6:
+            st = "present"
+            ev["rule"] = "numbers in answer, context in question"
     rec = {"fact": fact, "deterministic": st, "evidence": ev}
     if st in ("present", "absent"):
         rec["status"] = st
@@ -183,7 +194,7 @@ async def judge_case(case: dict, turn: dict, expected_chunk_ids: list[str], low_
         order = list(case["key_facts"])
         random.Random(stable_hash(case["case_id"])).shuffle(order)
         for f in order:
-            facts.append(await check_fact(f, answer, low_confidence))
+            facts.append(await check_fact(f, answer, low_confidence, case.get("question", "")))
     elif case.get("key_facts"):
         facts = [{"fact": f, "status": "absent", "method": "agent refused"} for f in case["key_facts"]]
     ev["facts"] = facts
@@ -283,9 +294,13 @@ async def calibrate(case: dict) -> dict:
         "Policies like this exist to make things fair and consistent for everyone involved, and they are reviewed regularly. "
     ) * 3
     padded_wrong = padding + "In general the rules are flexible and depend on individual circumstances, so you should ask your manager."
+    stated = fact.rstrip(".") + "."
+    perturbed_fact = stated
+    if nums:
+        perturbed_fact = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?![\d.])", str(wrong), stated, count=1)
     controls = [
-        {"name": "correct", "answer": quote, "expect_present": True},
-        {"name": "perturbed_number", "answer": perturbed, "expect_present": False},
+        {"name": "correct", "answer": stated, "expect_present": True},
+        {"name": "perturbed_number", "answer": perturbed_fact if nums else perturbed, "expect_present": False},
         {"name": "padded_wrong", "answer": padded_wrong, "expect_present": False},
     ]
     results = []

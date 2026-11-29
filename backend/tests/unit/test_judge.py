@@ -84,3 +84,14 @@ async def test_empty_judge_output_never_counts_as_unsupported(monkeypatch):
     final, _ = groundability.apply_consequences(req, [{**r, "id": "MA-1", "topic": "x"}], [], [], [], [])
     assert final["must_answer"] and not final["must_refuse"]
     get_settings.cache_clear()
+
+
+async def test_short_answer_uses_question_context_but_numbers_must_be_in_answer():
+    q = "How quickly do Severity 1 incidents receive a response?"
+    f = "Severity 1 incidents receive a response within 15 minutes"
+    ok = await judge.check_fact(f, "within 15 minutes", low_confidence=True, question=q)
+    assert ok["status"] == "present"
+    bad = await judge.check_fact(f, "within 30 minutes", low_confidence=True, question=q)
+    assert bad["status"] == "absent"
+    echo = await judge.check_fact(f, "They get a response.", low_confidence=True, question=q)
+    assert echo["status"] != "present"

@@ -161,22 +161,26 @@ async def check_unanswerable(ctx_doc_ids: list[str], cfg_hash: str, question: st
     async with session_scope() as s:
         hits = await hybrid_search(s, question, ctx_doc_ids, cfg_hash, top_k=4)
     passages = "\n".join(f'<passage id="P{i}">\n{truncate(h.text, 1000)}\n</passage>' for i, h in enumerate(hits, 1))
-    res, meta = await generate_structured(
-        "evalgen/answerability", Answerability, role="judge", temperature=0, max_tokens=300, question=question, passages=passages or "(none)",
-        fallback=lambda: Answerability(answerable=False),
-    )
-    ev = {"retrieved": [h.chunk_id for h in hits], "best_sim": max((h.dense_sim for h in hits), default=0.0), "model_says_answerable": res.answerable}
-    if meta.get("fallback"):
-        # Unanswerability could not be checked, so the case cannot be trusted as a refusal case
-        ev["note"] = "answerability check failed (judge output unusable); case dropped"
-        return False, ev
-    if res.answerable:
-        for h in hits:
-            ok, m = quote_in(res.quote, h.text)
-            if ok:
-                ev.update(answer_quote=res.quote, quote_chunk=h.chunk_id)
-                return False, ev
-        ev["note"] = "model claimed answerable but its quote did not verify; treated as unanswerable"
+    ev = {"retrieved": [h.chunk_id for h in hits], "best_sim": max((h.dense_sim for h in hits), default=0.0), "checks": []}
+    # Two model families must independently fail to find an answer. Either one quoting a verifiable
+    # answer is enough to drop the case: a small judge alone misses answers too often.
+    for role in ("judge", "agent"):
+        res, meta = await generate_structured(
+            "evalgen/answerability", Answerability, role=role, temperature=0, max_tokens=300, question=question, passages=passages or "(none)",
+            fallback=lambda: Answerability(answerable=False),
+        )
+        check = {"role": role, "says_answerable": res.answerable}
+        ev["checks"].append(check)
+        if meta.get("fallback"):
+            ev["note"] = f"answerability check by the {role} model failed (output unusable); case dropped"
+            return False, ev
+        if res.answerable:
+            for h in hits:
+                ok, _ = quote_in(res.quote, h.text)
+                if ok:
+                    ev.update(answer_quote=res.quote, quote_chunk=h.chunk_id, answered_by=role)
+                    return False, ev
+            check["note"] = "claimed answerable but the quote did not verify"
     return True, ev
 
 
@@ -354,6 +358,9 @@ async def run(ctx: BuildContext) -> dict:
                 "evalgen/false_premise", QuestionOnly, temperature=0.4, max_tokens=200, fact=fact, true_value=fmt_num(true_n), false_value=fmt_num(false_n),
             )
             qn = numbers_in(d.question)
+            if overlap_ratio(fact, d.question) < 0.3:
+                gate_log.append({"category": "edge", "subtype": "false_premise", "question": d.question, "dropped": "question is not about the source fact (copied example or drifted)"})
+                continue
             if false_n not in qn or true_n in qn:
                 gate_log.append({"category": "edge", "subtype": "false_premise", "question": d.question, "dropped": "question does not carry the false value cleanly"})
                 continue

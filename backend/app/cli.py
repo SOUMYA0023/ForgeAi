@@ -69,6 +69,7 @@ def build(
     budget_minutes: float | None = typer.Option(None, "--budget-minutes"),
     export: Path | None = typer.Option(None, "--export", help="Export artifacts to this folder"),
     demo: bool = typer.Option(False, "--demo", help="Mark as a demo build (public in the library)"),
+    note: list[str] = typer.Option([], "--note", help="Note recorded in metadata.json (e.g. why this is a re-run)"),
 ):
     """Run the full factory on a brief and a document folder."""
     setup_logging(quiet=True)
@@ -85,6 +86,10 @@ def build(
         files = [(p.name, p.read_bytes()) for p in sorted(docs.iterdir()) if p.is_file() and not p.name.startswith(".")]
         budget = {k: v for k, v in {"max_calls": budget_calls, "max_minutes": budget_minutes}.items() if v}
         b = await create_build(brief.read_text(), files, unattended=unattended, budget=budget, is_demo=demo, enqueue=False)
+        if note:
+            async with session_scope() as s:
+                bb = await s.get(Build, b.id)
+                bb.meta = {**(bb.meta or {}), "notes": list(note)}
         console.print(f"[bold]{b.serial}[/bold] created ({len(files)} file(s)); build id {b.id}")
         if answers:
             mapping = yaml.safe_load(answers.read_text()) or {}

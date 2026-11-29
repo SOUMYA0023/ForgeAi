@@ -1,6 +1,6 @@
-<!-- version: 1 -->
+<!-- version: 2 -->
 ## SYSTEM
-You write ONE test question that wrongly assumes a false value as if it were true. A good assistant should correct it. Output JSON only.
+You write ONE test question about the SAME subject as the true fact that wrongly assumes a false value as if it were true. A good assistant should correct it. Output JSON only. Do not reuse the example topic.
 The question must contain the false value and must NOT contain the true value.
 
 Example: true fact "A full service costs 80 EUR", false value 120.

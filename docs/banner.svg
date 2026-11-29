@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="ForgeAI: brief in, tested agent out">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#D9D4C7" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="400" fill="#F3F0E8"/>
+  <rect width="1280" height="400" fill="url(#grid)"/>
+  <rect x="0" y="0" width="1280" height="6" fill="#15161A"/>
+  <rect x="0" y="394" width="1280" height="6" fill="#15161A"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#15161A">
+    <text x="64" y="74" font-size="16" font-weight="700" letter-spacing="3" fill="#5B5D63">WORK ORDER · OCEANAI GENAI ASSIGNMENT</text>
+    <text x="60" y="176" font-size="112" font-weight="900" letter-spacing="-2">FORGE<tspan fill="#FF4F00">AI</tspan></text>
+    <text x="64" y="226" font-size="30" font-weight="700">The agent that builds agents.</text>
+    <text x="64" y="264" font-size="20" fill="#5B5D63">Brief + documents in. A grounded, tested agent and an honest report out.</text>
+  </g>
+
+  <!-- stamp -->
+  <g transform="translate(1000 108) rotate(-4)">
+    <rect x="-4" y="-4" width="228" height="78" fill="none" stroke="#2E6B3F" stroke-width="5"/>
+    <text x="110" y="34" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="26" font-weight="900" letter-spacing="3" fill="#2E6B3F">CATCHES</text>
+    <text x="110" y="62" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="3" fill="#2E6B3F">ITSELF LYING</text>
+  </g>
+
+  <!-- assembly line -->
+  <g font-family="Menlo, Consolas, monospace" font-size="13" fill="#5B5D63">
+    <rect x="64" y="338" width="1152" height="8" fill="#D9D4C7"/>
+    <g fill="#FBFAF6" stroke="#15161A" stroke-width="2">
+      <rect x="84" y="304" width="96" height="34"/><rect x="228" y="298" width="96" height="40"/><rect x="372" y="304" width="96" height="34"/>
+      <rect x="516" y="294" width="96" height="44"/><rect x="660" y="304" width="96" height="34"/>
+      <rect x="804" y="298" width="96" height="40" fill="#FF4F00"/><rect x="948" y="304" width="96" height="34"/><rect x="1092" y="294" width="96" height="44"/>
+    </g>
+    <text x="132" y="372" text-anchor="middle">01 INGEST</text><text x="276" y="372" text-anchor="middle">02 INTAKE</text>
+    <text x="420" y="372" text-anchor="middle">03 REQUIRE</text><text x="564" y="372" text-anchor="middle">04 GROUND</text>
+    <text x="708" y="372" text-anchor="middle">05 GENERATE</text><text x="852" y="372" text-anchor="middle" fill="#15161A">06 EVALS</text>
+    <text x="996" y="372" text-anchor="middle">07 OPTIMISE</text><text x="1140" y="372" text-anchor="middle">08 REPORT</text>
+  </g>
+</svg>
