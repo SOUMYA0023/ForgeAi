@@ -1,18 +1,42 @@
 # KNOWN_ISSUES
 
-Honest list, updated at each phase gate.
+Honest list, updated after the real runs on 2026-11-29.
 
-## Open
-- **No real-provider run yet.** Every stage has run end to end only with the scripted test LLM (`tests/integration/test_pipeline_fake.py`), which proves wiring and resume, not quality. Real runs are blocked on `LLM_API_KEY`.
-- **Groq free-tier limits.** `llama-3.1-8b-instant` on the free tier allows ~30 requests and ~6k tokens per minute; a full build makes roughly 150–250 calls, so on the free tier a build can take much longer than 12 minutes and may end on the wall-clock budget. Set `LLM_RPM_LIMIT` / `LLM_TPM_LIMIT` to the real account limits; the token bucket then paces calls instead of failing.
-- **Judge model id.** `JUDGE_MODEL` defaults to `qwen/qwen3-32b` (a different family from Llama). `forge doctor` and `/health/ready` check the provider's `/models` list; if it is not offered, set another non-Llama model.
-- **Final evaluation is not a second run.** It reuses the accepted version's full dev+holdout run to save budget; run-to-run variance at temperature 0.2 is therefore not measured.
-- **Groundedness and fact checks are strict.** Quote verification is verbatim/near-verbatim (≥0.9); correct paraphrases with no quotable span can be marked unsupported. This under-counts passes rather than over-counting.
-- **Reading is public.** Any visitor can list builds, read artifacts and chat with completed agents (rate-limited). Uploaded documents of non-demo builds are therefore visible to anyone with the URL. Creating and steering builds requires `FORGE_ACCESS_CODE`.
-- **Rate limits are per process and in memory** (one uvicorn worker by design); they reset on restart.
-- **OCR is out of scope.** Image-only PDFs are rejected with a message.
-- **Manual definition edits are not re-evaluated automatically.** The UI says so when a version is saved.
-- **Free-host cold starts.** Render free instances sleep after ~15 minutes idle; the first request can take ~1 minute (model is baked into the image, so no download).
+## Model-quality limits (3B local models)
+- **The committed runs use 3B models** (llama3.2:3b agent, qwen2.5:3b judge) because they run free on an 8 GB laptop.
+  The pipeline was designed for 7–9B models; with 3B models the agent's refusal discipline is the weakest area
+  (it answers some questions it should refuse). Larger models only change two env vars.
+- **3B judges are not trusted on their own.** Several defences exist because real runs showed specific failures:
+  a 3B judge called plainly covered topics "unsupported"; another quoted merely related text as an "answer";
+  the requirements model copied the prompt's few-shot example. Each is now caught by code (see ARCHITECTURE.md).
+- **Optimizer patches can overfit.** A section rewrite can encode a wrong example (seen in the policy demo:
+  a rewritten refusal rule listed an answerable question as unanswerable). The holdout split and the
+  "holdout may drop by at most one case" rule limit this; the redline in the report makes it visible.
+- **Contradiction false positives.** The judge can pair two real quotes that do not actually conflict
+  (seen in the parts demo: a rules sentence naming a preferred supplier vs. table rows listing other suppliers).
+  Both quotes are verified, but "conflict" is still the model's judgement.
+- **Strict grounding checks** can mark correct paraphrases unverified; they under-count rather than over-count.
 
-## Dependency audit
-- Not run yet (`pip-audit`, `npm audit`); scheduled for T4.
+## Process
+- **Re-runs are labelled.** Unseen fixture runs 1–2 and parts-demo run 1 exposed factory bugs; they are kept under
+  `artifacts/*/_previous_runs/` and every committed run's `metadata.json` says why it exists.
+- **Final evaluation is not a second run.** It reuses the accepted version's full dev+holdout run to save budget,
+  so run-to-run variance is not measured.
+
+## Hosting
+- **Live site LLM quota.** The hosted backend uses OpenRouter free models: 50 requests/day for accounts that have
+  bought less than $10 of credits. Chatting with the seeded demo agents works within that; starting a full new build
+  on the live site will stop when the daily quota ends. Full builds run locally with `scripts/forge_local.sh`.
+- **Render free tier** sleeps after ~15 minutes idle; the first request takes ~30–60 s.
+- **Reading is public.** Anyone can browse builds and chat with completed agents (rate-limited). Starting or steering
+  builds needs `FORGE_ACCESS_CODE`.
+- **Rate limits are in-memory** (one worker by design) and reset on restart.
+
+## Scope
+- OCR is out of scope; scanned PDFs are rejected with a message.
+- Manual definition edits create a new version but are not re-evaluated automatically.
+- Stretch goals not built: prompt tournament, factory-vs-human baseline, regression mode.
+
+## Dependency audit (2026-11-29)
+- `pip-audit`: no known vulnerabilities.
+- `npm audit --omit=dev`: one advisory in the PostCSS copy bundled inside Next.js (build-time only, no untrusted CSS).

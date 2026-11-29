@@ -277,30 +277,24 @@ async def calibrate(case: dict) -> dict:
     long padded wrong answer -> must not be 'present'.
     """
     fact = next((f for f in case["key_facts"] if numbers_in(f)), case["key_facts"][0])
-    quote = case["supporting_quotes"][0]["quote"]
-    nums = sorted(numbers_in(fact))
-    if nums:
-        n = nums[0]
-        wrong = int(n * 2 + 3) if float(n).is_integer() else round(n * 2 + 3, 2)
-        n_str = str(int(n)) if float(n).is_integer() else str(n)
-        perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), quote, count=1)
-        if perturbed == quote:
-            perturbed = quote + f" (Correction: the figure is {wrong}.)"
-            perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), perturbed)
+    stated = fact.rstrip(".") + "."
+    # Replace the first number exactly as written ("5,000", "1803.96", "24"), so the wrong control is really wrong
+    num = re.search(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?", stated)
+    if num:
+        value = float(num.group(0).replace(",", ""))
+        wrong = value * 2 + 3
+        wrong_str = f"{wrong:,.2f}" if "." in num.group(0) else f"{int(wrong):,}" if "," in num.group(0) else str(int(wrong))
+        perturbed_fact = stated[: num.start()] + wrong_str + stated[num.end():]
     else:
-        perturbed = "This is not covered; the opposite applies in every case."
+        perturbed_fact = "This is not covered; the opposite applies in every case."
     padding = (
         "Thank you for your question. This is an important topic and there are many considerations to keep in mind. "
         "Policies like this exist to make things fair and consistent for everyone involved, and they are reviewed regularly. "
     ) * 3
     padded_wrong = padding + "In general the rules are flexible and depend on individual circumstances, so you should ask your manager."
-    stated = fact.rstrip(".") + "."
-    perturbed_fact = stated
-    if nums:
-        perturbed_fact = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), stated, count=1)
     controls = [
         {"name": "correct", "answer": stated, "expect_present": True},
-        {"name": "perturbed_number", "answer": perturbed_fact if nums else perturbed, "expect_present": False},
+        {"name": "perturbed_number", "answer": perturbed_fact, "expect_present": False},
         {"name": "padded_wrong", "answer": padded_wrong, "expect_present": False},
     ]
     results = []

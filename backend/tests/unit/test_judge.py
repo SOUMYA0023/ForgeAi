@@ -127,7 +127,8 @@ async def test_calibration_perturbs_a_number_followed_by_a_period(monkeypatch):
         return '{"present": "no", "quote": ""}'
 
     fake.set_responder("judge/fact_check", record)
-    case = {"case_id": "C01", "key_facts": ["Unit price of the fuel injector is 1803.96"], "supporting_quotes": [{"quote": "unit_price: 1803.96"}]}
-    await judge.calibrate(case)
-    assert "1803.96" not in seen[1]  # the perturbed control really changes the number
+    for fact, original in (("Unit price of the fuel injector is 1803.96", "1803.96"), ("Orders below USD 5,000 are approved by the superintendent", "5,000")):
+        seen.clear()
+        await judge.calibrate({"case_id": "C01", "key_facts": [fact], "supporting_quotes": [{"quote": fact}]})
+        assert original not in seen[1], seen[1]  # the perturbed control really changes the number
     get_settings.cache_clear()
