@@ -1,0 +1,46 @@
+[project]
+name = "forgeai"
+version = "0.1.0"
+description = "ForgeAI: the agent that builds agents"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.34.0",
+  "pydantic==2.10.4",
+  "pydantic-settings==2.7.1",
+  "sqlalchemy[asyncio]==2.0.36",
+  "asyncpg==0.30.0",
+  "alembic==1.14.0",
+  "pgvector==0.3.6",
+  "httpx==0.28.1",
+  "fastembed==0.5.1",
+  "pypdf==5.1.0",
+  "pdfplumber==0.11.4",
+  "python-docx==1.1.2",
+  "duckdb==1.1.3",
+  "typer==0.15.1",
+  "rich==13.9.4",
+  "python-multipart==0.0.20",
+  "pyyaml==6.0.2",
+  "sse-starlette==2.2.1",
+  "tzdata==2024.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.4", "pytest-asyncio==0.25.0", "reportlab==4.2.5"]
+
+[project.scripts]
+forge = "app.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+markers = ["e2e: real-provider end-to-end tests (run in phase gate only)"]
+testpaths = ["tests"]

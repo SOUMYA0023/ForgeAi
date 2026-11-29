@@ -1,0 +1,176 @@
+# Source facts for the SYNTHETIC demo documents. scripts/synthesize_demo_docs.py renders these to
+# PDF/Markdown (optionally expanding prose with the LLM via expand_section.md, verifying every number survives).
+#
+# Planted on purpose (test design, documented in README):
+#   HR: the brief asks for salary bands per grade; NO document covers them (expected: unsupported -> refusal).
+#   HR: carry-forward of unused annual leave is 5 days in the leave policy but 10 days in the working-hours policy
+#       (expected: contradiction surfaced with quotes from both documents).
+#   Procurement: currency conversion rate is referenced but never given (expected: gap acknowledged).
+
+hr:
+  - file: leave_and_holidays_policy.pdf
+    title: Leave and Holidays Policy
+    sections:
+      - heading: 1. Scope
+        facts:
+          - This policy applies to all permanent and fixed-term employees working in shore-based offices.
+          - It does not apply to seafarers, whose leave is governed by their collective agreements.
+      - heading: 2. Annual Leave Entitlement
+        facts:
+          - Full-time employees are entitled to 25 working days of paid annual leave per calendar year.
+          - Part-time employees receive annual leave pro rata to their contracted hours.
+          - Employees with more than 10 years of continuous service receive 2 additional days of annual leave.
+      - heading: 3. Carrying Forward Leave
+        facts:
+          - Employees may carry forward a maximum of 5 days of unused annual leave into the next calendar year.
+          - Carried-forward days must be taken by 31 March of the following year, after which they are forfeited.
+      - heading: 4. Requesting Leave
+        facts:
+          - Leave requests are submitted through the HR portal.
+          - Requests for more than 3 consecutive days must be submitted at least 14 calendar days in advance.
+          - Line managers respond to leave requests within 3 working days.
+      - heading: 5. Sick Leave
+        facts:
+          - Employees must notify their line manager before 09:30 on the first day of absence.
+          - Employees may self-certify sickness for up to 3 consecutive days; a doctor's note is required from the 4th day.
+          - Employees receive full pay for up to 20 days of sick leave in any rolling 12-month period.
+      - heading: 6. Family Leave
+        facts:
+          - Maternity leave is 26 weeks, of which the first 16 weeks are paid at full salary.
+          - Paternity leave is 2 weeks at full salary and must be taken within 8 weeks of the birth.
+          - Bereavement leave is 5 days for the death of an immediate family member and 2 days for other relatives.
+      - heading: 7. Public Holidays
+        facts:
+          - Each office observes 10 public holidays per year as published in the local office calendar each December.
+          - Employees required to work on a public holiday receive a replacement day off within 3 months.
+      - heading: 8. Unpaid Leave
+        facts:
+          - Unpaid leave of up to 30 days per year may be granted with the approval of the department director.
+
+  - file: travel_and_expense_policy.pdf
+    title: Travel and Expense Policy
+    sections:
+      - heading: 1. Booking Travel
+        facts:
+          - All business travel is booked through the Travel Desk at least 10 days before departure.
+          - Travel booked later than this requires a written reason from the traveller's manager.
+      - heading: 2. Air Travel
+        facts:
+          - Economy class is used for flights with a scheduled duration of up to 6 hours.
+          - Premium economy may be booked for flights longer than 6 hours.
+          - Business class requires prior written approval from a director.
+      - heading: 3. Accommodation
+        facts:
+          - Hotel costs are capped at EUR 180 per night in London, Oslo and Singapore.
+          - Hotel costs are capped at EUR 130 per night in all other cities.
+      - heading: 4. Meals and Daily Allowance
+        facts:
+          - The meal allowance is EUR 55 per day for domestic travel and EUR 70 per day for international travel.
+          - Alcohol is not reimbursed.
+      - heading: 5. Ground Transport
+        facts:
+          - Use of a private car for business is reimbursed at EUR 0.30 per kilometre.
+          - Taxis may be used when public transport is unavailable or when travelling after 21:00.
+      - heading: 6. Expense Claims
+        facts:
+          - Expense claims are submitted in the expense system within 30 days of the end of the trip.
+          - Itemised receipts are required for every expense above EUR 25.
+          - Approved claims are reimbursed with the next monthly payroll.
+
+  - file: working_hours_and_conduct_policy.pdf
+    title: Working Hours and Code of Conduct
+    sections:
+      - heading: 1. Working Hours
+        facts:
+          - The standard working week is 37.5 hours, Monday to Friday.
+          - Core hours are 10:00 to 15:00; employees may start work between 07:00 and 10:00.
+      - heading: 2. Overtime
+        facts:
+          - Overtime must be approved in advance by the line manager.
+          - Approved overtime on weekdays and Saturdays is paid at 1.5 times the hourly rate.
+          - Approved overtime on Sundays and public holidays is paid at 2 times the hourly rate.
+          - Instead of payment, employees may choose time off in lieu at the same rates.
+      - heading: 3. Remote Work
+        facts:
+          - Employees may work remotely for up to 2 days per week with their manager's agreement.
+          - Remote work from outside the country of employment requires approval from HR.
+      - heading: 4. Holiday Administration
+        facts:
+          - Employees may carry forward up to 10 days of unused annual leave into the following year.
+          - Holiday balances are shown in the HR portal and updated monthly.
+      - heading: 5. Gifts and Hospitality
+        facts:
+          - Gifts or hospitality with a value above EUR 50 must be declared in the gifts register within 5 working days.
+          - Cash gifts must never be accepted.
+      - heading: 6. Conflicts of Interest
+        facts:
+          - Employees must declare any personal or financial interest in a supplier or customer to their manager and Compliance.
+      - heading: 7. Reporting Concerns
+        facts:
+          - Harassment, discrimination or misconduct can be reported to HR or anonymously through the confidential ethics line.
+          - Retaliation against anyone who raises a concern in good faith is a disciplinary offence.
+      - heading: 8. Dress Code
+        facts:
+          - The office dress code is business casual; protective equipment is mandatory on vessel visits.
+
+procurement:
+  terms:
+    - file: nordic_marine_supply_terms.pdf
+      title: Nordic Marine Supply - Terms of Supply
+      sections:
+        - heading: 1. Delivery
+          facts:
+            - Goods are delivered DAP to the buyer's nominated port warehouse in Rotterdam.
+            - Delivery time is the quoted lead time plus 2 days of transit.
+            - Express shipping can be requested for a surcharge of 15% of the order value.
+        - heading: 2. Warranty
+          facts:
+            - All parts carry a warranty of 12 months from the date of delivery.
+            - The warranty is void if parts are fitted by personnel not certified by the equipment maker.
+        - heading: 3. Payment
+          facts:
+            - Payment terms are net 30 days from the invoice date.
+            - Late payments incur interest of 1% per month.
+        - heading: 4. Returns
+          facts:
+            - Unused parts may be returned within 14 days of delivery subject to a restocking fee of 10%.
+    - file: hellas_spares_terms.pdf
+      title: Hellas Spares - Terms of Supply
+      sections:
+        - heading: 1. Delivery
+          facts:
+            - Goods are supplied Ex Works from the Piraeus warehouse; the buyer arranges onward transport.
+            - Orders placed before 12:00 Athens time are ready for collection the next working day when in stock.
+        - heading: 2. Warranty
+          facts:
+            - Parts carry a warranty of 18 months from delivery or 6,000 running hours, whichever comes first.
+        - heading: 3. Payment
+          facts:
+            - Payment terms are net 45 days from the invoice date.
+            - A 2% early-payment discount applies when the invoice is paid within 10 days.
+        - heading: 4. Minimum Order
+          facts:
+            - The minimum order value is EUR 500 per order.
+  rules:
+    file: procurement_rules.md
+    title: Spare Parts Ordering Rules
+    sections:
+      - heading: Approval thresholds
+        facts:
+          - Orders with a total value below USD 5,000 are approved by the vessel superintendent.
+          - Orders from USD 5,000 up to USD 25,000 require approval by the technical manager.
+          - Orders above USD 25,000 require approval by the fleet director and at least 3 competing quotes.
+      - heading: Currency
+        facts:
+          - Order values in EUR are converted to USD at the company's monthly reference rate before applying the thresholds.
+      - heading: Preferred suppliers
+        facts:
+          - Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts.
+          - Hellas Spares is the preferred supplier for purifier, pump and compressor parts.
+          - Other suppliers may be used when a preferred supplier cannot meet the required delivery date.
+      - heading: Certification
+        facts:
+          - Critical spares for main engines and steering gear must carry class certification (DNV, ABS or LR).
+      - heading: Urgent orders
+        facts:
+          - When a vessel is off-hire, the 3-quote requirement may be waived with fleet director approval documented within 24 hours.

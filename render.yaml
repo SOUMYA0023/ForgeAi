@@ -1,0 +1,30 @@
+# Render blueprint (backend). Frontend is on Vercel, database on Neon.
+services:
+  - type: web
+    name: forgeai-backend
+    runtime: docker
+    dockerfilePath: ./docker/backend.Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_API_KEY
+        sync: false
+      - key: AGENT_MODEL
+        value: llama-3.1-8b-instant
+      - key: JUDGE_MODEL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FORGE_ACCESS_CODE
+        sync: false
+      - key: LLM_RPM_LIMIT
+        value: "30"
+      - key: MAX_CONCURRENT_BUILDS
+        value: "1"

@@ -1,0 +1,151 @@
+part_number,description,equipment,maker,supplier,unit_price,currency,lead_time_days,min_order_qty,stock_location,certification
+ME-15917,Cylinder liner gasket,Main engine,Kestrel Diesel,Hellas Spares,1273.13,EUR,7,1,Piraeus,LR
+ME-16963,Fuel injector,Main engine,Kestrel Diesel,Hellas Spares,860.14,EUR,42,4,Piraeus,DNV
+B-41669,Safety valve spring,Boiler,Thermatek,Nordic Marine Supply,388.71,EUR,3,1,Rotterdam,None
+SG-84001,Pressure relief valve,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,1200.43,EUR,42,1,Rotterdam,ABS
+SG-86680,Solenoid valve,Steering gear,Helmsund Hydraulics,Hellas Spares,290.72,EUR,21,2,Piraeus,ABS
+AE-76181,Air filter element,Auxiliary engine,Kestrel Diesel,Nordic Marine Supply,920.69,EUR,28,1,Rotterdam,DNV
+SG-46260,Pressure relief valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,1869.14,USD,3,1,Singapore,LR
+P-12454,Gravity disc,Purifier,Norvik Separators,Hellas Spares,790.83,EUR,21,2,Piraeus,ABS
+P-35933,Impeller,Pump,Brennholt,Hellas Spares,297.21,EUR,5,2,Piraeus,LR
+AE-92144,Fuel injector nozzle,Auxiliary engine,Kestrel Diesel,Pacific Ship Parts,319.20,USD,10,4,Singapore,DNV
+SG-34420,Pressure relief valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,874.08,USD,21,2,Singapore,LR
+P-34825,Coupling insert,Pump,Brennholt,Hellas Spares,566.78,EUR,60,5,Piraeus,None
+B-45286,Water level gauge glass,Boiler,Thermatek,Hellas Spares,431.06,EUR,28,10,Piraeus,ABS
+P-27267,Shaft sleeve,Pump,Brennholt,Nordic Marine Supply,659.51,EUR,3,5,Rotterdam,LR
+SG-87233,Pressure relief valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,2013.27,USD,21,1,Houston,ABS
+C-68705,Piston ring kit,Compressor,Aerovik,Pacific Ship Parts,355.12,USD,21,5,Singapore,None
+SG-27364,Rudder actuator seal,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,516.14,EUR,21,2,Rotterdam,DNV
+P-55105,Disc stack,Purifier,Norvik Separators,Hellas Spares,640.45,EUR,28,2,Piraeus,None
+B-88760,Safety valve spring,Boiler,Thermatek,Nordic Marine Supply,138.93,EUR,10,1,Rotterdam,DNV
+P-74962,Impeller,Pump,Azur Pumps,Gulf Coast Marine,779.11,USD,28,4,Houston,ABS
+P-57203,Mechanical seal,Pump,Brennholt,Nordic Marine Supply,422.75,EUR,10,1,Rotterdam,LR
+AE-80454,Cooling water pump seal,Auxiliary engine,Kestrel Diesel,Hellas Spares,483.57,EUR,35,1,Piraeus,ABS
+P-82867,Shaft sleeve,Pump,Azur Pumps,Hellas Spares,362.05,EUR,14,2,Piraeus,ABS
+P-21268,Mechanical seal,Pump,Azur Pumps,Nordic Marine Supply,733.07,EUR,5,1,Rotterdam,DNV
+SG-28471,Pressure relief valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,2022.36,USD,21,1,Houston,LR
+ME-51199,Fuel injector,Main engine,Kestrel Diesel,Gulf Coast Marine,1803.96,USD,28,1,Houston,DNV
+SG-37895,Solenoid valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,215.17,USD,35,2,Houston,DNV
+ME-66274,Fuel injector,Main engine,Kestrel Diesel,Hellas Spares,1976.39,EUR,10,1,Piraeus,LR
+C-55980,Piston ring kit,Compressor,Aerovik,Nordic Marine Supply,245.98,EUR,3,4,Rotterdam,None
+B-60340,Burner nozzle,Boiler,Thermatek,Hellas Spares,201.68,EUR,60,1,Piraeus,DNV
+SG-55083,Rudder actuator seal,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,609.73,EUR,10,4,Rotterdam,LR
+B-80207,Water level gauge glass,Boiler,Thermatek,Pacific Ship Parts,521.74,USD,60,5,Singapore,DNV
+SG-38996,Pressure relief valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,2300.94,USD,21,5,Singapore,ABS
+P-51652,Wear ring,Pump,Azur Pumps,Gulf Coast Marine,345.42,USD,28,2,Houston,DNV
+ME-89149,Starting air valve,Main engine,Kestrel Diesel,Gulf Coast Marine,494.09,USD,42,10,Houston,LR
+SG-57784,Solenoid valve,Steering gear,Helmsund Hydraulics,Hellas Spares,1361.87,EUR,14,5,Piraeus,DNV
+B-74204,Ignition electrode,Boiler,Thermatek,Pacific Ship Parts,476.25,USD,21,5,Singapore,ABS
+C-23677,Unloader valve,Compressor,Aerovik,Nordic Marine Supply,212.10,EUR,3,10,Rotterdam,None
+SG-96239,Pressure relief valve,Steering gear,Helmsund Hydraulics,Hellas Spares,1991.46,EUR,21,4,Piraeus,ABS
+AE-70278,Connecting rod bearing,Auxiliary engine,Kestrel Diesel,Gulf Coast Marine,221.72,USD,35,10,Houston,LR
+ME-90069,Cylinder liner gasket,Main engine,Kestrel Diesel,Pacific Ship Parts,1148.35,USD,14,1,Singapore,ABS
+P-78173,Bowl seal ring,Purifier,Norvik Separators,Pacific Ship Parts,386.71,USD,42,2,Singapore,ABS
+ME-96838,Fuel injector,Main engine,Kestrel Diesel,Gulf Coast Marine,2098.53,USD,14,4,Houston,DNV
+P-46708,Vertical shaft bearing,Purifier,Norvik Separators,Hellas Spares,527.00,EUR,35,1,Piraeus,LR
+P-74527,Coupling insert,Pump,Brennholt,Nordic Marine Supply,482.44,EUR,42,10,Rotterdam,DNV
+B-20634,Water level gauge glass,Boiler,Thermatek,Gulf Coast Marine,413.23,USD,7,1,Houston,None
+AE-32756,Fuel injector nozzle,Auxiliary engine,Halden Motoren,Pacific Ship Parts,943.53,USD,10,1,Singapore,ABS
+C-50843,Unloader valve,Compressor,Aerovik,Nordic Marine Supply,341.21,EUR,60,4,Rotterdam,None
+P-39714,Vertical shaft bearing,Purifier,Norvik Separators,Gulf Coast Marine,1012.18,USD,60,5,Houston,DNV
+ME-95489,Turbocharger bearing,Main engine,Kestrel Diesel,Pacific Ship Parts,2688.90,USD,21,1,Singapore,DNV
+P-36341,Impeller,Pump,Brennholt,Pacific Ship Parts,73.03,USD,5,4,Singapore,None
+SG-96472,Solenoid valve,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,2031.83,EUR,14,2,Rotterdam,DNV
+B-12310,Burner nozzle,Boiler,Thermatek,Nordic Marine Supply,524.06,EUR,14,4,Rotterdam,LR
+B-68799,Ignition electrode,Boiler,Thermatek,Nordic Marine Supply,529.66,EUR,21,10,Rotterdam,ABS
+C-33490,Delivery valve,Compressor,Aerovik,Gulf Coast Marine,629.75,USD,42,4,Houston,LR
+AE-27281,Thermostat element,Auxiliary engine,Kestrel Diesel,Nordic Marine Supply,935.14,EUR,42,1,Rotterdam,DNV
+ME-44992,Cylinder liner gasket,Main engine,Kestrel Diesel,Gulf Coast Marine,738.69,USD,14,2,Houston,ABS
+P-92523,Mechanical seal,Pump,Azur Pumps,Nordic Marine Supply,298.67,EUR,21,2,Rotterdam,ABS
+AE-62573,Connecting rod bearing,Auxiliary engine,Halden Motoren,Pacific Ship Parts,1090.04,USD,5,1,Singapore,LR
+B-17439,Burner nozzle,Boiler,Thermatek,Pacific Ship Parts,84.11,USD,42,2,Singapore,None
+AE-46629,Cooling water pump seal,Auxiliary engine,Halden Motoren,Hellas Spares,1047.54,EUR,5,10,Piraeus,None
+AE-28492,Cooling water pump seal,Auxiliary engine,Kestrel Diesel,Nordic Marine Supply,1063.57,EUR,14,1,Rotterdam,DNV
+P-17470,Gravity disc,Purifier,Norvik Separators,Gulf Coast Marine,820.77,USD,21,1,Houston,None
+AE-81828,Connecting rod bearing,Auxiliary engine,Halden Motoren,Hellas Spares,818.84,EUR,14,1,Piraeus,DNV
+P-58388,Shaft sleeve,Pump,Azur Pumps,Gulf Coast Marine,714.55,USD,3,10,Houston,LR
+P-42198,Shaft sleeve,Pump,Brennholt,Nordic Marine Supply,547.28,EUR,10,1,Rotterdam,ABS
+C-50641,Piston ring kit,Compressor,Aerovik,Pacific Ship Parts,644.35,USD,7,2,Singapore,None
+SG-61629,Solenoid valve,Steering gear,Helmsund Hydraulics,Hellas Spares,1340.07,EUR,7,4,Piraeus,ABS
+B-62860,Water level gauge glass,Boiler,Thermatek,Nordic Marine Supply,226.93,EUR,35,2,Rotterdam,DNV
+P-89994,Gravity disc,Purifier,Norvik Separators,Hellas Spares,414.35,EUR,7,4,Piraeus,LR
+B-15285,Safety valve spring,Boiler,Thermatek,Pacific Ship Parts,273.71,USD,7,4,Singapore,LR
+SG-50184,Solenoid valve,Steering gear,Helmsund Hydraulics,Hellas Spares,403.84,EUR,60,2,Piraeus,ABS
+P-78336,Bowl seal ring,Purifier,Norvik Separators,Hellas Spares,498.27,EUR,7,1,Piraeus,LR
+AE-35814,Cooling water pump seal,Auxiliary engine,Kestrel Diesel,Gulf Coast Marine,1040.01,USD,7,2,Houston,LR
+C-27798,Piston ring kit,Compressor,Aerovik,Pacific Ship Parts,124.28,USD,10,10,Singapore,LR
+AE-28471,Fuel injector nozzle,Auxiliary engine,Halden Motoren,Hellas Spares,310.36,EUR,3,1,Piraeus,DNV
+P-65116,Shaft sleeve,Pump,Brennholt,Gulf Coast Marine,357.63,USD,5,1,Houston,ABS
+AE-47935,Cooling water pump seal,Auxiliary engine,Kestrel Diesel,Hellas Spares,409.39,EUR,35,2,Piraeus,LR
+P-59985,Vertical shaft bearing,Purifier,Norvik Separators,Pacific Ship Parts,211.46,USD,3,1,Singapore,DNV
+AE-15204,Air filter element,Auxiliary engine,Kestrel Diesel,Gulf Coast Marine,560.18,USD,60,4,Houston,None
+AE-38893,Fuel injector nozzle,Auxiliary engine,Halden Motoren,Nordic Marine Supply,212.18,EUR,14,1,Rotterdam,ABS
+ME-61661,Fuel injector,Main engine,Kestrel Diesel,Hellas Spares,387.30,EUR,3,2,Piraeus,LR
+ME-95308,Piston ring set,Main engine,Kestrel Diesel,Gulf Coast Marine,2781.30,USD,35,10,Houston,LR
+B-65849,Ignition electrode,Boiler,Thermatek,Pacific Ship Parts,219.40,USD,35,4,Singapore,LR
+AE-85958,Connecting rod bearing,Auxiliary engine,Kestrel Diesel,Hellas Spares,371.44,EUR,21,1,Piraeus,ABS
+C-36256,Suction valve,Compressor,Aerovik,Nordic Marine Supply,235.68,EUR,21,2,Rotterdam,ABS
+SG-51259,Hydraulic pump seal kit,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,747.32,EUR,60,4,Rotterdam,DNV
+C-58529,Piston ring kit,Compressor,Aerovik,Hellas Spares,645.20,EUR,21,1,Piraeus,DNV
+P-42298,Coupling insert,Pump,Brennholt,Nordic Marine Supply,603.17,EUR,60,2,Rotterdam,None
+SG-81905,Rudder actuator seal,Steering gear,Helmsund Hydraulics,Hellas Spares,2045.39,EUR,5,10,Piraeus,ABS
+P-18746,Wear ring,Pump,Brennholt,Gulf Coast Marine,588.03,USD,14,10,Houston,DNV
+P-79120,Coupling insert,Pump,Brennholt,Gulf Coast Marine,773.75,USD,7,4,Houston,LR
+SG-63918,Hydraulic pump seal kit,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,2371.45,USD,21,1,Singapore,LR
+C-62797,Unloader valve,Compressor,Aerovik,Nordic Marine Supply,864.73,EUR,5,2,Rotterdam,ABS
+ME-55620,Turbocharger bearing,Main engine,Kestrel Diesel,Gulf Coast Marine,2867.31,USD,42,1,Houston,ABS
+P-52233,Bowl seal ring,Purifier,Norvik Separators,Pacific Ship Parts,1015.58,USD,28,1,Singapore,None
+SG-47524,Pressure relief valve,Steering gear,Helmsund Hydraulics,Hellas Spares,1506.93,EUR,3,2,Piraeus,DNV
+P-91227,Gravity disc,Purifier,Norvik Separators,Gulf Coast Marine,176.59,USD,5,5,Houston,LR
+C-77238,Suction valve,Compressor,Aerovik,Hellas Spares,746.95,EUR,60,5,Piraeus,None
+SG-69790,Solenoid valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,1639.92,USD,28,1,Houston,ABS
+SG-82898,Rudder actuator seal,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,1081.31,USD,5,1,Houston,LR
+P-54261,Coupling insert,Pump,Brennholt,Pacific Ship Parts,806.62,USD,35,10,Singapore,LR
+B-58009,Safety valve spring,Boiler,Thermatek,Pacific Ship Parts,154.64,USD,42,4,Singapore,DNV
+C-84657,Unloader valve,Compressor,Aerovik,Hellas Spares,884.96,EUR,14,1,Piraeus,DNV
+P-35831,Bowl seal ring,Purifier,Norvik Separators,Hellas Spares,920.72,EUR,21,1,Piraeus,LR
+SG-80373,Pressure relief valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,2167.89,USD,14,2,Houston,DNV
+P-45364,Gravity disc,Purifier,Norvik Separators,Nordic Marine Supply,903.28,EUR,5,1,Rotterdam,None
+C-96254,Crankcase oil seal,Compressor,Aerovik,Hellas Spares,777.05,EUR,5,5,Piraeus,None
+C-31216,Crankcase oil seal,Compressor,Aerovik,Gulf Coast Marine,399.99,USD,42,1,Houston,LR
+P-87079,Gravity disc,Purifier,Norvik Separators,Nordic Marine Supply,684.61,EUR,35,1,Rotterdam,DNV
+SG-52523,Hydraulic pump seal kit,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,2394.22,USD,21,1,Houston,LR
+B-35535,Water level gauge glass,Boiler,Thermatek,Gulf Coast Marine,226.87,USD,35,1,Houston,None
+AE-57234,Connecting rod bearing,Auxiliary engine,Halden Motoren,Hellas Spares,505.82,EUR,60,1,Piraeus,None
+B-68620,Burner nozzle,Boiler,Thermatek,Hellas Spares,202.68,EUR,35,2,Piraeus,DNV
+P-27934,Bowl seal ring,Purifier,Norvik Separators,Pacific Ship Parts,1296.02,USD,28,1,Singapore,None
+P-81172,Operating water valve,Purifier,Norvik Separators,Pacific Ship Parts,1198.12,USD,7,1,Singapore,ABS
+AE-66368,Thermostat element,Auxiliary engine,Halden Motoren,Hellas Spares,1003.39,EUR,14,5,Piraeus,LR
+B-12510,Water level gauge glass,Boiler,Thermatek,Nordic Marine Supply,443.69,EUR,21,2,Rotterdam,LR
+ME-35212,Cylinder liner gasket,Main engine,Kestrel Diesel,Nordic Marine Supply,2676.52,EUR,42,1,Rotterdam,LR
+B-23475,Ignition electrode,Boiler,Thermatek,Nordic Marine Supply,318.19,EUR,3,1,Rotterdam,ABS
+AE-36924,Connecting rod bearing,Auxiliary engine,Kestrel Diesel,Hellas Spares,802.06,EUR,10,1,Piraeus,ABS
+SG-80501,Pressure relief valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,1972.20,USD,21,10,Singapore,LR
+B-85175,Ignition electrode,Boiler,Thermatek,Pacific Ship Parts,473.04,USD,10,1,Singapore,DNV
+AE-24699,Connecting rod bearing,Auxiliary engine,Halden Motoren,Gulf Coast Marine,271.28,USD,60,2,Houston,DNV
+P-27211,Shaft sleeve,Pump,Azur Pumps,Gulf Coast Marine,722.70,USD,10,4,Houston,None
+P-35213,Bowl seal ring,Purifier,Norvik Separators,Pacific Ship Parts,1159.08,USD,5,1,Singapore,ABS
+SG-55839,Solenoid valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,790.11,USD,28,2,Singapore,LR
+AE-99516,Air filter element,Auxiliary engine,Halden Motoren,Pacific Ship Parts,1036.74,USD,7,4,Singapore,LR
+P-34447,Vertical shaft bearing,Purifier,Norvik Separators,Hellas Spares,1073.99,EUR,35,2,Piraeus,None
+SG-67472,Hydraulic pump seal kit,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,1100.76,USD,5,10,Singapore,DNV
+B-18163,Burner nozzle,Boiler,Thermatek,Nordic Marine Supply,218.40,EUR,5,1,Rotterdam,None
+B-86751,Safety valve spring,Boiler,Thermatek,Nordic Marine Supply,261.26,EUR,14,1,Rotterdam,None
+ME-67731,Piston ring set,Main engine,Kestrel Diesel,Hellas Spares,2253.21,EUR,14,10,Piraeus,LR
+ME-64882,Starting air valve,Main engine,Kestrel Diesel,Nordic Marine Supply,487.66,EUR,10,1,Rotterdam,DNV
+SG-85148,Hydraulic pump seal kit,Steering gear,Helmsund Hydraulics,Hellas Spares,2218.24,EUR,35,10,Piraeus,LR
+ME-58812,Piston ring set,Main engine,Kestrel Diesel,Nordic Marine Supply,1442.57,EUR,14,2,Rotterdam,DNV
+C-74568,Suction valve,Compressor,Aerovik,Nordic Marine Supply,336.56,EUR,3,2,Rotterdam,None
+AE-20012,Thermostat element,Auxiliary engine,Kestrel Diesel,Nordic Marine Supply,483.97,EUR,42,4,Rotterdam,None
+AE-81158,Fuel injector nozzle,Auxiliary engine,Kestrel Diesel,Pacific Ship Parts,362.70,USD,7,5,Singapore,ABS
+C-65647,Unloader valve,Compressor,Aerovik,Gulf Coast Marine,881.64,USD,42,1,Houston,DNV
+AE-32290,Thermostat element,Auxiliary engine,Halden Motoren,Pacific Ship Parts,327.41,USD,21,10,Singapore,ABS
+ME-69026,Turbocharger bearing,Main engine,Kestrel Diesel,Pacific Ship Parts,1688.89,USD,28,4,Singapore,DNV
+P-98389,Disc stack,Purifier,Norvik Separators,Hellas Spares,403.61,EUR,21,1,Piraeus,LR
+B-24173,Ignition electrode,Boiler,Thermatek,Nordic Marine Supply,104.95,EUR,21,1,Rotterdam,None
+SG-85935,Pressure relief valve,Steering gear,Helmsund Hydraulics,Pacific Ship Parts,1053.16,USD,35,2,Singapore,LR
+P-24017,Mechanical seal,Pump,Azur Pumps,Gulf Coast Marine,143.05,USD,21,5,Houston,DNV
+SG-95014,Pressure relief valve,Steering gear,Helmsund Hydraulics,Gulf Coast Marine,249.54,USD,5,1,Houston,DNV
+B-68855,Safety valve spring,Boiler,Thermatek,Nordic Marine Supply,542.48,EUR,10,10,Rotterdam,None
+SG-52873,Solenoid valve,Steering gear,Helmsund Hydraulics,Nordic Marine Supply,1749.32,EUR,42,1,Rotterdam,LR
+AE-92992,Air filter element,Auxiliary engine,Kestrel Diesel,Gulf Coast Marine,754.86,USD,14,1,Houston,DNV

@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: 243 240 232;
+  --sheet: 251 250 246;
+  --ink: 21 22 26;
+  --ink-2: 91 93 99;
+  --rule: 217 212 199;
+  --signal: 255 79 0;
+  --pass: 46 107 63;
+  --fail: 180 35 24;
+  --caution: 168 107 0;
+  color-scheme: light;
+}
+
+[data-theme="night"] {
+  --paper: 20 21 24;
+  --sheet: 28 29 33;
+  --ink: 236 232 222;
+  --ink-2: 163 162 156;
+  --rule: 52 53 58;
+  --signal: 255 79 0;
+  --pass: 95 175 115;
+  --fail: 240 98 77;
+  --caution: 224 163 58;
+  color-scheme: dark;
+}
+
+html {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: rgb(var(--paper));
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-feature-settings: "ss01";
+  min-height: 100vh;
+}
+
+@media (min-width: 1280px) {
+  body {
+    background-image:
+      linear-gradient(rgb(var(--rule) / 0.28) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--rule) / 0.28) 1px, transparent 1px);
+    background-size: 8px 8px;
+    background-attachment: fixed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-variation-settings: "wdth" 118;
+}
+.font-mono,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid rgb(var(--signal));
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(var(--signal) / 0.25);
+}
+
+@layer components {
+  .label {
+    @apply font-display text-[11px] font-bold uppercase tracking-label text-ink-2;
+  }
+  .sheet {
+    @apply border border-rule bg-sheet;
+  }
+  .rule-2 {
+    @apply border-t-2 border-ink;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border border-ink px-4 py-2 font-display text-sm font-bold uppercase tracking-label transition-[box-shadow,transform] duration-150 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-signal text-[#15161A] border-ink;
+  }
+  .btn-primary:not(:disabled):hover {
+    box-shadow: 4px 4px 0 0 rgb(var(--ink));
+    transform: translate(-2px, -2px);
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink;
+  }
+  .btn-ghost:not(:disabled):hover {
+    box-shadow: 4px 4px 0 0 rgb(var(--ink));
+    transform: translate(-2px, -2px);
+  }
+  .input {
+    @apply w-full rounded-sm border border-rule bg-sheet px-3 py-2 text-sm text-ink placeholder:text-ink-2/70 focus:border-ink;
+  }
+  .tab {
+    @apply relative px-3 py-2 font-display text-xs font-bold uppercase tracking-label text-ink-2 data-[state=active]:text-ink disabled:opacity-35;
+  }
+  .tab[data-state="active"]::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 3px;
+    background: rgb(var(--signal));
+  }
+}
+
+/* Editorial markdown for reports */
+.prose-report {
+  @apply text-[15px] leading-relaxed text-ink;
+}
+.prose-report h1 {
+  @apply font-display text-2xl font-extrabold uppercase mb-4 mt-2;
+  font-variation-settings: "wdth" 118;
+}
+.prose-report h2 {
+  @apply font-display text-base font-extrabold uppercase tracking-label border-t-2 border-ink pt-3 mt-8 mb-3;
+  font-variation-settings: "wdth" 118;
+}
+.prose-report p,
+.prose-report ul,
+.prose-report blockquote {
+  @apply my-2;
+}
+.prose-report ul {
+  @apply list-disc pl-5;
+}
+.prose-report blockquote {
+  @apply border-l-2 border-signal pl-3 text-ink-2;
+}
+.prose-report code {
+  @apply font-mono text-[13px] bg-paper px-1;
+}
+.prose-report table {
+  @apply my-3 w-full border-collapse font-mono text-[12.5px];
+}
+.prose-report th {
+  @apply border-b-2 border-ink px-2 py-1 text-left font-display text-[11px] uppercase;
+}
+.prose-report td {
+  @apply border-b border-rule px-2 py-1 align-top;
+}
+.prose-report .table-wrap {
+  @apply overflow-x-auto;
+}
+
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .prose-report {
+    font-size: 11pt;
+  }
+  .prose-report h2 {
+    break-after: avoid;
+  }
+  .prose-report table {
+    break-inside: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

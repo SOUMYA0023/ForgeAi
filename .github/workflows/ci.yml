@@ -1,0 +1,35 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: forge, POSTGRES_PASSWORD: forge, POSTGRES_DB: forgeai_test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U forge" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+asyncpg://forge:forge@localhost:5432/forgeai_test
+      DATABASE_URL: postgresql+asyncpg://forge:forge@localhost:5432/forgeai_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -e "backend[dev]"
+      - name: Generality guard (rule 6)
+        run: python scripts/check_generality.py
+      - name: Tests
+        working-directory: backend
+        run: python -m pytest -q -m "not e2e"
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run build
