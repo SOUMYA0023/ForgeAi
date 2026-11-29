@@ -26,6 +26,8 @@ TARGET = {"answerable": 16, "refusal": 8, "multi_doc": 3, "ambiguous": 1, "false
 MINIMUM = {"answerable": 10, "refusal": 5, "edge": 5, "multi_doc": 2, "ambiguous": 1, "false_premise": 1, "missing_info": 1}
 HOLDOUT_FRACTION = 0.3
 DUP_COSINE = 0.9
+# Share of the question's content words a quote must contain to count as an answer to it
+ANSWER_QUOTE_RELEVANCE = 0.4
 
 
 class AnswerableDraft(BaseModel):
@@ -175,12 +177,15 @@ async def check_unanswerable(ctx_doc_ids: list[str], cfg_hash: str, question: st
             ev["note"] = f"answerability check by the {role} model failed (output unusable); case dropped"
             return False, ev
         if res.answerable:
+            relevance = overlap_ratio(question, res.quote)
+            check["quote_relevance"] = round(relevance, 2)
             for h in hits:
                 ok, _ = quote_in(res.quote, h.text)
-                if ok:
+                # The quote must exist AND be about the question; small models quote merely related text
+                if ok and relevance >= ANSWER_QUOTE_RELEVANCE:
                     ev.update(answer_quote=res.quote, quote_chunk=h.chunk_id, answered_by=role)
                     return False, ev
-            check["note"] = "claimed answerable but the quote did not verify"
+            check["note"] = "claimed answerable but the quote did not verify or does not address the question"
     return True, ev
 
 
@@ -390,7 +395,7 @@ async def run(ctx: BuildContext) -> dict:
             )
             unanswerable, ev = await check_unanswerable(doc_ids, cfg_hash, d.question)
             if not unanswerable:
-                gate_log.append({"category": "edge", "subtype": "missing_info", "question": d.question, "dropped": "documents can answer it"})
+                gate_log.append({"category": "edge", "subtype": "missing_info", "question": d.question, "dropped": "documents can answer it", "evidence": ev})
                 continue
             made += 1
             cases.append({

@@ -1,0 +1,53 @@
+{
+  "build_id": "59dfd7f15f41449c866b425e9e595f7e",
+  "serial": "WO-0002",
+  "status": "completed",
+  "readiness": "not_ready",
+  "final_score": 0.5882,
+  "unattended": true,
+  "models": {
+    "agent_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b",
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_provider": "openai",
+    "judge_base_url": "http://localhost:11434/v1"
+  },
+  "budget": {},
+  "created_at": "2026-11-29T14:14:53.082377+00:00",
+  "started_at": "2026-11-29T14:14:53.102642+00:00",
+  "finished_at": "2026-11-29T14:29:59.274520+00:00",
+  "error": null,
+  "notes": [
+    "Run 2. Run 1 (artifacts/unseen_it_helpdesk/_previous_runs/run1, 8/22) exposed factory bugs: calibration used a paraphrased quote as the 'correct' control; short correct answers failed the deterministic fact check; refusal and missing-info cases were accepted on one small judge's say-so; a false-premise question copied the prompt example. All four were fixed in the factory before this run; no prompt or case was hand-tuned for this fixture."
+  ],
+  "budget_final": {
+    "calls": 193,
+    "tokens": 110704,
+    "minutes": 15.1,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "brief_sha": "a29d88bd86cd921c",
+  "documents": [
+    {
+      "id": "1cb9a5195c794546b93bd549dcad4a4e",
+      "filename": "account_and_password_runbook.md",
+      "sha256": "e8719da4fe6717ba1b52a8c4d802fc50a2fe19675b18142213c573901d509065"
+    },
+    {
+      "id": "6e67655008f141ab9412891f395ee079",
+      "filename": "hardware_and_incident_runbook.md",
+      "sha256": "55fbd1946b19b8f94263577978e5641f22d53bd09c8683856edf12509ad42f8e"
+    },
+    {
+      "id": "cacb8f02f67b4c7792f4e6573492088c",
+      "filename": "vpn_and_remote_access_runbook.md",
+      "sha256": "85477b5f6021ebecfd94dfafc1a7dcac4c504641af28271c348a57da474e5b39"
+    }
+  ],
+  "agent_id": "3bbe5545d1904c76b39e1e4b2d68a6b7",
+  "agent_current_version": 1,
+  "is_demo": false
+}

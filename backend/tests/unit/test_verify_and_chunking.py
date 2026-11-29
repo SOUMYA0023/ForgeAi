@@ -57,3 +57,12 @@ def test_upload_validation():
         validate_upload("big.txt", b"a" * 2000, 1000)
     v = validate_upload("../../etc/notes.md", b"# hi", 1000)
     assert v.filename == "notes.md"
+
+
+def test_related_quote_is_not_an_answer():
+    from app.factory.evalgen import ANSWER_QUOTE_RELEVANCE
+    from app.factory.verify import overlap_ratio
+
+    gap = overlap_ratio("What is the maximum password length allowed?", "Passwords must be at least 14 characters long and include at least one number.")
+    real = overlap_ratio("How do I reset my password if I forgot it?", "Staff can reset their own password at the self-service portal after registering two methods.")
+    assert gap < ANSWER_QUOTE_RELEVANCE <= real

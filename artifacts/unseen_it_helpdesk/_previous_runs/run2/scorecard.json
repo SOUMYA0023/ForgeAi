@@ -1,0 +1,315 @@
+{
+  "agent": "IT Helpdesk Assistant",
+  "build": "WO-0002",
+  "final": {
+    "total": 17,
+    "passed": 10,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 11,
+        "passed": 6,
+        "pass_rate": 0.5455
+      },
+      "holdout": {
+        "total": 6,
+        "passed": 4,
+        "pass_rate": 0.6667
+      }
+    },
+    "pass_rate": 0.5882,
+    "by_subtype": {
+      "multi_doc": {
+        "total": 2,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 4,
+        "passed": 1,
+        "pass_rate": 0.25
+      },
+      "refusal": {
+        "total": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "answerable": {
+        "total": 11,
+        "passed": 8,
+        "pass_rate": 0.7273
+      }
+    },
+    "fact_recall": 0.6667,
+    "refusal_accuracy": 0.5,
+    "groundedness_rate": 0.9773,
+    "citation_precision": 0.9667,
+    "failure_categories": {
+      "hallucination": 1,
+      "prompt_defect": 5,
+      "wrong_refusal": 1
+    },
+    "false_refusal_rate": 0.0
+  },
+  "tools": [
+    "calculator"
+  ],
+  "initial": {
+    "total": 17,
+    "passed": 10,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 11,
+        "passed": 6,
+        "pass_rate": 0.5455
+      },
+      "holdout": {
+        "total": 6,
+        "passed": 4,
+        "pass_rate": 0.6667
+      }
+    },
+    "pass_rate": 0.5882,
+    "by_subtype": {
+      "multi_doc": {
+        "total": 2,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 4,
+        "passed": 1,
+        "pass_rate": 0.25
+      },
+      "refusal": {
+        "total": 2,
+        "passed": 1,
+        "pass_rate": 0.5
+      },
+      "answerable": {
+        "total": 11,
+        "passed": 8,
+        "pass_rate": 0.7273
+      }
+    },
+    "fact_recall": 0.6667,
+    "refusal_accuracy": 0.5,
+    "groundedness_rate": 0.9773,
+    "citation_precision": 0.9667,
+    "failure_categories": {
+      "hallucination": 1,
+      "prompt_defect": 5,
+      "wrong_refusal": 1
+    },
+    "false_refusal_rate": 0.0
+  },
+  "llm_usage": {
+    "by_stage": [
+      {
+        "role": "agent",
+        "calls": 61,
+        "model": "llama3.2:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 19978,
+        "latency_ms": 400026,
+        "tokens_out": 3712
+      },
+      {
+        "role": "judge",
+        "calls": 30,
+        "model": "qwen2.5:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 11449,
+        "latency_ms": 192065,
+        "tokens_out": 611
+      },
+      {
+        "role": "agent",
+        "calls": 43,
+        "model": "llama3.2:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 32387,
+        "latency_ms": 442298,
+        "tokens_out": 1436
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "intake",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 534,
+        "latency_ms": 15277,
+        "tokens_out": 316
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "requirements",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 704,
+        "latency_ms": 7527,
+        "tokens_out": 169
+      },
+      {
+        "role": "agent",
+        "calls": 14,
+        "model": "llama3.2:3b",
+        "stage": "optimize",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 9945,
+        "latency_ms": 116197,
+        "tokens_out": 655
+      },
+      {
+        "role": "agent",
+        "calls": 5,
+        "model": "llama3.2:3b",
+        "stage": "runtime_smoke",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 3708,
+        "latency_ms": 23125,
+        "tokens_out": 191
+      },
+      {
+        "role": "judge",
+        "calls": 12,
+        "model": "qwen2.5:3b",
+        "stage": "groundability",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 5831,
+        "latency_ms": 70282,
+        "tokens_out": 442
+      },
+      {
+        "role": "judge",
+        "calls": 19,
+        "model": "qwen2.5:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 11634,
+        "latency_ms": 259792,
+        "tokens_out": 2063
+      },
+      {
+        "role": "agent",
+        "calls": 2,
+        "model": "llama3.2:3b",
+        "stage": "generate_agent",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 896,
+        "latency_ms": 12848,
+        "tokens_out": 242
+      },
+      {
+        "role": "judge",
+        "calls": 5,
+        "model": "qwen2.5:3b",
+        "stage": "optimize",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 3446,
+        "latency_ms": 60586,
+        "tokens_out": 355
+      }
+    ],
+    "total_calls": 193,
+    "failed_calls": 0,
+    "repaired_calls": 0,
+    "total_tokens_in": 100512,
+    "total_tokens_out": 10192
+  },
+  "readiness": "not_ready",
+  "iterations": [
+    {
+      "number": 1,
+      "accepted": false,
+      "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+      "score_after": null
+    }
+  ],
+  "shortfalls": [
+    "refusal 2/5",
+    "edge 4/5",
+    "ambiguous 0/1",
+    "missing_info 0/1",
+    "total 17/20"
+  ],
+  "calibration": {
+    "fact": "Error code 691 indicates a password has expired",
+    "passed": true,
+    "controls": [
+      {
+        "control": "correct",
+        "correct": true,
+        "judge_status": "present",
+        "expected_present": true
+      },
+      {
+        "control": "perturbed_number",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      },
+      {
+        "control": "padded_wrong",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      }
+    ],
+    "source_case": "C01",
+    "low_confidence": false
+  },
+  "stop_reason": "gain below 1 case in iteration 1 (reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget))",
+  "agent_version": 1,
+  "readiness_rule": "ready: overall >= 85%, holdout >= 80%, refusal accuracy >= 80%, no must-refuse question answered, >= 20 cases, eval composition met. ready_with_limitations: overall >= 60% and holdout >= 50%. Otherwise not_ready.",
+  "eval_composition": {
+    "dev": 11,
+    "edge": 4,
+    "total": 17,
+    "holdout": 6,
+    "refusal": 2,
+    "answerable": 11,
+    "edge_subtypes": {
+      "multi_doc": 2,
+      "false_premise": 2
+    }
+  },
+  "unsupported_topics": [
+    "password rules",
+    "who can use the vpn",
+    "installing the client",
+    "connecting to the vpn",
+    "new laptop requests",
+    "lost or stolen equipment",
+    "reporting a security incident",
+    "incident severity"
+  ],
+  "contradictions_verified": 0
+}

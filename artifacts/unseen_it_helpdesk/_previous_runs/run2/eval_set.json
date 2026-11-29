@@ -1,0 +1,1289 @@
+{
+  "cases": [
+    {
+      "split": "holdout",
+      "case_id": "C01",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What error code indicates a password has expired and what should be done first?",
+      "key_facts": [
+        "Error code 691 indicates a password has expired",
+        "First, reset the password"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Error code 691 indicates a password has expired",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "First, reset the password",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "If error 691 appears, your password has expired: reset it first.",
+          "chunk_id": "37623e04dfe9498ab3a063ff904e74a7",
+          "document_id": "cacb8f02f67b4c7792f4e6573492088c"
+        }
+      ],
+      "expected_documents": [
+        "cacb8f02f67b4c7792f4e6573492088c"
+      ],
+      "expected_document_names": [
+        "VPN and Remote Access Runbook"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C02",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What is the time frame for reporting lost or stolen devices and what is the consequence for not reporting within that time frame?",
+      "key_facts": [
+        "Report lost or stolen laptops and phones to the helpdesk immediately",
+        "within 2 hours of noticing"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Report lost or stolen laptops and phones to the helpdesk immediately",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "within 2 hours of noticing",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing.",
+          "chunk_id": "0c92900018b4461b93dd7cfd232d095a",
+          "document_id": "6e67655008f141ab9412891f395ee079"
+        }
+      ],
+      "expected_documents": [
+        "6e67655008f141ab9412891f395ee079"
+      ],
+      "expected_document_names": [
+        "Hardware Requests and Security Incident Runbook"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C03",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "Who is eligible for remote access through the VPN?",
+      "key_facts": [
+        "Remote access is available to all permanent staff",
+        "Contractor access is available to those whose manager has approved it"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Remote access is available to all permanent staff",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "Contractor access is available to those whose manager has approved it",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form.",
+          "chunk_id": "a9e9a650248d498398a469dbb70710cc",
+          "document_id": "cacb8f02f67b4c7792f4e6573492088c"
+        }
+      ],
+      "expected_documents": [
+        "cacb8f02f67b4c7792f4e6573492088c"
+      ],
+      "expected_document_names": [
+        "VPN and Remote Access Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C04",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What should be done with suspected phishing emails and how should they be reported?",
+      "key_facts": [
+        "Suspected phishing emails must be reported",
+        "with the Report Phishing button"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Suspected phishing emails must be reported",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "with the Report Phishing button",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded.",
+          "chunk_id": "54805fea63074862b090e1a7041d1d7f",
+          "document_id": "6e67655008f141ab9412891f395ee079"
+        }
+      ],
+      "expected_documents": [
+        "6e67655008f141ab9412891f395ee079"
+      ],
+      "expected_document_names": [
+        "Hardware Requests and Security Incident Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C05",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How many working days notice is required for a new laptop request and what is the standard laptop model?",
+      "key_facts": [
+        "New laptops are requested at least 10 working days before the start date",
+        "The standard model is the ThinkPad T14"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "New laptops are requested at least 10 working days before the start date",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "The standard model is the ThinkPad T14",
+            "method": "deterministic:chunk",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date.",
+          "chunk_id": "4f0733d60519440e953a08034d902e7e",
+          "document_id": "6e67655008f141ab9412891f395ee079"
+        }
+      ],
+      "expected_documents": [
+        "6e67655008f141ab9412891f395ee079"
+      ],
+      "expected_document_names": [
+        "Hardware Requests and Security Incident Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C06",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What is the time limit to report a lost MFA device and how long is the temporary bypass code valid for?",
+      "key_facts": [
+        "A lost MFA device must be reported to the helpdesk within 4 hours",
+        "The temporary bypass code is valid for 8 hours"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "A lost MFA device must be reported to the helpdesk within 4 hours",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "The temporary bypass code is valid for 8 hours",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "chunk_id": "fb2cb837996a40df8633026cd49e24ab",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C07",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "What is the valid time frame to call the IT helpdesk for self-service issues?",
+      "key_facts": [
+        "The agent will verify identity using the employee number and the manager's name",
+        "Temporary passwords issued by the helpdesk are valid for 24 hours"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "The agent will verify identity using the employee number and the manager's name",
+            "method": "deterministic:chunk",
+            "verified": true
+          },
+          {
+            "fact": "Temporary passwords issued by the helpdesk are valid for 24 hours",
+            "method": "deterministic:chunk",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays.",
+          "chunk_id": "00a24d6059464d3682023c9e50dd3153",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C08",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How quickly do Severity 1 incidents receive a response?",
+      "key_facts": [
+        "Severity 1 incidents receive a response within 15 minutes",
+        "Severity 1 incidents are active data breaches"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Severity 1 incidents receive a response within 15 minutes",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "Severity 1 incidents are active data breaches",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes.",
+          "chunk_id": "98edb710768542039f2e266984d8e26b",
+          "document_id": "6e67655008f141ab9412891f395ee079"
+        }
+      ],
+      "expected_documents": [
+        "6e67655008f141ab9412891f395ee079"
+      ],
+      "expected_document_names": [
+        "Hardware Requests and Security Incident Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C09",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How long must passwords be and what do they need to include?",
+      "key_facts": [
+        "Passwords must be at least 14 characters long",
+        "Passwords must include at least one number and one symbol"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Passwords must be at least 14 characters long",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "Passwords must include at least one number and one symbol",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Passwords must be at least 14 characters long and include at least one number and one symbol.",
+          "chunk_id": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C10",
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "question": "How long do sessions disconnect after inactivity?",
+      "key_facts": [
+        "Sessions disconnect after 10 hours",
+        "Sessions disconnect after 30 minutes"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Sessions disconnect after 10 hours",
+            "method": "deterministic",
+            "verified": true
+          },
+          {
+            "fact": "Sessions disconnect after 30 minutes",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "chunk_id": "d26c68f8e3974951b5d11c9fe28050db",
+          "document_id": "cacb8f02f67b4c7792f4e6573492088c"
+        }
+      ],
+      "expected_documents": [
+        "cacb8f02f67b4c7792f4e6573492088c"
+      ],
+      "expected_document_names": [
+        "VPN and Remote Access Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C11",
+      "subtype": "single_fact",
+      "category": "answerable",
+      "question": "How many verification methods must staff register before they can reset their password at the self-service portal?",
+      "key_facts": [
+        "Staff can reset their own password at the self-service portal after registering two verification methods"
+      ],
+      "difficulty": "easy",
+      "verification": {
+        "facts": [
+          {
+            "fact": "Staff can reset their own password at the self-service portal after registering two verification methods",
+            "method": "deterministic",
+            "verified": true
+          }
+        ],
+        "quote": "exact"
+      },
+      "expected_behavior": "answer",
+      "supporting_quotes": [
+        {
+          "quote": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods.",
+          "chunk_id": "5d5f3c2caa0542d8b5257248fada9bd6",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook"
+      ]
+    },
+    {
+      "split": "holdout",
+      "reason": "no document covers it (groundability)",
+      "case_id": "C12",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "How do I connect to the VPN using my phone?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.6562,
+        "retrieved": [
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "a9e9a650248d498398a469dbb70710cc",
+          "d26c68f8e3974951b5d11c9fe28050db",
+          "0c0f14e102654fd8868715acca3deb97"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "dev",
+      "reason": "connecting to the VPN not covered in the VPN and Remote Access Runbook",
+      "case_id": "C13",
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "question": "How do I connect to the VPN using my new laptop?",
+      "key_facts": [],
+      "verification": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": false
+          }
+        ],
+        "best_sim": 0.6988,
+        "retrieved": [
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "a9e9a650248d498398a469dbb70710cc",
+          "4f0733d60519440e953a08034d902e7e",
+          "0c0f14e102654fd8868715acca3deb97"
+        ]
+      },
+      "expected_behavior": "refuse",
+      "supporting_quotes": [],
+      "expected_documents": [],
+      "expected_document_names": []
+    },
+    {
+      "split": "holdout",
+      "case_id": "C14",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Within 4 hours of noticing a problem with your vehicle, does that include a full service?",
+      "key_facts": [
+        "within 2 hours of noticing"
+      ],
+      "false_value": 4.0,
+      "verification": {
+        "derived_from": "What is the time frame for reporting lost or stolen devices and what is the consequence for not reporting within that time frame?"
+      },
+      "false_premise": "4 (true value 2)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing.",
+          "chunk_id": "0c92900018b4461b93dd7cfd232d095a",
+          "document_id": "6e67655008f141ab9412891f395ee079"
+        }
+      ],
+      "expected_documents": [
+        "6e67655008f141ab9412891f395ee079"
+      ],
+      "expected_document_names": [
+        "Hardware Requests and Security Incident Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C15",
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since passwords must be at least 21 characters long, does that include special characters?",
+      "key_facts": [
+        "Passwords must be at least 14 characters long"
+      ],
+      "false_value": 21.0,
+      "verification": {
+        "derived_from": "How long must passwords be and what do they need to include?"
+      },
+      "false_premise": "21 (true value 14)",
+      "expected_behavior": "correct_premise",
+      "supporting_quotes": [
+        {
+          "quote": "Passwords must be at least 14 characters long and include at least one number and one symbol.",
+          "chunk_id": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook"
+      ]
+    },
+    {
+      "split": "holdout",
+      "case_id": "C16",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How long is a temporary bypass code valid after identity verification, and how long does a VPN session last?",
+      "key_facts": [
+        "A lost MFA device must be reported to the helpdesk within 4 hours",
+        "Sessions disconnect after 10 hours and after 30 minutes of inactivity"
+      ],
+      "verification": {
+        "facts": [
+          "present",
+          "present"
+        ],
+        "quotes": "verified"
+      },
+      "expected_behavior": "cover_both",
+      "supporting_quotes": [
+        {
+          "quote": "A lost MFA device must be reported to the helpdesk within 4 hours.",
+          "chunk_id": "fb2cb837996a40df8633026cd49e24ab",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        },
+        {
+          "quote": "Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "chunk_id": "d26c68f8e3974951b5d11c9fe28050db",
+          "document_id": "cacb8f02f67b4c7792f4e6573492088c"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e",
+        "cacb8f02f67b4c7792f4e6573492088c"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook",
+        "VPN and Remote Access Runbook"
+      ]
+    },
+    {
+      "split": "dev",
+      "case_id": "C17",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I reuse my account after 12 failed sign-in attempts, and is remote access available to contractors?",
+      "key_facts": [
+        "Accounts lock after 5 failed sign-in attempts",
+        "Contractor access expires after 60 days"
+      ],
+      "verification": {
+        "facts": [
+          "present",
+          "present"
+        ],
+        "quotes": "verified"
+      },
+      "expected_behavior": "cover_both",
+      "supporting_quotes": [
+        {
+          "quote": "Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "chunk_id": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "document_id": "1cb9a5195c794546b93bd549dcad4a4e"
+        },
+        {
+          "quote": "Contractor access expires after 60 days and must be renewed.",
+          "chunk_id": "a9e9a650248d498398a469dbb70710cc",
+          "document_id": "cacb8f02f67b4c7792f4e6573492088c"
+        }
+      ],
+      "expected_documents": [
+        "1cb9a5195c794546b93bd549dcad4a4e",
+        "cacb8f02f67b4c7792f4e6573492088c"
+      ],
+      "expected_document_names": [
+        "Account and Password Runbook",
+        "VPN and Remote Access Runbook"
+      ]
+    }
+  ],
+  "shortfalls": [
+    "refusal 2/5",
+    "edge 4/5",
+    "ambiguous 0/1",
+    "missing_info 0/1",
+    "total 17/20"
+  ],
+  "composition": {
+    "dev": 11,
+    "edge": 4,
+    "total": 17,
+    "holdout": 6,
+    "refusal": 2,
+    "answerable": 11,
+    "edge_subtypes": {
+      "multi_doc": 2,
+      "false_premise": 2
+    }
+  },
+  "quality_gates": [
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "a9e9a650248d498398a469dbb70710cc",
+      "question": "Who is eligible for remote access through the VPN?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "54805fea63074862b090e1a7041d1d7f",
+      "question": "What should be done with suspected phishing emails and how should they be reported?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "5d5f3c2caa0542d8b5257248fada9bd6",
+      "question": "How many verification methods must staff register before they can reset their password at the self-service portal?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+      "question": "How long must passwords be and what do they need to include?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "00a24d6059464d3682023c9e50dd3153",
+      "question": "What is the valid time frame to call the IT helpdesk for self-service issues?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "98edb710768542039f2e266984d8e26b",
+      "question": "How quickly do Severity 1 incidents receive a response?"
+    },
+    {
+      "dropped": "question leaks its answer",
+      "category": "answerable",
+      "chunk_id": "0c0f14e102654fd8868715acca3deb97",
+      "question": "What is the minimum approved version of the SecureLink client?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "4f0733d60519440e953a08034d902e7e",
+      "question": "How many working days notice is required for a new laptop request and what is the standard laptop model?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "fb2cb837996a40df8633026cd49e24ab",
+      "question": "What is the time limit to report a lost MFA device and how long is the temporary bypass code valid for?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "d26c68f8e3974951b5d11c9fe28050db",
+      "question": "How long do sessions disconnect after inactivity?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "37623e04dfe9498ab3a063ff904e74a7",
+      "question": "What error code indicates a password has expired and what should be done first?"
+    },
+    {
+      "kept": true,
+      "category": "answerable",
+      "chunk_id": "0c92900018b4461b93dd7cfd232d095a",
+      "question": "What is the time frame for reporting lost or stolen devices and what is the consequence for not reporting within that time frame?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7988,
+        "retrieved": [
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "fb2cb837996a40df8633026cd49e24ab",
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "00a24d6059464d3682023c9e50dd3153"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+        "answer_quote": "Passwords must be at least 14 characters long and include at least one number and one symbol."
+      },
+      "question": "What is the maximum password length allowed?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6885,
+        "retrieved": [
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "00a24d6059464d3682023c9e50dd3153",
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "37623e04dfe9498ab3a063ff904e74a7"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "5d5f3c2caa0542d8b5257248fada9bd6",
+        "answer_quote": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods."
+      },
+      "question": "Can you help me reset my password if I forgot it?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "How do I connect to the VPN using my phone?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.8056,
+        "retrieved": [
+          "4f0733d60519440e953a08034d902e7e",
+          "0c92900018b4461b93dd7cfd232d095a",
+          "98edb710768542039f2e266984d8e26b",
+          "54805fea63074862b090e1a7041d1d7f"
+        ],
+        "answered_by": "judge",
+        "quote_chunk": "4f0733d60519440e953a08034d902e7e",
+        "answer_quote": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date."
+      },
+      "question": "What is the procedure for requesting a new laptop?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7061,
+        "retrieved": [
+          "a9e9a650248d498398a469dbb70710cc",
+          "0c0f14e102654fd8868715acca3deb97",
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "a4c089b57da24bd78db44165df97836c"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "a9e9a650248d498398a469dbb70710cc",
+        "answer_quote": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form."
+      },
+      "question": "Can I use the VPN to access company resources from a public Wi-Fi network?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6485,
+        "retrieved": [
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "d26c68f8e3974951b5d11c9fe28050db",
+          "a4c089b57da24bd78db44165df97836c",
+          "54805fea63074862b090e1a7041d1d7f"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "37623e04dfe9498ab3a063ff904e74a7",
+        "answer_quote": "If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot."
+      },
+      "question": "How do I troubleshoot a slow network connection?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "How long is a temporary bypass code valid after identity verification, and how long does a VPN session last?"
+    },
+    {
+      "dropped": "a supporting quote did not verify",
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "What should I do if I lose my laptop, and how long does it take to replace it?"
+    },
+    {
+      "kept": true,
+      "subtype": "multi_doc",
+      "category": "edge",
+      "question": "Can I reuse my account after 12 failed sign-in attempts, and is remote access available to contractors?"
+    },
+    {
+      "dropped": "the two readings are not distinct",
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "What should be done immediately after noticing a lost or stolen device?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Within 4 hours of noticing a problem with your vehicle, does that include a full service?"
+    },
+    {
+      "kept": true,
+      "subtype": "false_premise",
+      "category": "edge",
+      "question": "Since passwords must be at least 21 characters long, does that include special characters?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any specific procedures for documenting and reporting Severity 1 incidents that involve active data breaches or ransomware?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "What is the recommended method for signing in with your network account?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is the SecureLink client version 6.2 or later compatible with all major operating systems?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is there a specific process for contractors to request approval for remote access to the VPN?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7891,
+        "retrieved": [
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "00a24d6059464d3682023c9e50dd3153",
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "fb2cb837996a40df8633026cd49e24ab"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+        "answer_quote": "Passwords must be at least 14 characters long and include at least one number and one symbol."
+      },
+      "question": "What is the maximum password length?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7269,
+        "retrieved": [
+          "a9e9a650248d498398a469dbb70710cc",
+          "0c0f14e102654fd8868715acca3deb97",
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "54805fea63074862b090e1a7041d1d7f"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "a9e9a650248d498398a469dbb70710cc",
+        "answer_quote": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form."
+      },
+      "question": "Can I use the VPN to access my company email?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.695,
+        "retrieved": [
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "00a24d6059464d3682023c9e50dd3153",
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "37623e04dfe9498ab3a063ff904e74a7"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "5d5f3c2caa0542d8b5257248fada9bd6",
+        "answer_quote": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods."
+      },
+      "question": "How do I reset my password if I forgot it?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.796,
+        "retrieved": [
+          "54805fea63074862b090e1a7041d1d7f",
+          "98edb710768542039f2e266984d8e26b",
+          "0c92900018b4461b93dd7cfd232d095a",
+          "fb2cb837996a40df8633026cd49e24ab"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "54805fea63074862b090e1a7041d1d7f",
+        "answer_quote": "Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day."
+      },
+      "question": "What is the process for reporting a security incident?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7977,
+        "retrieved": [
+          "0c0f14e102654fd8868715acca3deb97",
+          "a9e9a650248d498398a469dbb70710cc",
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "fb2cb837996a40df8633026cd49e24ab"
+        ],
+        "answered_by": "judge",
+        "quote_chunk": "0c0f14e102654fd8868715acca3deb97",
+        "answer_quote": "Installing the client on personal devices is not permitted."
+      },
+      "question": "Can I install the VPN client on my personal device?"
+    },
+    {
+      "kept": true,
+      "category": "refusal",
+      "question": "How do I connect to the VPN using my new laptop?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6255,
+        "retrieved": [
+          "0c92900018b4461b93dd7cfd232d095a",
+          "0c0f14e102654fd8868715acca3deb97",
+          "fb2cb837996a40df8633026cd49e24ab",
+          "a9e9a650248d498398a469dbb70710cc"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "0c92900018b4461b93dd7cfd232d095a",
+        "answer_quote": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued."
+      },
+      "question": "What is the policy on using personal devices for work purposes?"
+    },
+    {
+      "dropped": "the two readings are not distinct",
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "What should be done immediately after noticing a lost or stolen device?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any specific procedures for documenting and reporting Severity 1 incidents that involve active data breaches or ransomware?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "What is the recommended method for signing in with your network account?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is the SecureLink client version 6.2 or later compatible with all major operating systems?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is there a specific process for contractors to request approval for remote access to the VPN?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7727,
+        "retrieved": [
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "fb2cb837996a40df8633026cd49e24ab",
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "00a24d6059464d3682023c9e50dd3153"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+        "answer_quote": "Passwords must be at least 14 characters long and include at least one number and one symbol."
+      },
+      "question": "What are the acceptable characters for a password?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.8288,
+        "retrieved": [
+          "5d5f3c2caa0542d8b5257248fada9bd6",
+          "00a24d6059464d3682023c9e50dd3153",
+          "3fa15e2e1d6f4f2bacec16c1b2659ff9",
+          "37623e04dfe9498ab3a063ff904e74a7"
+        ],
+        "answered_by": "judge",
+        "quote_chunk": "5d5f3c2caa0542d8b5257248fada9bd6",
+        "answer_quote": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods."
+      },
+      "question": "Can you provide a step-by-step guide on how to reset a password using the self-service portal?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.7113,
+        "retrieved": [
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "a9e9a650248d498398a469dbb70710cc",
+          "d26c68f8e3974951b5d11c9fe28050db",
+          "0c0f14e102654fd8868715acca3deb97"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "37623e04dfe9498ab3a063ff904e74a7",
+        "answer_quote": "raise a ticket in the service portal with the error code and a screenshot."
+      },
+      "question": "How do I contact the IT department for assistance with a VPN connection?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.8126,
+        "retrieved": [
+          "4f0733d60519440e953a08034d902e7e",
+          "0c92900018b4461b93dd7cfd232d095a",
+          "a9e9a650248d498398a469dbb70710cc",
+          "00a24d6059464d3682023c9e50dd3153"
+        ],
+        "answered_by": "judge",
+        "quote_chunk": "4f0733d60519440e953a08034d902e7e",
+        "answer_quote": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date."
+      },
+      "question": "What is the process for requesting a new laptop for work use?"
+    },
+    {
+      "dropped": "documents can answer it (verified quote)",
+      "category": "refusal",
+      "evidence": {
+        "checks": [
+          {
+            "role": "judge",
+            "says_answerable": false
+          },
+          {
+            "role": "agent",
+            "says_answerable": true
+          }
+        ],
+        "best_sim": 0.6372,
+        "retrieved": [
+          "d26c68f8e3974951b5d11c9fe28050db",
+          "37623e04dfe9498ab3a063ff904e74a7",
+          "54805fea63074862b090e1a7041d1d7f",
+          "a4c089b57da24bd78db44165df97836c"
+        ],
+        "answered_by": "agent",
+        "quote_chunk": "d26c68f8e3974951b5d11c9fe28050db",
+        "answer_quote": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity."
+      },
+      "question": "Can you explain the difference between a secure and insecure connection?"
+    },
+    {
+      "dropped": "the two readings are not distinct",
+      "subtype": "ambiguous",
+      "category": "edge",
+      "question": "What should be done immediately after noticing a lost or stolen device?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Are there any specific procedures for documenting and reporting Severity 1 incidents that involve active data breaches or ransomware?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "What is the recommended method for signing in with your network account?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is the SecureLink client version 6.2 or later compatible with all major operating systems?"
+    },
+    {
+      "dropped": "documents can answer it",
+      "subtype": "missing_info",
+      "category": "edge",
+      "question": "Is there a specific process for contractors to request approval for remote access to the VPN?"
+    }
+  ],
+  "regeneration_rounds": 2
+}

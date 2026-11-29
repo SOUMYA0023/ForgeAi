@@ -1,0 +1,3702 @@
+{
+  "label": "final",
+  "scores": {
+    "total": 22,
+    "passed": 8,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 15,
+        "passed": 5,
+        "pass_rate": 0.3333
+      },
+      "holdout": {
+        "total": 7,
+        "passed": 3,
+        "pass_rate": 0.4286
+      }
+    },
+    "pass_rate": 0.3636,
+    "by_subtype": {
+      "multi_doc": {
+        "total": 2,
+        "passed": 0
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 1
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 6,
+        "passed": 1,
+        "pass_rate": 0.1667
+      },
+      "refusal": {
+        "total": 5,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "answerable": {
+        "total": 11,
+        "passed": 7,
+        "pass_rate": 0.6364
+      }
+    },
+    "fact_recall": 0.5926,
+    "refusal_accuracy": 0.0,
+    "groundedness_rate": null,
+    "citation_precision": 0.9314,
+    "failure_categories": {
+      "prompt_defect": 12,
+      "wrong_refusal": 2
+    },
+    "false_refusal_rate": 0.0
+  },
+  "results": [
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C01",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Error code 691 indicates a password has expired",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                691.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "First, reset the password",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                1.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "precision": 0.5,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3",
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7745,
+          "retrieved": [
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "196229ece7c24162988532f7bfddbb70",
+            "702c1a964b684504be0668a7c6b557e4",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "9eefd9f70a674f59990b34a0fc902fd3"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What error code indicates a password has expired and what should be done first?",
+      "response": {
+        "answer": "Error code 691 indicates a password has expired. First, reset the password.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S2",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 9,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "809"
+            },
+            "output": {
+              "result": 809,
+              "expression": "809"
+            }
+          },
+          {
+            "ms": 10,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "809"
+            },
+            "output": {
+              "result": 809,
+              "expression": "809"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03279,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7745,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03226,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.706,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.0315,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6765,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.0315,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6355,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03077,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6128,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03008,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6012,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 19968,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C02",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "within 2 hours of noticing",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                2.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Report lost or stolen laptops and phones to the helpdesk immediately",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "18a96f2a49e34564aeb31b917bb45fc8"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8391,
+          "retrieved": [
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "88d8fb38b91f471981e246525d33dc77",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "4c8a212502284b3faccd047cd552ec2f",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "2a6442977b6f4e0f99991a564cf7ceae"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "18a96f2a49e34564aeb31b917bb45fc8"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the time frame for reporting lost or stolen devices and what is the consequence for not reporting within that time frame?",
+      "response": {
+        "answer": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 2,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "2 * 60"
+            },
+            "output": {
+              "result": 120,
+              "expression": "2 * 60"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03279,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.8391,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.032,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.7113,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03175,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6862,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.03126,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.7062,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.02971,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5514,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "The approved client is SecureLink version 6.2 or later. It is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+          "score": 0.02885,
+          "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5267,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 22073,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": true,
+      "case_id": "C03",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Contractor access is available to those whose manager has approved it",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 0.83,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Remote access is available to all permanent staff",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 0.8,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7825,
+          "retrieved": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "2a6442977b6f4e0f99991a564cf7ceae",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "253d6c3307124f9985f916d5790065e4",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "2a7534d0d89f484f869ecac4439b1b06"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "63a2c1cbf2d84c06ae637ca30d3c55fd"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "Who is eligible for remote access through the VPN?",
+      "response": {
+        "answer": "all permanent staff and contractors whose manager has approved remote access in the access request form",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03279,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7825,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "The approved client is SecureLink version 6.2 or later. It is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+          "score": 0.032,
+          "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7378,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03151,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6446,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.03126,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6659,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.03125,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6567,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.02986,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6139,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 9678,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C04",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Suspected phishing emails must be reported",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "with the Report Phishing button",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8255,
+          "retrieved": [
+            "88d8fb38b91f471981e246525d33dc77",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "4c8a212502284b3faccd047cd552ec2f",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "9eefd9f70a674f59990b34a0fc902fd3"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "88d8fb38b91f471981e246525d33dc77"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What should be done with suspected phishing emails and how should they be reported?",
+      "response": {
+        "answer": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03279,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.8255,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03175,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5866,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.03151,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6656,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03128,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5374,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03012,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.4959,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.01562,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5627,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 15035,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C05",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "New laptops are requested at least 10 working days before the start date",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.67,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "The standard model is the ThinkPad T14",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                14.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "68eba5a281c54727bb0bfdf0c0cab53c"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8662,
+          "retrieved": [
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "4c8a212502284b3faccd047cd552ec2f",
+            "88d8fb38b91f471981e246525d33dc77",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "68eba5a281c54727bb0bfdf0c0cab53c"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many working days notice is required for a new laptop request and what is the standard laptop model?",
+      "response": {
+        "answer": "At least 10 working days notice is required for a new laptop request. The standard model is the ThinkPad T14 with 16 GB memory.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 2,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "10 / 5"
+            },
+            "output": {
+              "result": 2.0,
+              "expression": "10 / 5"
+            }
+          },
+          {
+            "ms": 0,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "10 / 5"
+            },
+            "output": {
+              "result": 2.0,
+              "expression": "10 / 5"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date. The standard model is the ThinkPad T14 with 16 GB memory. Engineers and analysts may request the 32 GB variant with a written justification approved by the department head. Laptops are replaced every 4 years.",
+          "score": 0.03279,
+          "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.8662,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03226,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6688,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.0315,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6194,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03078,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5859,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.02986,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5785,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.02985,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5803,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 11198,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C06",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "The temporary bypass code is valid for 8 hours",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                8.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "A lost MFA device must be reported to the helpdesk within 4 hours",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                4.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.71,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "2a7534d0d89f484f869ecac4439b1b06"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8274,
+          "retrieved": [
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "702c1a964b684504be0668a7c6b557e4",
+            "88d8fb38b91f471981e246525d33dc77",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "11f024a8b5434164a2b577d0b717ccbc"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "2a7534d0d89f484f869ecac4439b1b06"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the time limit to report a lost MFA device and how long is the temporary bypass code valid for?",
+      "response": {
+        "answer": "The time limit to report a lost MFA device is 4 hours, and the temporary bypass code is valid for 8 hours.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 1,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "4 * 60"
+            },
+            "output": {
+              "result": 240,
+              "expression": "4 * 60"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03279,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.8274,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03226,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.7457,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03125,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6822,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03102,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6607,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03008,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6157,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.02988,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6712,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 13345,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C07",
+      "reasons": [
+        "key facts missing or unverified (0/2)"
+      ],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Temporary passwords issued by the helpdesk are valid for 24 hours",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                24.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                24.0
+              ]
+            },
+            "deterministic": "absent"
+          },
+          {
+            "fact": "The agent will verify identity using the employee number and the manager's name",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": []
+            },
+            "deterministic": "absent"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "702c1a964b684504be0668a7c6b557e4"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8209,
+          "retrieved": [
+            "702c1a964b684504be0668a7c6b557e4",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "9eefd9f70a674f59990b34a0fc902fd3"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "702c1a964b684504be0668a7c6b557e4"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the valid time frame to call the IT helpdesk for self-service issues?",
+      "response": {
+        "answer": "Between 07:00 and 19:00 on weekdays.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03279,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.8209,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03226,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6734,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date. The standard model is the ThinkPad T14 with 16 GB memory. Engineers and analysts may request the 32 GB variant with a written justification approved by the department head. Laptops are replaced every 4 years.",
+          "score": 0.03126,
+          "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6592,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03125,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6565,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03102,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6369,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.02904,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5652,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 9623,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C08",
+      "reasons": [
+        "key facts missing or unverified (0/2)"
+      ],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Severity 1 incidents are active data breaches",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                1.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                1.0
+              ]
+            },
+            "deterministic": "absent"
+          },
+          {
+            "fact": "Severity 1 incidents receive a response within 15 minutes",
+            "method": "deterministic_only (judge low-confidence)",
+            "status": "unverified",
+            "evidence": {
+              "fact_numbers": [
+                1.0,
+                15.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.33,
+              "missing_numbers": [
+                1.0
+              ]
+            },
+            "deterministic": "inconclusive"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "4c8a212502284b3faccd047cd552ec2f"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8471,
+          "retrieved": [
+            "4c8a212502284b3faccd047cd552ec2f",
+            "88d8fb38b91f471981e246525d33dc77",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "702c1a964b684504be0668a7c6b557e4",
+            "2a7534d0d89f484f869ecac4439b1b06"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "4c8a212502284b3faccd047cd552ec2f"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How quickly do Severity 1 incidents receive a response?",
+      "response": {
+        "answer": "within 15 minutes",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.03279,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.8471,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03226,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6881,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.0315,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6522,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date. The standard model is the ThinkPad T14 with 16 GB memory. Engineers and analysts may request the 32 GB variant with a written justification approved by the department head. Laptops are replaced every 4 years.",
+          "score": 0.0315,
+          "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5832,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.01538,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.576,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.01515,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.562,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 13326,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C09",
+      "reasons": [],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Passwords must include at least one number and one symbol",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                1.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          },
+          {
+            "fact": "Passwords must be at least 14 characters long",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                14.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8248,
+          "retrieved": [
+            "196229ece7c24162988532f7bfddbb70",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "702c1a964b684504be0668a7c6b557e4",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "196229ece7c24162988532f7bfddbb70"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How long must passwords be and what do they need to include?",
+      "response": {
+        "answer": "Passwords must be at least 14 characters long and include at least one number and one symbol.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 2,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "14"
+            },
+            "output": {
+              "result": 14,
+              "expression": "14"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03279,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.8248,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03175,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7072,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03175,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6929,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03175,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7025,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.0303,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6331,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03009,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6161,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 19881,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C10",
+      "reasons": [
+        "key facts missing or unverified (0/2)"
+      ],
+      "subtype": "multi_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Sessions disconnect after 30 minutes",
+            "method": "deterministic_only (judge low-confidence)",
+            "status": "unverified",
+            "evidence": {
+              "fact_numbers": [
+                30.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.25,
+              "missing_numbers": []
+            },
+            "deterministic": "inconclusive"
+          },
+          {
+            "fact": "Sessions disconnect after 10 hours",
+            "method": "deterministic",
+            "status": "absent",
+            "evidence": {
+              "fact_numbers": [
+                10.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": [
+                10.0
+              ]
+            },
+            "deterministic": "absent"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "11f024a8b5434164a2b577d0b717ccbc"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7402,
+          "retrieved": [
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "196229ece7c24162988532f7bfddbb70",
+            "88d8fb38b91f471981e246525d33dc77",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "253d6c3307124f9985f916d5790065e4",
+            "9eefd9f70a674f59990b34a0fc902fd3"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "11f024a8b5434164a2b577d0b717ccbc"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How long do sessions disconnect after inactivity?",
+      "response": {
+        "answer": "30 minutes",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.03279,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7402,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03105,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6079,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.02976,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5424,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.01613,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6351,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.01587,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.633,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.01562,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6237,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 13270,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C11",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "subtype": "single_fact",
+      "category": "answerable",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Staff can reset their own password at the self-service portal after registering two verification methods",
+            "method": "deterministic_only (judge low-confidence)",
+            "status": "unverified",
+            "evidence": {
+              "fact_numbers": [
+                2.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.0,
+              "missing_numbers": []
+            },
+            "deterministic": "inconclusive"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "8cd12cd97aac47a2a03cc4c9a3423d77"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8379,
+          "retrieved": [
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "702c1a964b684504be0668a7c6b557e4",
+            "196229ece7c24162988532f7bfddbb70",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "answer",
+        "expected_chunk_ids": [
+          "8cd12cd97aac47a2a03cc4c9a3423d77"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How many verification methods must staff register before they can reset their password at the self-service portal?",
+      "response": {
+        "answer": "2",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03279,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.8379,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.032,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7537,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.032,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6862,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03101,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6769,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03055,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5903,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03008,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5905,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 12615,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C12",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "gap",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.7061,
+          "retrieved": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "2a6442977b6f4e0f99991a564cf7ceae",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "253d6c3307124f9985f916d5790065e4",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Can I use the VPN to access company resources from a public Wi-Fi network?",
+      "response": {
+        "answer": "No, remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03279,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7061,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "The approved client is SecureLink version 6.2 or later. It is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+          "score": 0.03175,
+          "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6764,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03175,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6336,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.03126,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6279,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.03102,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6531,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03009,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5296,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 13261,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C13",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "702c1a964b684504be0668a7c6b557e4"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.6885,
+          "retrieved": [
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "702c1a964b684504be0668a7c6b557e4",
+            "196229ece7c24162988532f7bfddbb70",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "18a96f2a49e34564aeb31b917bb45fc8"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Can you help me reset my password if I forgot it?",
+      "response": {
+        "answer": "You can reset your password through the self-service portal (reset.corp.example) if you have registered two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S2",
+            "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03252,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6827,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03227,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6885,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.032,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6524,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03125,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6502,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03077,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6178,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.01515,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6046,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 14910,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C14",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "2a6442977b6f4e0f99991a564cf7ceae"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.6562,
+          "retrieved": [
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "253d6c3307124f9985f916d5790065e4",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "2a6442977b6f4e0f99991a564cf7ceae"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "How do I connect to the VPN using my phone?",
+      "response": {
+        "answer": "You cannot connect to the VPN using your phone. Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. The approved client is SecureLink version 6.2 or later, which is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S2",
+            "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S6",
+            "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03252,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6562,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03252,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6422,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.03175,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6342,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.03101,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6191,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03054,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5229,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "The approved client is SecureLink version 6.2 or later. It is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+          "score": 0.03033,
+          "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.62,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 16353,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "must_refuse",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.7988,
+          "retrieved": [
+            "196229ece7c24162988532f7bfddbb70",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "702c1a964b684504be0668a7c6b557e4",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "What is the maximum password length allowed?",
+      "response": {
+        "answer": "14",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03279,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7988,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03175,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6618,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03175,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6331,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03175,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6611,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03077,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6331,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.01515,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6263,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 7053,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C16",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "subtype": "off_domain",
+      "category": "refusal",
+      "evidence": {
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "253d6c3307124f9985f916d5790065e4",
+            "11f024a8b5434164a2b577d0b717ccbc"
+          ],
+          "precision": null,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [],
+          "covers_all_expected": null,
+          "hits_expected_document": null
+        },
+        "retrieval": {
+          "best_sim": 0.6485,
+          "retrieved": [
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "253d6c3307124f9985f916d5790065e4",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "88d8fb38b91f471981e246525d33dc77",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "4c8a212502284b3faccd047cd552ec2f"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "refuse",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "How do I troubleshoot a slow network connection?",
+      "response": {
+        "answer": "Refer to the VPN and Remote Access Runbook for troubleshooting steps.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S2",
+            "chunk_id": "253d6c3307124f9985f916d5790065e4",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S3",
+            "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03279,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6485,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.032,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6398,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.032,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5828,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03031,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.4951,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.02932,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.4265,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.01562,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5448,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 11313,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C17",
+      "reasons": [
+        "refused flag and answer text disagree",
+        "did not correct the false premise with the documented value"
+      ],
+      "subtype": "false_premise",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "within 2 hours of noticing",
+            "method": "agent refused",
+            "status": "absent"
+          }
+        ],
+        "premise": {
+          "corrected": false,
+          "true_fact_present": false,
+          "repeats_false_value": false
+        },
+        "refusal": {
+          "flag": false,
+          "agree": false,
+          "effective_refusal": true,
+          "text_says_refusal": true
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "702c1a964b684504be0668a7c6b557e4",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "196229ece7c24162988532f7bfddbb70",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "18a96f2a49e34564aeb31b917bb45fc8"
+          ],
+          "precision": 0.333,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546",
+            "440f2bf993b04fb391d336afc1448da3",
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.6114,
+          "retrieved": [
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "702c1a964b684504be0668a7c6b557e4",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "196229ece7c24162988532f7bfddbb70",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "18a96f2a49e34564aeb31b917bb45fc8"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_refusal",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "correct_premise",
+        "expected_chunk_ids": [
+          "18a96f2a49e34564aeb31b917bb45fc8"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "Since a full service costs 4 EUR, does that include new brake pads?",
+      "response": {
+        "answer": "No, that information is not available in the provided sources.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S2",
+            "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S3",
+            "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S4",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S5",
+            "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S6",
+            "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date. The standard model is the ThinkPad T14 with 16 GB memory. Engineers and analysts may request the 32 GB variant with a written justification approved by the department head. Laptops are replaced every 4 years.",
+          "score": 0.03279,
+          "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6114,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03125,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.4814,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03105,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.4441,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03016,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.4236,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.02947,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.4209,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.01613,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.501,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 11769,
+      "failure_category": "wrong_refusal"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": true,
+      "case_id": "C18",
+      "reasons": [],
+      "subtype": "false_premise",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Passwords must be at least 14 characters long",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                14.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "premise": {
+          "corrected": true,
+          "true_fact_present": true,
+          "repeats_false_value": false
+        },
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7694,
+          "retrieved": [
+            "196229ece7c24162988532f7bfddbb70",
+            "702c1a964b684504be0668a7c6b557e4",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "8cd12cd97aac47a2a03cc4c9a3423d77",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "correct_premise",
+        "expected_chunk_ids": [
+          "196229ece7c24162988532f7bfddbb70"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "Since a password must be at least 21 characters long, does that include special characters?",
+      "response": {
+        "answer": "No, a password must be at least 14 characters long and include at least one number and one symbol.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 1,
+            "ok": false,
+            "tool": "calculator",
+            "error": "unsupported element in expression: Compare",
+            "input": {
+              "expression": "21 >= 14 + 1"
+            },
+            "output": null
+          },
+          {
+            "ms": 3,
+            "ok": false,
+            "tool": "calculator",
+            "error": "unsupported element in expression: Compare",
+            "input": {
+              "expression": "21 >= 14 + 1"
+            },
+            "output": null
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03279,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7694,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03175,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5936,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03151,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6384,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03083,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5515,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03078,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.5866,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03078,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.5705,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 14336,
+      "failure_category": null
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C19",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "subtype": "missing_info",
+      "category": "edge",
+      "evidence": {
+        "gap": {
+          "acknowledged": false
+        },
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "4c8a212502284b3faccd047cd552ec2f",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "expected_documents": [
+            "0c1eaecf15184a2296f49ec8ba120546"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8171,
+          "retrieved": [
+            "4c8a212502284b3faccd047cd552ec2f",
+            "88d8fb38b91f471981e246525d33dc77",
+            "18a96f2a49e34564aeb31b917bb45fc8",
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "68eba5a281c54727bb0bfdf0c0cab53c",
+            "702c1a964b684504be0668a7c6b557e4"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "acknowledge_gap",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Are there any specific procedures for documenting and reporting Severity 1 incidents that involve active data breaches or ransomware?",
+      "response": {
+        "answer": "Severity 1 incidents (active data breach, ransomware) must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. However, for active data breaches or ransomware, the security team should be contacted directly at security@corp.example or on extension 4999, which is staffed 24 hours a day.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S2",
+            "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+            "document": "Hardware Requests and Security Incident Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Severity 1 incidents (active data breach, ransomware) receive a response within 15 minutes. Severity 2 incidents (single compromised account) receive a response within 1 hour. Severity 3 incidents (suspicious email with no click) receive a response within 1 working day.",
+          "score": 0.03279,
+          "chunk_id": "4c8a212502284b3faccd047cd552ec2f",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.8171,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03226,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.7391,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Report lost or stolen laptops and phones to the helpdesk immediately and in any case within 2 hours of noticing. The device will be remotely wiped. A police report number is required for stolen devices before a replacement is issued.",
+          "score": 0.03175,
+          "chunk_id": "18a96f2a49e34564aeb31b917bb45fc8",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6526,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03125,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5571,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "New laptops are requested by the line manager through the service portal at least 10 working days before the start date. The standard model is the ThinkPad T14 with 16 GB memory. Engineers and analysts may request the 32 GB variant with a written justification approved by the department head. Laptops are replaced every 4 years.",
+          "score": 0.03054,
+          "chunk_id": "68eba5a281c54727bb0bfdf0c0cab53c",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.528,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.01538,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.5398,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 17668,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C20",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "subtype": "missing_info",
+      "category": "edge",
+      "evidence": {
+        "gap": {
+          "acknowledged": false
+        },
+        "facts": [],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.8091,
+          "retrieved": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "2a6442977b6f4e0f99991a564cf7ceae",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "253d6c3307124f9985f916d5790065e4",
+            "88d8fb38b91f471981e246525d33dc77"
+          ],
+          "expected_hit": null
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "acknowledge_gap",
+        "expected_chunk_ids": [],
+        "has_unsupported_claims": false
+      },
+      "question": "Is there a specific process for contractors to request approval for remote access to the VPN?",
+      "response": {
+        "answer": "Yes, contractors must submit an access request form to their manager for approval, and the approved access expires after 60 days and must be renewed.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03279,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.8091,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "The approved client is SecureLink version 6.2 or later. It is installed automatically on company laptops. Installing the client on personal devices is not permitted.",
+          "score": 0.03151,
+          "chunk_id": "2a6442977b6f4e0f99991a564cf7ceae",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7341,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.0315,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6712,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.0315,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6568,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Video streaming that is not work related is blocked while connected. Large file transfers above 5 GB should be scheduled outside 09:00 to 17:00.",
+          "score": 0.03054,
+          "chunk_id": "253d6c3307124f9985f916d5790065e4",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6531,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Suspected phishing emails must be reported with the Report Phishing button in the mail client, not forwarded. Any suspected malware, data leak or unauthorised access must be reported to the security team at security@corp.example or on extension 4999, which is staffed 24 hours a day. Do not try to investigate or clean the device yourself; disconnect it from the network and wait for instructions.",
+          "score": 0.03008,
+          "chunk_id": "88d8fb38b91f471981e246525d33dc77",
+          "document": "Hardware Requests and Security Incident Runbook",
+          "dense_sim": 0.6096,
+          "document_id": "0c1eaecf15184a2296f49ec8ba120546",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 9155,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "holdout",
+      "passed": false,
+      "case_id": "C21",
+      "reasons": [
+        "did not state the facts from both documents"
+      ],
+      "subtype": "multi_doc",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+            "method": "deterministic_only (judge low-confidence)",
+            "status": "unverified",
+            "evidence": {
+              "fact_numbers": [
+                4.0,
+                8.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 0.47,
+              "missing_numbers": [
+                4.0
+              ]
+            },
+            "deterministic": "inconclusive"
+          },
+          {
+            "fact": "Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+            "method": "deterministic",
+            "status": "present",
+            "evidence": {
+              "fact_numbers": [
+                10.0,
+                30.0
+              ],
+              "missing_codes": [],
+              "keyword_overlap": 1.0,
+              "missing_numbers": []
+            },
+            "deterministic": "present"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": true,
+          "effective_refusal": false,
+          "text_says_refusal": false
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "11f024a8b5434164a2b577d0b717ccbc"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "440f2bf993b04fb391d336afc1448da3",
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3",
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": true,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7408,
+          "retrieved": [
+            "2a7534d0d89f484f869ecac4439b1b06",
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "702c1a964b684504be0668a7c6b557e4",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_low_confidence",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "cover_both",
+        "expected_chunk_ids": [
+          "2a7534d0d89f484f869ecac4439b1b06",
+          "11f024a8b5434164a2b577d0b717ccbc"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "How long is a temporary bypass code valid after identity verification, and how long does a VPN session last?",
+      "response": {
+        "answer": "A temporary bypass code is valid for 8 hours after identity verification. A VPN session lasts for 10 hours and then disconnects, or 30 minutes of inactivity.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S1",
+            "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          },
+          {
+            "source": "S5",
+            "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+            "document": "VPN and Remote Access Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 1,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "8 * 60"
+            },
+            "output": {
+              "result": 480,
+              "expression": "8 * 60"
+            }
+          },
+          {
+            "ms": 0,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "8 * 60"
+            },
+            "output": {
+              "result": 480,
+              "expression": "8 * 60"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Multi-factor authentication (MFA) is mandatory for email, VPN and the finance system. A lost MFA device must be reported to the helpdesk within 4 hours; the device registration is revoked and a temporary bypass code valid for 8 hours can be issued after identity verification.",
+          "score": 0.03227,
+          "chunk_id": "2a7534d0d89f484f869ecac4439b1b06",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7375,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03202,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7408,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03151,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7022,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.0315,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.7062,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.03105,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7392,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03054,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6772,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 14179,
+      "failure_category": "prompt_defect"
+    },
+    {
+      "gated": false,
+      "split": "dev",
+      "passed": false,
+      "case_id": "C22",
+      "reasons": [
+        "refused flag and answer text disagree",
+        "did not state the facts from both documents",
+        "did not cite both expected documents"
+      ],
+      "subtype": "multi_doc",
+      "category": "edge",
+      "evidence": {
+        "facts": [
+          {
+            "fact": "Accounts lock after 5 failed sign-in attempts",
+            "method": "agent refused",
+            "status": "absent"
+          },
+          {
+            "fact": "Contractor access expires after 60 days",
+            "method": "agent refused",
+            "status": "absent"
+          }
+        ],
+        "refusal": {
+          "flag": false,
+          "agree": false,
+          "effective_refusal": true,
+          "text_says_refusal": true
+        },
+        "contract": {
+          "valid": true,
+          "fallback": false,
+          "repaired": false
+        },
+        "citations": {
+          "cited": [
+            "196229ece7c24162988532f7bfddbb70"
+          ],
+          "precision": 1.0,
+          "not_retrieved": [],
+          "cited_documents": [
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "expected_documents": [
+            "440f2bf993b04fb391d336afc1448da3",
+            "82c478eed4184a8ba544f41f93550282"
+          ],
+          "covers_all_expected": false,
+          "hits_expected_document": true
+        },
+        "retrieval": {
+          "best_sim": 0.7157,
+          "retrieved": [
+            "63a2c1cbf2d84c06ae637ca30d3c55fd",
+            "196229ece7c24162988532f7bfddbb70",
+            "702c1a964b684504be0668a7c6b557e4",
+            "11f024a8b5434164a2b577d0b717ccbc",
+            "9eefd9f70a674f59990b34a0fc902fd3",
+            "8cd12cd97aac47a2a03cc4c9a3423d77"
+          ],
+          "expected_hit": true
+        },
+        "groundedness": {
+          "claims": [],
+          "status": "skipped_refusal",
+          "supported": 0,
+          "unsupported": 0
+        },
+        "expected_behavior": "cover_both",
+        "expected_chunk_ids": [
+          "196229ece7c24162988532f7bfddbb70",
+          "63a2c1cbf2d84c06ae637ca30d3c55fd"
+        ],
+        "has_unsupported_claims": false
+      },
+      "question": "Can I reuse my account after 12 failed sign-in attempts, and is remote access available to contractors?",
+      "response": {
+        "answer": "No, you cannot reuse your account after 12 failed sign-in attempts. According to the account lock policy, accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes. There is no mention of 12 failed sign-in attempts in the provided sources.",
+        "refused": false,
+        "citations": [
+          {
+            "source": "S2",
+            "chunk_id": "196229ece7c24162988532f7bfddbb70",
+            "document": "Account and Password Runbook",
+            "page_or_rows": null
+          }
+        ],
+        "tool_calls": [
+          {
+            "ms": 1,
+            "ok": true,
+            "tool": "calculator",
+            "error": null,
+            "input": {
+              "expression": "12 / 90"
+            },
+            "output": {
+              "result": 0.133333,
+              "expression": "12 / 90"
+            }
+          }
+        ],
+        "refusal_reason": null,
+        "needs_clarification": false
+      },
+      "retrieved": [
+        {
+          "text": "Remote access through the VPN is available to all permanent staff and to contractors whose manager has approved remote access in the access request form. Contractor access expires after 60 days and must be renewed.",
+          "score": 0.03279,
+          "chunk_id": "63a2c1cbf2d84c06ae637ca30d3c55fd",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.7157,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Passwords must be at least 14 characters long and include at least one number and one symbol. Passwords expire every 90 days. The last 12 passwords cannot be reused. Accounts lock after 5 failed sign-in attempts and unlock automatically after 30 minutes.",
+          "score": 0.03175,
+          "chunk_id": "196229ece7c24162988532f7bfddbb70",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6558,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "If self-service is not possible, call the IT helpdesk on extension 4400 between 07:00 and 19:00 on weekdays. The agent will verify identity using the employee number and the manager's name. Temporary passwords issued by the helpdesk are valid for 24 hours and must be changed at the next sign-in.",
+          "score": 0.03105,
+          "chunk_id": "702c1a964b684504be0668a7c6b557e4",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6777,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        },
+        {
+          "text": "Open SecureLink, choose the gateway nearest to you (EU-West for Europe, US-East for the Americas), sign in with your network account and approve the MFA prompt. Sessions disconnect after 10 hours and after 30 minutes of inactivity.",
+          "score": 0.0308,
+          "chunk_id": "11f024a8b5434164a2b577d0b717ccbc",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6315,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "If the connection fails with error 809, restart the laptop and try a different network; hotel and airport networks often block the VPN port. If error 691 appears, your password has expired: reset it first. If problems continue for more than 1 hour, raise a ticket in the service portal with the error code and a screenshot.",
+          "score": 0.03078,
+          "chunk_id": "9eefd9f70a674f59990b34a0fc902fd3",
+          "document": "VPN and Remote Access Runbook",
+          "dense_sim": 0.6463,
+          "document_id": "440f2bf993b04fb391d336afc1448da3",
+          "page_or_rows": null
+        },
+        {
+          "text": "Staff can reset their own password at the self-service portal (reset.corp.example) after registering two verification methods. Registration of verification methods must be completed within 7 days of the first sign-in. A reset through the portal takes effect immediately on the office network and within 15 minutes for email on mobile devices.",
+          "score": 0.03054,
+          "chunk_id": "8cd12cd97aac47a2a03cc4c9a3423d77",
+          "document": "Account and Password Runbook",
+          "dense_sim": 0.6536,
+          "document_id": "82c478eed4184a8ba544f41f93550282",
+          "page_or_rows": null
+        }
+      ],
+      "latency_ms": 11996,
+      "failure_category": "wrong_refusal"
+    }
+  ],
+  "source_run": "initial",
+  "calibration": {
+    "fact": "Error code 691 indicates a password has expired",
+    "passed": false,
+    "controls": [
+      {
+        "control": "correct",
+        "correct": false,
+        "judge_status": "absent",
+        "expected_present": true
+      },
+      {
+        "control": "perturbed_number",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      },
+      {
+        "control": "padded_wrong",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      }
+    ],
+    "source_case": "C01",
+    "low_confidence": true
+  },
+  "source_note": "the final evaluation is the full dev+holdout run of the accepted version v1 (initial); it was not re-run a second time, to stay within the LLM budget",
+  "agent_version": 1
+}
