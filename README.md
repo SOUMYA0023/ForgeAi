@@ -64,6 +64,6 @@ Results: **not yet produced** (blocked on the LLM key). Whatever the runs score 
 - Calibration: before each eval run the judge grades a correct answer, the same answer with a wrong number, and a padded wrong answer. One miss and its verdicts stop counting.
 - Holdout: 30% of cases are never shown to the optimizer; a patch that gains on dev but drops holdout by more than one case is reverted.
 - Provider failures are never scored: they fail the stage or count as "not run".
-- Generality: `scripts/check_generality.py` (in CI) fails the build if demo domain words appear in application code.
+- Generality: `scripts/check_generality.py` (in CI and the `.githooks/pre-commit` hook; enable with `git config core.hooksPath .githooks`) fails the build if demo domain words appear in application code.
 
 More: `ARCHITECTURE.md` (design and decisions), `PROJECT_STATE.md` (status), `DEPLOYMENT.md`, `KNOWN_ISSUES.md`.

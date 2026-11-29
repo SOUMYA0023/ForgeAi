@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run the generality guard (rule 6) before every commit, same as CI
+PY=backend/.venv/bin/python; [ -x "$PY" ] || PY=python3
+exec "$PY" scripts/check_generality.py
