@@ -1,0 +1,58 @@
+{
+  "build_id": "09dc7c59ae2c4e9ca072c41cb644ad3b",
+  "serial": "WO-0011",
+  "status": "completed",
+  "readiness": "not_ready",
+  "final_score": 0.25,
+  "unattended": true,
+  "models": {
+    "agent_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b",
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_provider": "openai",
+    "judge_base_url": "http://localhost:11434/v1"
+  },
+  "budget": {},
+  "created_at": "2026-11-29T16:50:00.331003+00:00",
+  "started_at": "2026-11-29T16:50:00.355713+00:00",
+  "finished_at": "2026-11-29T17:59:19.699046+00:00",
+  "error": null,
+  "notes": [
+    "Run 3 of this demo, unattended, local models llama3.2:3b (agent) + qwen2.5:3b (judge). Run 1 (9/23) exposed csv_lookup rejecting every call from the 3B agent (argument shape) and a calibration control that did not change '1803.96.'; run 2 (7/25) exposed the same control failing on '5,000' and column lists sent as strings. All were factory-wide fixes; both earlier runs are kept under _previous_runs. Nothing was tuned to this brief."
+  ],
+  "budget_final": {
+    "calls": 397,
+    "tokens": 737158,
+    "minutes": 69.32,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "brief_sha": "cd99611f44156f9d",
+  "documents": [
+    {
+      "id": "7eeb6ea8926c4d40a64008ccc9ce8cfd",
+      "filename": "hellas_spares_terms.pdf",
+      "sha256": "edcf5bc87f202aeb4f023352f2e2c88ec681d474fd84a429bfc0fac3094bd095"
+    },
+    {
+      "id": "0a4aa3a7e3964eb7a841cc0a4a1c0352",
+      "filename": "nordic_marine_supply_terms.pdf",
+      "sha256": "fdb16094ea638012ee079987932623784154fe94a9183d024f95d5e5eac53a7c"
+    },
+    {
+      "id": "d1fbed1153394c65b33ca65f96e362ed",
+      "filename": "procurement_rules.md",
+      "sha256": "b4088496aa71f64a0341b65bbe92f43e03bb1675efee4d9cd19b85c08afa893b"
+    },
+    {
+      "id": "a1a1e20bd60d4339a09026dd736216e2",
+      "filename": "spare_parts_list.csv",
+      "sha256": "1139b303b736c54cc50b662b490271572935344e619013d9615be4555722bbc5"
+    }
+  ],
+  "agent_id": "2d8506a1bdbf4b069944770596185c06",
+  "agent_current_version": 2,
+  "is_demo": true
+}

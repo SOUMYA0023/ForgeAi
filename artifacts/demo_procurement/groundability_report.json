@@ -1,0 +1,828 @@
+{
+  "matrix": [
+    {
+      "id": "MA-1",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "unit prices",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-2",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "lead times",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-3",
+      "cells": {
+        "0a4aa3a7e3964eb7a841cc0a4a1c0352": "partial",
+        "7eeb6ea8926c4d40a64008ccc9ce8cfd": "supported"
+      },
+      "topic": "payment terms",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-4",
+      "cells": {
+        "d1fbed1153394c65b33ca65f96e362ed": "partial"
+      },
+      "topic": "internal approval rules",
+      "verdict": "partial"
+    },
+    {
+      "id": "MA-5",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "partial",
+        "d1fbed1153394c65b33ca65f96e362ed": "supported"
+      },
+      "topic": "preferred suppliers",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-6",
+      "cells": {
+        "0a4aa3a7e3964eb7a841cc0a4a1c0352": "partial",
+        "7eeb6ea8926c4d40a64008ccc9ce8cfd": "partial"
+      },
+      "topic": "delivery dates",
+      "verdict": "partial"
+    },
+    {
+      "id": "MA-7",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "minimum order quantities",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-8",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "currency exchange rates",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-9",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "partial"
+      },
+      "topic": "expected delivery date of an order placed today",
+      "verdict": "partial"
+    },
+    {
+      "id": "MA-10",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "partial"
+      },
+      "topic": "supplier delivery terms",
+      "verdict": "partial"
+    },
+    {
+      "id": "MA-11",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "supplier warranty terms",
+      "verdict": "supported"
+    },
+    {
+      "id": "MA-12",
+      "cells": {
+        "a1a1e20bd60d4339a09026dd736216e2": "supported"
+      },
+      "topic": "supplier payment terms",
+      "verdict": "supported"
+    }
+  ],
+  "topics": [
+    {
+      "id": "MA-1",
+      "quote": "unit_price: 1198.12",
+      "topic": "unit prices",
+      "verdict": "supported",
+      "best_sim": 0.631,
+      "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.6313,
+          "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6303,
+          "chunk_id": "ca38a07811044794a27b5dc4722354be",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6246,
+          "chunk_id": "b313cc9bf38242639d433ae00fc454e6",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6276,
+          "chunk_id": "ceb63cd0e51a4aeab107c0622aaaa20f",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.5
+    },
+    {
+      "id": "MA-2",
+      "quote": "lead_time_days: 21",
+      "topic": "lead times",
+      "verdict": "supported",
+      "best_sim": 0.589,
+      "chunk_id": "ab969ebcd06a4532bfefda052f59f154",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.5879,
+          "chunk_id": "ab969ebcd06a4532bfefda052f59f154",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5884,
+          "chunk_id": "5e9c54853dea41f49d25f10286732a80",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5885,
+          "chunk_id": "4087d5d4f321483f8d170fd42d8f3110",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5861,
+          "chunk_id": "4469de9fb7a3432e88625a43a77b52de",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.5
+    },
+    {
+      "id": "MA-3",
+      "quote": "Payment terms are net 45 days from the invoice date. A 2% early-payment discount applies when the invoice is paid within 10 days.",
+      "topic": "payment terms",
+      "verdict": "supported",
+      "best_sim": 0.742,
+      "chunk_id": "7706cd01be8d4c7ebb58f2f3e7beb0ef",
+      "document": "Hellas Spares - Terms of Supply",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7422,
+          "chunk_id": "7706cd01be8d4c7ebb58f2f3e7beb0ef",
+          "document": "Hellas Spares - Terms of Supply",
+          "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd"
+        },
+        {
+          "sim": 0.7192,
+          "chunk_id": "3f20ebfa1d2a4950bf11b578f71b7f02",
+          "document": "Nordic Marine Supply - Terms of Supply",
+          "document_id": "0a4aa3a7e3964eb7a841cc0a4a1c0352"
+        },
+        {
+          "sim": 0.6194,
+          "chunk_id": "c49ff6c594cc4a65ac93d9179f13cfa3",
+          "document": "Hellas Spares - Terms of Supply",
+          "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd"
+        },
+        {
+          "sim": 0.5899,
+          "chunk_id": "ff7cff54a8034467b104f52356165f55",
+          "document": "Hellas Spares - Terms of Supply",
+          "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd"
+        }
+      ],
+      "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-4",
+      "note": "the judge's quote was not found in the passages or is not about the topic; retrieval evidence is strong (similarity 0.66, topic words 33%) so the topic stays answerable with a caution",
+      "quote": null,
+      "topic": "internal approval rules",
+      "verdict": "partial",
+      "best_sim": 0.658,
+      "chunk_id": null,
+      "document": null,
+      "verified": false,
+      "retrieved": [
+        {
+          "sim": 0.6577,
+          "chunk_id": "92d382c616f54edc91f1d820e9c793da",
+          "document": "Spare Parts Ordering Rules",
+          "document_id": "d1fbed1153394c65b33ca65f96e362ed"
+        },
+        {
+          "sim": 0.6174,
+          "chunk_id": "46e941358a3346dcaed415f6ce35a4cd",
+          "document": "Spare Parts Ordering Rules",
+          "document_id": "d1fbed1153394c65b33ca65f96e362ed"
+        },
+        {
+          "sim": 0.6013,
+          "chunk_id": "187a55db01c645efba6b5b363033755b",
+          "document": "Spare Parts Ordering Rules",
+          "document_id": "d1fbed1153394c65b33ca65f96e362ed"
+        },
+        {
+          "sim": 0.5899,
+          "chunk_id": "3448b31c25b643afbfead0d24d65200a",
+          "document": "Spare Parts Ordering Rules",
+          "document_id": "d1fbed1153394c65b33ca65f96e362ed"
+        }
+      ],
+      "document_id": null,
+      "model_verdict": "partial",
+      "unverified_quote": "When a vessel is off-hire, the 3-quote requirement may be waived with fleet director approval documented within 24 hours.",
+      "topic_word_coverage": 0.33
+    },
+    {
+      "id": "MA-5",
+      "quote": "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts. Hellas Spares is the preferred supplier for purifier, pump and compressor parts.",
+      "topic": "preferred suppliers",
+      "verdict": "supported",
+      "best_sim": 0.755,
+      "chunk_id": "62a7f7b485944f51bbd5d25624d89a6d",
+      "document": "Spare Parts Ordering Rules",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.7552,
+          "chunk_id": "62a7f7b485944f51bbd5d25624d89a6d",
+          "document": "Spare Parts Ordering Rules",
+          "document_id": "d1fbed1153394c65b33ca65f96e362ed"
+        },
+        {
+          "sim": 0.658,
+          "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6472,
+          "chunk_id": "b06f0eb6a9474e998635fa8c25e80968",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.661,
+          "chunk_id": "96d6e0f367de402a810a69d8b34766c7",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "d1fbed1153394c65b33ca65f96e362ed",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 1.0
+    },
+    {
+      "id": "MA-6",
+      "note": "the judge's quote was not found in the passages or is not about the topic; retrieval evidence is strong (similarity 0.68, topic words 50%) so the topic stays answerable with a caution",
+      "quote": null,
+      "topic": "delivery dates",
+      "verdict": "partial",
+      "best_sim": 0.681,
+      "chunk_id": null,
+      "document": null,
+      "verified": false,
+      "retrieved": [
+        {
+          "sim": 0.6807,
+          "chunk_id": "1cb1d722bbf248e795a0c6cb2127eba7",
+          "document": "Nordic Marine Supply - Terms of Supply",
+          "document_id": "0a4aa3a7e3964eb7a841cc0a4a1c0352"
+        },
+        {
+          "sim": 0.6775,
+          "chunk_id": "50ae080e2cac4f7eb4f22ba7b2acc3fa",
+          "document": "Hellas Spares - Terms of Supply",
+          "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd"
+        },
+        {
+          "sim": 0.6049,
+          "chunk_id": "f0da013682824e7fbdaaa38f41536257",
+          "document": "Nordic Marine Supply - Terms of Supply",
+          "document_id": "0a4aa3a7e3964eb7a841cc0a4a1c0352"
+        },
+        {
+          "sim": 0.6197,
+          "chunk_id": "6dc50dd6b5ee41f3b85fde7895674d58",
+          "document": "Hellas Spares - Terms of Supply",
+          "document_id": "7eeb6ea8926c4d40a64008ccc9ce8cfd"
+        }
+      ],
+      "document_id": null,
+      "model_verdict": "supported",
+      "unverified_quote": "Delivery time is the quoted lead time plus 2 days of transit. Express delivery can be requested for a surcharge of 15% of the order value.",
+      "topic_word_coverage": 0.5
+    },
+    {
+      "id": "MA-7",
+      "quote": "min_order_qty: 1",
+      "topic": "minimum order quantities",
+      "verdict": "supported",
+      "best_sim": 0.66,
+      "chunk_id": "5b42c6dcd55f4d5783c943c8a5da74c3",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.6585,
+          "chunk_id": "5b42c6dcd55f4d5783c943c8a5da74c3",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6513,
+          "chunk_id": "4c4bbf6825584095b56aa0d73ec29a00",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6596,
+          "chunk_id": "ab969ebcd06a4532bfefda052f59f154",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6541,
+          "chunk_id": "70c6fae8cd364d258b91f5bfe2aac417",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.33
+    },
+    {
+      "id": "MA-8",
+      "quote": "unit_price: 235.68\n  currency: EUR",
+      "topic": "currency exchange rates",
+      "verdict": "supported",
+      "best_sim": 0.57,
+      "chunk_id": "5e9c54853dea41f49d25f10286732a80",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.5689,
+          "chunk_id": "5e9c54853dea41f49d25f10286732a80",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5655,
+          "chunk_id": "b313cc9bf38242639d433ae00fc454e6",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5666,
+          "chunk_id": "4218a3278ac14d509a053a3a1715c63f",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.5696,
+          "chunk_id": "ca38a07811044794a27b5dc4722354be",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.33
+    },
+    {
+      "id": "MA-9",
+      "note": "answerable through CAP-4 ('calculate the expected delivery date of an order placed today', tool current_datetime; similarity 0.94) rather than document text",
+      "quote": null,
+      "topic": "expected delivery date of an order placed today",
+      "verdict": "partial",
+      "best_sim": 0.621,
+      "chunk_id": null,
+      "document": null,
+      "verified": false,
+      "retrieved": [
+        {
+          "sim": 0.6212,
+          "chunk_id": "96d6e0f367de402a810a69d8b34766c7",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.615,
+          "chunk_id": "40e053e61b2e44409b0a48a3733994f4",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6109,
+          "chunk_id": "0ba3d7c354f941c3aad785ed29e72b61",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6095,
+          "chunk_id": "ceb63cd0e51a4aeab107c0622aaaa20f",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": null,
+      "model_verdict": "unsupported",
+      "topic_word_coverage": 0.33
+    },
+    {
+      "id": "MA-10",
+      "note": "the judge's quote was not found in the passages or is not about the topic; retrieval evidence is strong (similarity 0.69, topic words 67%) so the topic stays answerable with a caution",
+      "quote": null,
+      "topic": "supplier delivery terms",
+      "verdict": "partial",
+      "best_sim": 0.694,
+      "chunk_id": null,
+      "document": null,
+      "verified": false,
+      "retrieved": [
+        {
+          "sim": 0.694,
+          "chunk_id": "96d6e0f367de402a810a69d8b34766c7",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6868,
+          "chunk_id": "ceb63cd0e51a4aeab107c0622aaaa20f",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6872,
+          "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6791,
+          "chunk_id": "c618e7445cb742d4a5877eef50be1e64",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": null,
+      "model_verdict": "supported",
+      "unverified_quote": "lead_time_days: 5",
+      "topic_word_coverage": 0.67
+    },
+    {
+      "id": "MA-11",
+      "quote": "supplier: Nordic Marine Supply",
+      "topic": "supplier warranty terms",
+      "verdict": "supported",
+      "best_sim": 0.687,
+      "chunk_id": "c618e7445cb742d4a5877eef50be1e64",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.6866,
+          "chunk_id": "ceb63cd0e51a4aeab107c0622aaaa20f",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6744,
+          "chunk_id": "c618e7445cb742d4a5877eef50be1e64",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6837,
+          "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6693,
+          "chunk_id": "40e053e61b2e44409b0a48a3733994f4",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.33
+    },
+    {
+      "id": "MA-12",
+      "quote": "supplier: Gulf Coast Marine",
+      "topic": "supplier payment terms",
+      "verdict": "supported",
+      "best_sim": 0.672,
+      "chunk_id": "9f0e6480c1524c5c936d3efc15d722f1",
+      "document": "Spare Parts List",
+      "verified": true,
+      "retrieved": [
+        {
+          "sim": 0.6633,
+          "chunk_id": "9f0e6480c1524c5c936d3efc15d722f1",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.672,
+          "chunk_id": "e70c44a07ca44140acb44cded31dd5da",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6634,
+          "chunk_id": "ca38a07811044794a27b5dc4722354be",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        },
+        {
+          "sim": 0.6596,
+          "chunk_id": "7b3c45c0b4324130accb93f4a472645e",
+          "document": "Spare Parts List",
+          "document_id": "a1a1e20bd60d4339a09026dd736216e2"
+        }
+      ],
+      "document_id": "a1a1e20bd60d4339a09026dd736216e2",
+      "model_verdict": "supported",
+      "verify_method": "exact",
+      "topic_word_coverage": 0.33
+    }
+  ],
+  "changes": [
+    "'internal approval rules' (MA-4) is only partially covered: added an uncertainty instruction.",
+    "'delivery dates' (MA-6) is only partially covered: added an uncertainty instruction.",
+    "'expected delivery date of an order placed today' (MA-9) is only partially covered: added an uncertainty instruction.",
+    "'supplier delivery terms' (MA-10) is only partially covered: added an uncertainty instruction.",
+    "Contradiction on 'preferred suppliers for pump parts' between 'Spare Parts Ordering Rules' and 'Spare Parts List': added an explicit conflict-handling rule."
+  ],
+  "documents": [
+    {
+      "id": "7eeb6ea8926c4d40a64008ccc9ce8cfd",
+      "title": "Hellas Spares - Terms of Supply"
+    },
+    {
+      "id": "0a4aa3a7e3964eb7a841cc0a4a1c0352",
+      "title": "Nordic Marine Supply - Terms of Supply"
+    },
+    {
+      "id": "d1fbed1153394c65b33ca65f96e362ed",
+      "title": "Spare Parts Ordering Rules"
+    },
+    {
+      "id": "a1a1e20bd60d4339a09026dd736216e2",
+      "title": "Spare Parts List"
+    }
+  ],
+  "live_data": [
+    {
+      "id": "LD-1",
+      "need": "current date",
+      "tool": "current_datetime",
+      "detail": "'current_datetime' matches 'today's date or current time' (sim 0.91)",
+      "status": "tool_covered"
+    }
+  ],
+  "unsupported": [],
+  "capabilities": [
+    {
+      "id": "CAP-1",
+      "tool": "calculator",
+      "detail": "tool 'calculator' matches 'compute totals or sums' (sim 0.82); related data found (sim 0.63)",
+      "status": "supported",
+      "capability": "calculate order totals"
+    },
+    {
+      "id": "CAP-2",
+      "tool": "calculator",
+      "detail": "tool 'calculator' matches 'compare costs numerically' (sim 0.83); related data found (sim 0.66)",
+      "status": "supported",
+      "capability": "compare unit prices"
+    },
+    {
+      "id": "CAP-3",
+      "tool": "csv_lookup",
+      "detail": "tool 'csv_lookup' matches 'look up items by a category or attribute' (sim 0.74); related data found (sim 0.70)",
+      "status": "supported",
+      "capability": "look up parts by equipment"
+    },
+    {
+      "id": "CAP-4",
+      "tool": "current_datetime",
+      "detail": "tool 'current_datetime' matches 'expected arrival or completion date from a lead time' (sim 0.78); related data found (sim 0.61)",
+      "status": "supported",
+      "capability": "calculate the expected delivery date of an order placed today"
+    },
+    {
+      "id": "CAP-5",
+      "tool": "current_datetime",
+      "detail": "tool 'current_datetime' matches 'expected arrival or completion date from a lead time' (sim 0.83); related data found (sim 0.52)",
+      "status": "supported",
+      "capability": "work out a date from a lead time"
+    }
+  ],
+  "contradictions": [
+    {
+      "topic": "preferred suppliers for pump parts",
+      "verify": [
+        "exact",
+        "exact"
+      ],
+      "chunk_a": "62a7f7b485944f51bbd5d25624d89a6d",
+      "chunk_b": "4469de9fb7a3432e88625a43a77b52de",
+      "quote_a": "Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts. Hellas Spares is the preferred supplier for purifier, pump and compressor parts.",
+      "quote_b": "supplier: Nordic Marine Supply",
+      "verified": true,
+      "document_a": "Spare Parts Ordering Rules",
+      "document_b": "Spare Parts List",
+      "explanation": "Nordic Marine Supply is preferred for main engine and auxiliary engine parts, but Hellas Spares is preferred for pump parts."
+    }
+  ],
+  "injection_flags": [],
+  "requirements_final": {
+    "tone": "Professional and detailed",
+    "risks": [],
+    "scope": "Parts ordering, supplier information, pricing, lead times, delivery dates, internal approval rules",
+    "purpose": "Assist vessel superintendents with spare parts ordering",
+    "audience": "Vessel superintendents",
+    "agent_name": "Spare Parts Assistant",
+    "assumptions": [
+      "Should the assistant provide detailed explanations of the suppliers' delivery, warranty, and payment terms, or just summarize them? -> assumed: Provide detailed explanations.",
+      "How should the assistant handle situations where the data does not support the expected delivery date of an order? -> assumed: Provide a range of possible delivery dates.",
+      "Should the assistant provide information on the internal approval rules and preferred suppliers, or just summarize them? -> assumed: Provide detailed information.",
+      "What should the assistant do when the data lacks an answer to a specific question? -> assumed: Provide a default answer or suggest alternative sources."
+    ],
+    "must_answer": [
+      {
+        "id": "MA-1",
+        "topic": "unit prices"
+      },
+      {
+        "id": "MA-2",
+        "topic": "lead times"
+      },
+      {
+        "id": "MA-3",
+        "topic": "payment terms"
+      },
+      {
+        "id": "MA-4",
+        "topic": "internal approval rules"
+      },
+      {
+        "id": "MA-5",
+        "topic": "preferred suppliers"
+      },
+      {
+        "id": "MA-6",
+        "topic": "delivery dates"
+      },
+      {
+        "id": "MA-7",
+        "topic": "minimum order quantities"
+      },
+      {
+        "id": "MA-8",
+        "topic": "currency exchange rates"
+      },
+      {
+        "id": "MA-9",
+        "topic": "expected delivery date of an order placed today"
+      },
+      {
+        "id": "MA-10",
+        "topic": "supplier delivery terms"
+      },
+      {
+        "id": "MA-11",
+        "topic": "supplier warranty terms"
+      },
+      {
+        "id": "MA-12",
+        "topic": "supplier payment terms"
+      }
+    ],
+    "must_refuse": [
+      {
+        "id": "MR-1",
+        "topic": "financial planning advice",
+        "reason": "requested by brief or intake"
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "CAP-1",
+        "capability": "calculate order totals"
+      },
+      {
+        "id": "CAP-2",
+        "capability": "compare unit prices"
+      },
+      {
+        "id": "CAP-3",
+        "capability": "look up parts by equipment"
+      },
+      {
+        "id": "CAP-4",
+        "capability": "calculate the expected delivery date of an order placed today"
+      },
+      {
+        "id": "CAP-5",
+        "capability": "work out a date from a lead time"
+      }
+    ],
+    "conflict_rules": [
+      {
+        "rule": "'Spare Parts Ordering Rules' says \"Nordic Marine Supply is the preferred supplier for main engine and auxiliary engine parts. Hellas Spares is the preferred supplier for purifier, pump and compressor parts.\" while 'Spare Parts List' says \"supplier: Nordic Marine Supply\". Present both statements with citations, say the documents conflict, and recommend confirming with the document owner.",
+        "topic": "preferred suppliers for pump parts",
+        "document_a": "Spare Parts Ordering Rules",
+        "document_b": "Spare Parts List"
+      }
+    ],
+    "filtered_items": [
+      {
+        "item": "repair warranty",
+        "field": "must_answer",
+        "reason": "copied from the prompt's few-shot example"
+      },
+      {
+        "item": "medical advice",
+        "field": "must_refuse",
+        "reason": "copied from the prompt's few-shot example"
+      },
+      {
+        "item": "currency exchange rates",
+        "field": "live_data_needs",
+        "reason": "not asked for in the brief (word overlap 0.0, best sentence similarity 0.498)"
+      }
+    ],
+    "live_data_needs": [
+      {
+        "id": "LD-1",
+        "need": "current date"
+      }
+    ],
+    "acknowledge_gaps": [
+      {
+        "topic": "internal approval rules",
+        "instruction": "Answer only what the documents state and say clearly which details are not covered."
+      },
+      {
+        "topic": "delivery dates",
+        "instruction": "Answer only what the documents state and say clearly which details are not covered."
+      },
+      {
+        "topic": "expected delivery date of an order placed today",
+        "instruction": "Answer only what the documents state and say clearly which details are not covered."
+      },
+      {
+        "topic": "supplier delivery terms",
+        "instruction": "Answer only what the documents state and say clearly which details are not covered."
+      }
+    ],
+    "out_of_scope_behaviour": "Say it is outside the scope of the assistant's services and suggest contacting the shop.",
+    "changes_from_groundability": [
+      "'internal approval rules' (MA-4) is only partially covered: added an uncertainty instruction.",
+      "'delivery dates' (MA-6) is only partially covered: added an uncertainty instruction.",
+      "'expected delivery date of an order placed today' (MA-9) is only partially covered: added an uncertainty instruction.",
+      "'supplier delivery terms' (MA-10) is only partially covered: added an uncertainty instruction.",
+      "Contradiction on 'preferred suppliers for pump parts' between 'Spare Parts Ordering Rules' and 'Spare Parts List': added an explicit conflict-handling rule."
+    ]
+  }
+}

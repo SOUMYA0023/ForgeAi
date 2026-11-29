@@ -1,0 +1,27 @@
+{
+  "turns": [
+    {
+      "answer": "USD 5,000",
+      "case_id": "C01",
+      "refused": false,
+      "question": "At what total value do orders need approval by the vessel superintendent?",
+      "citations": 1,
+      "latency_ms": 25366,
+      "tool_calls": 2,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    },
+    {
+      "answer": "1",
+      "case_id": "C10",
+      "refused": false,
+      "question": "What is the minimum order quantity for a single spare part?",
+      "citations": 1,
+      "latency_ms": 28144,
+      "tool_calls": 2,
+      "contract_valid": true,
+      "citations_point_to_retrieved": true
+    }
+  ],
+  "passed": true
+}

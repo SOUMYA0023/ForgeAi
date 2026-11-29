@@ -1,0 +1,58 @@
+{
+  "mode": "unattended",
+  "dropped": [
+    {
+      "reason": "model marked it as answered by the brief",
+      "question": "Who is the primary audience for the assistant?"
+    }
+  ],
+  "answered": 0,
+  "questions": [
+    {
+      "id": "Q1",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "Should the assistant provide detailed explanations of the suppliers' delivery, warranty, and payment terms, or just summarize them?",
+      "effective": "Provide detailed explanations.",
+      "why_it_matters": "Decides the level of detail provided.",
+      "default_assumption": "Provide detailed explanations."
+    },
+    {
+      "id": "Q2",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "How should the assistant handle situations where the data does not support the expected delivery date of an order?",
+      "effective": "Provide a range of possible delivery dates.",
+      "why_it_matters": "Ensures accuracy and reliability.",
+      "default_assumption": "Provide a range of possible delivery dates."
+    },
+    {
+      "id": "Q3",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "Should the assistant provide information on the internal approval rules and preferred suppliers, or just summarize them?",
+      "effective": "Provide detailed information.",
+      "why_it_matters": "Provides context and helps users make informed decisions.",
+      "default_assumption": "Provide detailed information."
+    },
+    {
+      "id": "Q4",
+      "topic": "gaps",
+      "answer": null,
+      "assumed": true,
+      "question": "What should the assistant do when the data lacks an answer to a specific question?",
+      "effective": "Provide a default answer or suggest alternative sources.",
+      "why_it_matters": "Ensures user satisfaction and data quality.",
+      "default_assumption": "Provide a default answer or suggest alternative sources."
+    }
+  ],
+  "assumptions": [
+    "Should the assistant provide detailed explanations of the suppliers' delivery, warranty, and payment terms, or just summarize them? -> assumed: Provide detailed explanations.",
+    "How should the assistant handle situations where the data does not support the expected delivery date of an order? -> assumed: Provide a range of possible delivery dates.",
+    "Should the assistant provide information on the internal approval rules and preferred suppliers, or just summarize them? -> assumed: Provide detailed information.",
+    "What should the assistant do when the data lacks an answer to a specific question? -> assumed: Provide a default answer or suggest alternative sources."
+  ]
+}

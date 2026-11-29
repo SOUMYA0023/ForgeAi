@@ -1,0 +1,327 @@
+{
+  "budget": {
+    "calls": 389,
+    "tokens": 725560,
+    "minutes": 68.42,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 2,
+  "version": 3,
+  "accepted": false,
+  "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section"
+      ],
+      "root_cause": "Missing or unverified key facts in the provided sources, leading to incorrect or incomplete answers.",
+      "rejected_operator_picks": []
+    },
+    {
+      "section": "scope_rules",
+      "category": "hallucination",
+      "fallback": false,
+      "operators": [
+        "raise_min_relevance",
+        "strengthen_grounding"
+      ],
+      "root_cause": "Lack of verification of key facts and unsupported claims in answers, leading to hallucinations.",
+      "rejected_operator_picks": []
+    }
+  ],
+  "regressions": [],
+  "score_after": null,
+  "failed_cases": [
+    {
+      "case_id": "C02",
+      "reasons": [
+        "key facts missing or unverified (2/3)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C06",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C07",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C08",
+      "reasons": [
+        "key facts missing or unverified (0/1)",
+        "answer contains unsupported claims or citations"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C14",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse",
+        "refusal contains unsupported substantive claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C17",
+      "reasons": [
+        "refused flag and answer text disagree",
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C18",
+      "reasons": [
+        "did not cite both conflicting documents"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C19",
+      "reasons": [
+        "did not correct the false premise with the documented value"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C21",
+      "reasons": [
+        "did not acknowledge the missing information",
+        "filled the gap with unsupported claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "did not acknowledge the missing information"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C23",
+      "reasons": [
+        "did not acknowledge the missing information",
+        "filled the gap with unsupported claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C24",
+      "reasons": [
+        "did not state the facts from both documents",
+        "did not cite both expected documents"
+      ],
+      "category": "prompt_defect"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 17,
+      "passed": 4,
+      "pass_rate": 0.2353
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 2,
+      "pass_rate": 0.2857
+    },
+    "overall": {
+      "total": 24,
+      "passed": 6,
+      "pass_rate": 0.25
+    }
+  },
+  "parent_version": 2,
+  "tests_affected": [
+    "C02",
+    "C06",
+    "C07",
+    "C14",
+    "C17",
+    "C18",
+    "C19",
+    "C22",
+    "C24",
+    "C08",
+    "C15",
+    "C21",
+    "C23"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 9 failing case(s) as evidence: This revised scope rules section clarifies the assistant's limitations and ensures it only provides accurate and verifiable information from the provided sources.",
+      "targets": [
+        "C02",
+        "C06",
+        "C07",
+        "C14",
+        "C17",
+        "C18",
+        "C19",
+        "C22",
+        "C24"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,2 +1,2 @@",
+            "-You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.",
+            "+You will answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you will answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, supplier recommendations, or currency exchange rate conversions for a specific shipment, as these topics are not covered by the provided sources. You will also not cite conflicting information or provide recommendations without clear evidence from the sources.",
+            " Topics you answer from your sources:"
+          ],
+          "from": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You will answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you will answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, supplier recommendations, or currency exchange rate conversions for a specific shipment, as these topics are not covered by the provided sources. You will also not cite conflicting information or provide recommendations without clear evidence from the sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today"
+        }
+      ]
+    },
+    {
+      "reason": "answers contained claims not found in the retrieved sources",
+      "targets": [
+        "C08",
+        "C15",
+        "C21",
+        "C23"
+      ],
+      "category": "hallucination",
+      "operator": "strengthen_grounding",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -2 +2,2 @@",
+            " These topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.",
+            "+Before answering, check that every statement is written in a source. If it is not, omit it. Never fill gaps with general knowledge."
+          ],
+          "from": "Answer ONLY from the numbered sources provided with each question and from tool results. Do not use outside knowledge, guesses or assumptions. If the sources do not contain the answer, say so plainly and set refused=true. Quote figures (numbers, dates, amounts, limits) exactly as the sources state them.\nThese topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.",
+          "path": "/system_prompt/sections/grounding_rules",
+          "value": "Answer ONLY from the numbered sources provided with each question and from tool results. Do not use outside knowledge, guesses or assumptions. If the sources do not contain the answer, say so plainly and set refused=true. Quote figures (numbers, dates, amounts, limits) exactly as the sources state them.\nThese topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.\nBefore answering, check that every statement is written in a source. If it is not, omit it. Never fill gaps with general knowledge."
+        },
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -2 +2,2 @@",
+            " Cite after every claim. If you cannot cite a claim, remove it.",
+            "+Each factual sentence must be supported by at least one cited source id."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it.\nEach factual sentence must be supported by at least one cited source id."
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 9 failing case(s) as evidence: This revised scope rules section clarifies the assistant's limitations and ensures it only provides accurate and verifiable information from the provided sources.",
+      "targets": [
+        "C02",
+        "C06",
+        "C07",
+        "C14",
+        "C17",
+        "C18",
+        "C19",
+        "C22",
+        "C24"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,2 +1,2 @@",
+            "-You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.",
+            "+You will answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you will answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, supplier recommendations, or currency exchange rate conversions for a specific shipment, as these topics are not covered by the provided sources. You will also not cite conflicting information or provide recommendations without clear evidence from the sources.",
+            " Topics you answer from your sources:"
+          ],
+          "from": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You will answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you will answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, supplier recommendations, or currency exchange rate conversions for a specific shipment, as these topics are not covered by the provided sources. You will also not cite conflicting information or provide recommendations without clear evidence from the sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today"
+        }
+      ]
+    },
+    {
+      "reason": "answers contained claims not found in the retrieved sources",
+      "targets": [
+        "C08",
+        "C15",
+        "C21",
+        "C23"
+      ],
+      "category": "hallucination",
+      "operator": "strengthen_grounding",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -2 +2,2 @@",
+            " These topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.",
+            "+Before answering, check that every statement is written in a source. If it is not, omit it. Never fill gaps with general knowledge."
+          ],
+          "from": "Answer ONLY from the numbered sources provided with each question and from tool results. Do not use outside knowledge, guesses or assumptions. If the sources do not contain the answer, say so plainly and set refused=true. Quote figures (numbers, dates, amounts, limits) exactly as the sources state them.\nThese topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.",
+          "path": "/system_prompt/sections/grounding_rules",
+          "value": "Answer ONLY from the numbered sources provided with each question and from tool results. Do not use outside knowledge, guesses or assumptions. If the sources do not contain the answer, say so plainly and set refused=true. Quote figures (numbers, dates, amounts, limits) exactly as the sources state them.\nThese topics are only partly covered; answer what the sources say and state what is missing: internal approval rules; delivery dates; expected delivery date of an order placed today; supplier delivery terms.\nBefore answering, check that every statement is written in a source. If it is not, omit it. Never fill gaps with general knowledge."
+        },
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -2 +2,2 @@",
+            " Cite after every claim. If you cannot cite a claim, remove it.",
+            "+Each factual sentence must be supported by at least one cited source id."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it.\nEach factual sentence must be supported by at least one cited source id."
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C02",
+    "C03",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ],
+  "targeted_flipped_to_pass": []
+}

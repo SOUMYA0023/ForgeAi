@@ -44,6 +44,7 @@ the judge, via Ollama). No paid API, no hand-written test cases, no tuning to th
 | Run | Documents | Tools attached | Gaps → refusal | Contradictions | Eval cases | Initial → final | Holdout | Iterations | Readiness |
 |---|---|---|---|---|---|---|---|---|---|
 | [Staff policy assistant](artifacts/demo_hr/final_report.md) | 3 policy PDFs | none | salary bands for each job grade | 2 | 28 (12/7/9) | 15/28 → **15/28** | 7/9 | ↩ | `not_ready` |
+| [Parts ordering assistant](artifacts/demo_procurement/final_report.md) | parts CSV + 2 terms PDFs + rules MD | `calculator`, `csv_lookup`, `current_datetime` | none | 1 | 24 (9/8/7) | 5/24 → **6/24** | 2/7 | ✓ · ↩ | `not_ready` |
 | [IT helpdesk (unseen fixture)](artifacts/unseen_it_helpdesk/final_report.md) | 3 Markdown runbooks | none | none | 0 | 22 (10/5/7) | 10/22 → **14/22** | 3/7 | ✓ · ✓ · ↩ | `not_ready` |
 <!-- RESULTS:END -->
 
@@ -51,7 +52,7 @@ the judge, via Ollama). No paid API, no hand-written test cases, no tuning to th
 artifact (requirements, groundability report, agent definition, eval set, per-iteration logs with diffs, scorecards, LLM
 usage) is committed in [`artifacts/`](artifacts).</sub>
 
-**No 100% here, on purpose.** These are 3B models; the reports explain every failure. The weakest area is refusal
+**No 100% here, on purpose.** These are 3B models; the reports explain every failure. The parts demo is the weakest: a 3B agent driving table lookups and arithmetic over 150 rows is at the edge of what that size can do, and its report breaks down exactly where. The weakest area is refusal
 discipline (the small agent answers some questions it should decline), and the reports say so in their
 *"What still fails and why"* tables. Earlier runs that exposed factory bugs are kept under `artifacts/*/_previous_runs/`
 with notes in each `metadata.json`, so nothing was cherry-picked.
@@ -60,6 +61,7 @@ What the factory got right on its own:
 
 <!-- HIGHLIGHTS:START -->
 - **Policy demo:** attached **zero tools**, moved *salary bands for each job grade* to refusal, and surfaced **2 verified contradiction(s)** (the planted 5-vs-10-day carry-forward) with quotes from both PDFs.
+- **Parts demo:** attached **`calculator`, `csv_lookup`, `current_datetime`** with justifications tied to requirement ids, and rejected `weather`. Final 6/24.
 - **Unseen fixture:** the optimizer improved dev **7 → 10 → 11** over 2 accepted iteration(s), reverted the rest, and holdout held at 3/7; final 14/22.
 <!-- HIGHLIGHTS:END -->
 

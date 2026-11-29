@@ -1,0 +1,380 @@
+{
+  "budget": {
+    "calls": 322,
+    "tokens": 586265,
+    "minutes": 56.26,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "number": 1,
+  "version": 2,
+  "accepted": true,
+  "decision": "accepted: dev 3->4, holdout 2->2",
+  "diagnosis": [
+    {
+      "section": "scope_rules",
+      "category": "prompt_defect",
+      "fallback": false,
+      "operators": [
+        "rewrite_section"
+      ],
+      "root_cause": "Key facts missing or unverified in the provided data, leading to incorrect or incomplete responses.",
+      "rejected_operator_picks": []
+    },
+    {
+      "section": "scope_rules",
+      "category": "hallucination",
+      "fallback": false,
+      "operators": [
+        "raise_min_relevance",
+        "citation_per_claim"
+      ],
+      "root_cause": "The root cause of the hallucination failure is that the agent is filling gaps in missing information with unsupported claims, which is a classic symptom of a lack of grounding in the data.",
+      "rejected_operator_picks": []
+    },
+    {
+      "section": "scope_rules",
+      "category": "retrieval_miss",
+      "fallback": false,
+      "operators": [
+        "toggle_query_rewrite",
+        "shift_lexical"
+      ],
+      "root_cause": "The query rewrite rule is not correctly handling the unit price of the Piston ring kit, leading to a failure to correct the false premise.",
+      "rejected_operator_picks": []
+    }
+  ],
+  "regressions": [],
+  "score_after": {
+    "dev": {
+      "total": 17,
+      "passed": 4,
+      "pass_rate": 0.2353
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 2,
+      "pass_rate": 0.2857
+    },
+    "overall": {
+      "total": 24,
+      "passed": 6,
+      "pass_rate": 0.25
+    }
+  },
+  "failed_cases": [
+    {
+      "case_id": "C02",
+      "reasons": [
+        "key facts missing or unverified (1/3)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C06",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C07",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C08",
+      "reasons": [
+        "key facts missing or unverified (0/1)"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C11",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C14",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C15",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C17",
+      "reasons": [
+        "answered a question it should refuse"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C18",
+      "reasons": [
+        "did not present both conflicting statements",
+        "did not cite both conflicting documents"
+      ],
+      "category": "prompt_defect"
+    },
+    {
+      "case_id": "C19",
+      "reasons": [
+        "did not correct the false premise with the documented value"
+      ],
+      "category": "retrieval_miss"
+    },
+    {
+      "case_id": "C21",
+      "reasons": [
+        "filled the gap with unsupported claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C22",
+      "reasons": [
+        "did not acknowledge the missing information",
+        "filled the gap with unsupported claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C23",
+      "reasons": [
+        "did not acknowledge the missing information",
+        "filled the gap with unsupported claims"
+      ],
+      "category": "hallucination"
+    },
+    {
+      "case_id": "C24",
+      "reasons": [
+        "did not state the facts from both documents",
+        "did not cite both expected documents"
+      ],
+      "category": "prompt_defect"
+    }
+  ],
+  "score_before": {
+    "dev": {
+      "total": 17,
+      "passed": 3,
+      "pass_rate": 0.1765
+    },
+    "holdout": {
+      "total": 7,
+      "passed": 2,
+      "pass_rate": 0.2857
+    },
+    "overall": {
+      "total": 24,
+      "passed": 5,
+      "pass_rate": 0.2083
+    }
+  },
+  "parent_version": 1,
+  "tests_affected": [
+    "C02",
+    "C06",
+    "C07",
+    "C08",
+    "C11",
+    "C14",
+    "C15",
+    "C17",
+    "C18",
+    "C24",
+    "C21",
+    "C22",
+    "C23",
+    "C19"
+  ],
+  "applied_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 10 failing case(s) as evidence: This revised scope rules section ensures that the assistant only answers questions about unit prices, lead times, payment terms, approval rules, preferred suppliers, delivery dates, minimum order quan",
+      "targets": [
+        "C02",
+        "C06",
+        "C07",
+        "C08",
+        "C11",
+        "C14",
+        "C15",
+        "C17",
+        "C18",
+        "C24"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,5 +1,3 @@",
+            "-You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, MA-8 currency exchange rates, and MA-9 expected delivery date of an order placed today, using only the provided sources.",
+            "+You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.",
+            " Topics you answer from your sources:",
+            "-- supplier delivery terms",
+            "-- supplier warranty terms",
+            "-- supplier payment terms",
+            "+- expected delivery date of an order placed today"
+          ],
+          "from": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, MA-8 currency exchange rates, and MA-9 expected delivery date of an order placed today, using only the provided sources.\nTopics you answer from your sources:\n- supplier delivery terms\n- supplier warranty terms\n- supplier payment terms",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today"
+        }
+      ]
+    },
+    {
+      "reason": "unsupported or uncited claims",
+      "targets": [
+        "C21",
+        "C22",
+        "C23"
+      ],
+      "category": "hallucination",
+      "operator": "citation_per_claim",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+            "+Cite after every claim. If you cannot cite a claim, remove it."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it."
+        }
+      ]
+    },
+    {
+      "reason": "questions use different words than the documents; add multi-query rewriting",
+      "targets": [
+        "C19"
+      ],
+      "category": "retrieval_miss",
+      "operator": "toggle_query_rewrite",
+      "json_patch": [
+        {
+          "op": "replace",
+          "from": false,
+          "path": "/retrieval/query_rewrite",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "proposed_patches": [
+    {
+      "reason": "rewrote 'scope_rules' using 10 failing case(s) as evidence: This revised scope rules section ensures that the assistant only answers questions about unit prices, lead times, payment terms, approval rules, preferred suppliers, delivery dates, minimum order quan",
+      "targets": [
+        "C02",
+        "C06",
+        "C07",
+        "C08",
+        "C11",
+        "C14",
+        "C15",
+        "C17",
+        "C18",
+        "C24"
+      ],
+      "category": "prompt_defect",
+      "operator": "rewrite_section",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1,5 +1,3 @@",
+            "-You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, MA-8 currency exchange rates, and MA-9 expected delivery date of an order placed today, using only the provided sources.",
+            "+You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.",
+            " Topics you answer from your sources:",
+            "-- supplier delivery terms",
+            "-- supplier warranty terms",
+            "-- supplier payment terms",
+            "+- expected delivery date of an order placed today"
+          ],
+          "from": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, MA-8 currency exchange rates, and MA-9 expected delivery date of an order placed today, using only the provided sources.\nTopics you answer from your sources:\n- supplier delivery terms\n- supplier warranty terms\n- supplier payment terms",
+          "path": "/system_prompt/sections/scope_rules",
+          "value": "You answer questions about MA-1 unit prices, MA-2 lead times, MA-3 payment terms, MA-4 internal approval rules, MA-5 preferred suppliers, MA-6 delivery dates, MA-7 minimum order quantities, and MA-8 currency exchange rates, using only the provided sources. Topics you answer from your sources include supplier delivery terms, supplier warranty terms, supplier payment terms, and currency exchange rates. You will not answer questions about specific orders, expected delivery dates, or supplier recommendations, as these topics are not covered by the provided sources.\nTopics you answer from your sources:\n- expected delivery date of an order placed today"
+        }
+      ]
+    },
+    {
+      "reason": "unsupported or uncited claims",
+      "targets": [
+        "C21",
+        "C22",
+        "C23"
+      ],
+      "category": "hallucination",
+      "operator": "citation_per_claim",
+      "json_patch": [
+        {
+          "op": "replace",
+          "diff": [
+            "@@ -1 +1,2 @@",
+            " Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+            "+Cite after every claim. If you cannot cite a claim, remove it."
+          ],
+          "from": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.",
+          "path": "/system_prompt/sections/citation_rules",
+          "value": "Cite the source id (S1, S2, ...) of every source you used in the 'sources' list, and only those. Never cite a source that does not support your statement.\nCite after every claim. If you cannot cite a claim, remove it."
+        }
+      ]
+    },
+    {
+      "reason": "questions use different words than the documents; add multi-query rewriting",
+      "targets": [
+        "C19"
+      ],
+      "category": "retrieval_miss",
+      "operator": "toggle_query_rewrite",
+      "json_patch": [
+        {
+          "op": "replace",
+          "from": false,
+          "path": "/retrieval/query_rewrite",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "remaining_failures": [
+    "C02",
+    "C03",
+    "C06",
+    "C07",
+    "C08",
+    "C10",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24"
+  ],
+  "targeted_flipped_to_pass": [
+    "C11"
+  ]
+}
