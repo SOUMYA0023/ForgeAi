@@ -7,7 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.core.config import get_settings
 from app.factory.context import BuildContext, StageFailed
-from app.factory.groundability import TOOL_MATCH_SIM, signal_vectors
+from app.factory.groundability import CSV_COLUMNS_SIM, TOOL_MATCH_SIM, signal_vectors, table_description
 from app.factory.requirements import requirement_index
 from app.ingestion.embedder import cosine, embed
 from app.llm.structured import generate_structured
@@ -116,7 +116,8 @@ def enforce_sections(sections: dict, req: dict) -> tuple[dict, list[str]]:
     return sections, notes
 
 
-async def select_tools(ctx: BuildContext, req: dict, has_csv: bool, ground: dict) -> dict:
+async def select_tools(ctx: BuildContext, req: dict, has_csv: bool, ground: dict, csv_docs: list | None = None) -> dict:
+    csv_docs = csv_docs or []
     idx = requirement_index(req)
     proposals, meta = await generate_structured(
         "generator/tools",
@@ -133,7 +134,7 @@ async def select_tools(ctx: BuildContext, req: dict, has_csv: bool, ground: dict
     for c in ground.get("capabilities", []) + ground.get("live_data", []):
         if c.get("tool") and not any(x["name"] == c["tool"] for x in candidates):
             text = c.get("capability") or c.get("need")
-            candidates.append({"name": c["tool"], "justification": f"Requirement {c['id']} ('{text}') needs it: {c['detail']}", "requirement_ref": c["id"], "source": "signal_match"})
+            candidates.append({"name": c["tool"], "justification": f"Requirement {c['id']} ('{text}') needs it: {c['detail']}", "requirement_ref": c["id"], "source": "csv_columns" if "columns of the table" in c["detail"] else "signal_match"})
 
     sig_vecs = await signal_vectors()
     selected, rejected = [], []
@@ -163,6 +164,13 @@ async def select_tools(ctx: BuildContext, req: dict, has_csv: bool, ground: dict
             ids = [k for k in idx if not k.startswith("MR-")]
             vecs = await embed([idx[k] for k in ids])
             sims = {k: max(cosine(v, sv) for _, sv in sig_vecs[name]) for k, v in zip(ids, vecs)}
+            if name == "csv_lookup" and csv_docs:
+                # A lookup over the agent's own table also counts when the requirement names the table's columns
+                tvecs = await embed([table_description(d) for d in csv_docs])
+                for k, v in zip(ids, vecs):
+                    tsim = max(cosine(v, tv) for tv in tvecs)
+                    if tsim >= CSV_COLUMNS_SIM:
+                        sims[k] = max(sims[k], TOOL_MATCH_SIM)
             best_ref = max(sims, key=sims.get)
             if sims.get(ref, 0) >= TOOL_MATCH_SIM - 0.02:
                 cand["signal_similarity"] = round(sims[ref], 3)
@@ -207,7 +215,7 @@ async def run(ctx: BuildContext) -> dict:
     for n in notes:
         await ctx.emit(f"Code guarantee: {n}.")
 
-    tool_cfg = await select_tools(ctx, req, has_csv, ground)
+    tool_cfg = await select_tools(ctx, req, has_csv, ground, [d for d in ingest["documents"] if d.get("csv_header")])
     for t in tool_cfg["selected"]:
         await ctx.emit(f"Attached tool '{t['name']}' for {t['requirement_ref']}: {t['justification'][:140]}", kind="tool")
     for t in tool_cfg["rejected"]:

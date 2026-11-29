@@ -127,6 +127,7 @@ class CsvLookupTool(Tool):
         "compare values across many rows",
         "find the cheapest or fastest option in tabular data",
         "exact figures from a spreadsheet",
+        "look up items by a category or attribute",
     ]
     requirements = {"requires_csv": True}
     timeout_s = 5.0

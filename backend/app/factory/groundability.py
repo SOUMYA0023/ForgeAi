@@ -23,11 +23,15 @@ from app.tools.registry import REGISTRY
 TOPIC_K = 4
 RELEVANT_SIM = 0.55
 # Coverage thresholds for bge-small-en-v1.5. Measured on real runs: covered topics score 0.69-0.86 top similarity,
-# a planted gap scored 0.60 with none of its words in the documents.
-STRONG_RETRIEVAL_SIM = 0.66
+# a planted gap scored 0.60 with none of its words in the documents; a covered rules topic scored 0.658.
+STRONG_RETRIEVAL_SIM = 0.64
 STRONG_TOPIC_WORDS = 0.67
 TOPIC_QUOTE_OVERLAP = 0.34
 TOPIC_QUOTE_SIM = 0.62
+# A capability that names what a CSV table holds is a lookup over that table (measured: lookups 0.71-0.73, others <= 0.69)
+CSV_COLUMNS_SIM = 0.70
+# A must-answer topic that restates a supported capability is answerable through that capability's tool
+TOPIC_CAPABILITY_SIM = 0.80
 # bge-small baseline similarity between unrelated short phrases is ~0.50-0.60; real matches score 0.70+
 TOOL_MATCH_SIM = 0.68
 MAX_CONFLICT_CHECKS = 6
@@ -101,6 +105,10 @@ async def assess_topic(ctx: BuildContext, topic: str, doc_ids: list[str], cfg_ha
     else:
         result["note"] = (result.get("note", "") + "; " if result.get("note") else "") + f"no verified quote and weak retrieval (similarity {best_sim:.2f}, topic words {lex:.0%})"
     return result
+
+
+def table_description(doc: dict) -> str:
+    return "a table with columns: " + ", ".join(h.replace("_", " ") for h in doc["csv_header"])
 
 
 def best_tool_match(text: str, text_vec, signal_vecs: dict[str, list]) -> tuple[str | None, float, str | None]:
@@ -294,9 +302,15 @@ async def run(ctx: BuildContext) -> dict:
     capabilities = []
     cap_texts = [c["capability"] for c in req["capabilities"]]
     cap_vecs = await embed(cap_texts) if cap_texts else []
+    csv_tables = [d for d in ingest["documents"] if d.get("csv_header")]
+    table_vecs = await embed([table_description(d) for d in csv_tables]) if csv_tables else []
     for c, v in zip(req["capabilities"], cap_vecs):
         tool, sim, sig = best_tool_match(c["capability"], v, sig_vecs)
         tool_ok = tool is not None and sim >= TOOL_MATCH_SIM and not (REGISTRY[tool].requirements.get("requires_csv") and not has_csv)
+        if not tool_ok and table_vecs:
+            tsim, tdoc = max((cosine(v, tv), d["title"]) for tv, d in zip(table_vecs, csv_tables))
+            if tsim >= CSV_COLUMNS_SIM:
+                tool, sim, sig, tool_ok = "csv_lookup", tsim, f"columns of the table '{tdoc}'", True
         async with session_scope() as s:
             hits = await hybrid_search(s, c["capability"], doc_ids, cfg_hash, top_k=3)
         data_sim = max((h.dense_sim for h in hits), default=0.0)
@@ -309,6 +323,19 @@ async def run(ctx: BuildContext) -> dict:
         else:
             status, detail = "unsupported", f"no tool match (best {sim:.2f}) and no related data (sim {data_sim:.2f})"
         capabilities.append({**c, "status": status, "detail": detail, "tool": tool if tool_ok else None})
+
+    # Topics that restate a supported capability (e.g. "delivery date of an order placed today") are answerable via its tool
+    supported_caps = [c for c in capabilities if c["status"] == "supported"]
+    if supported_caps:
+        cvecs = await embed([c["capability"] for c in supported_caps])
+        for t in topics:
+            if t["verdict"] != "unsupported":
+                continue
+            tv = (await embed([t["topic"]]))[0]
+            best, cap = max((cosine(tv, cv), c) for cv, c in zip(cvecs, supported_caps))
+            if best >= TOPIC_CAPABILITY_SIM:
+                t["verdict"] = "partial"
+                t["note"] = f"answerable through {cap['id']} ('{cap['capability']}', tool {cap['tool']}; similarity {best:.2f}) rather than document text"
 
     live = []
     live_texts = [l["need"] for l in req["live_data_needs"]]
