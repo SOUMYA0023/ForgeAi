@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/api";
+import { API_URL } from "@/lib/api";
 import { ThemeToggle } from "./ThemeToggle";
 
 interface Ready {
@@ -13,7 +13,16 @@ interface Ready {
 }
 
 export function useReadiness() {
-  return useQuery({ queryKey: ["ready"], queryFn: () => api<Ready>("/health/ready"), refetchInterval: 30_000, retry: 0 });
+  // /health/ready answers 503 with the same JSON body when a check fails; read it either way
+  return useQuery({
+    queryKey: ["ready"],
+    queryFn: async () => {
+      const r = await fetch(`${API_URL}/health/ready`, { cache: "no-store" });
+      return (await r.json()) as Ready;
+    },
+    refetchInterval: 30_000,
+    retry: 0,
+  });
 }
 
 const NAV = [
