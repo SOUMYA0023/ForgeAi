@@ -13,7 +13,7 @@ from sqlalchemy import select
 from app.db.models import Chunk
 from app.db.session import session_scope
 from app.factory.context import BuildContext, StageFailed
-from app.factory.verify import quote_in
+from app.factory.verify import overlap_ratio, quote_in
 from app.ingestion.embedder import cosine, embed
 from app.llm.prompts import truncate
 from app.llm.structured import generate_structured
@@ -22,6 +22,12 @@ from app.tools.registry import REGISTRY
 
 TOPIC_K = 4
 RELEVANT_SIM = 0.55
+# Coverage thresholds for bge-small-en-v1.5. Measured on real runs: covered topics score 0.69-0.86 top similarity,
+# a planted gap scored 0.60 with none of its words in the documents.
+STRONG_RETRIEVAL_SIM = 0.66
+STRONG_TOPIC_WORDS = 0.67
+TOPIC_QUOTE_OVERLAP = 0.34
+TOPIC_QUOTE_SIM = 0.62
 # bge-small baseline similarity between unrelated short phrases is ~0.50-0.60; real matches score 0.70+
 TOOL_MATCH_SIM = 0.68
 MAX_CONFLICT_CHECKS = 6
@@ -47,9 +53,22 @@ def _passages(chunks: list[RetrievedChunk]) -> str:
 
 
 async def assess_topic(ctx: BuildContext, topic: str, doc_ids: list[str], cfg_hash: str) -> dict:
+    """The model only extracts; code decides.
+
+    supported   = the model copied a sentence that code finds in a retrieved chunk AND that is about the topic
+    partial     = no verified quote, but retrieval evidence is strong (similarity or topic words present)
+    unsupported = neither the model nor retrieval found anything; only then does a topic move to refusal
+    A small judge saying "nothing here" is never enough on its own to exclude a topic.
+    """
     async with session_scope() as s:
         chunks = await hybrid_search(s, topic, doc_ids, cfg_hash, top_k=TOPIC_K)
-    result = {"topic": topic, "verdict": "unsupported", "verified": False, "quote": None, "document": None, "document_id": None, "chunk_id": None, "retrieved": [{"chunk_id": c.chunk_id, "document_id": c.document_id, "document": c.document, "sim": c.dense_sim} for c in chunks]}
+    best_sim = max((c.dense_sim for c in chunks), default=0.0)
+    lex = max((overlap_ratio(topic, c.text) for c in chunks), default=0.0)
+    result = {
+        "topic": topic, "verdict": "unsupported", "verified": False, "quote": None, "document": None, "document_id": None, "chunk_id": None,
+        "best_sim": round(best_sim, 3), "topic_word_coverage": round(lex, 2),
+        "retrieved": [{"chunk_id": c.chunk_id, "document_id": c.document_id, "document": c.document, "sim": c.dense_sim} for c in chunks],
+    }
     if not chunks:
         result["note"] = "no chunks retrieved"
         return result
@@ -57,31 +76,30 @@ async def assess_topic(ctx: BuildContext, topic: str, doc_ids: list[str], cfg_ha
         "groundability/coverage", Coverage, role="judge", temperature=0, max_tokens=400,
         topic=topic, passages=_passages(chunks), fallback=lambda: Coverage(verdict="unverified", missing="judge output unusable"),
     )
-    if meta.get("fallback"):
-        # The judge gave nothing usable: that is not evidence the topic is unsupported
-        result.update(verdict="unverified", note="judge output was unusable after repair; topic kept as must-answer, not assessed")
-        return result
-    verdict = cov.verdict.strip().lower()
-    if verdict not in ("supported", "partial", "unsupported"):
-        verdict = "unsupported"
-    result["model_verdict"] = verdict
-    result["missing"] = cov.missing
-    if verdict in ("supported", "partial"):
-        # Code verifies the quote: named passage first, then any retrieved passage
+    result["model_verdict"] = "unusable" if meta.get("fallback") else cov.verdict.strip().lower()
+    quote = (cov.quote or "").strip()
+    if quote and quote.upper() != "NONE" and not meta.get("fallback"):
         idx = None
         if cov.source and cov.source.upper().lstrip("P").isdigit():
             idx = int(cov.source.upper().lstrip("P")) - 1
         order = ([idx] if idx is not None and 0 <= idx < len(chunks) else []) + [i for i in range(len(chunks)) if i != idx]
+        rel = overlap_ratio(topic, quote)
+        qsim = cosine(*(await embed([topic, quote]))) if rel < TOPIC_QUOTE_OVERLAP else 1.0
         for i in order:
-            ok, method = quote_in(cov.quote, chunks[i].text)
-            if ok:
+            ok, method = quote_in(quote, chunks[i].text)
+            if ok and (rel >= TOPIC_QUOTE_OVERLAP or qsim >= TOPIC_QUOTE_SIM):
                 c = chunks[i]
-                result.update(verdict=verdict, verified=True, quote=cov.quote, verify_method=method, document=c.document, document_id=c.document_id, chunk_id=c.chunk_id)
+                result.update(verdict="supported", verified=True, quote=quote, verify_method=method, document=c.document, document_id=c.document_id, chunk_id=c.chunk_id)
                 return result
-        # Unverifiable quote: never trust a "supported" claim without evidence
-        result["verdict"] = "partial" if verdict == "supported" and max(c.dense_sim for c in chunks) >= RELEVANT_SIM else "unsupported"
-        result["note"] = f"model claimed '{verdict}' but its quote was not found in the passages; downgraded"
-        result["unverified_quote"] = cov.quote[:300]
+        result["unverified_quote"] = quote[:300]
+        result["note"] = "the judge's quote was not found in the passages or is not about the topic"
+    if best_sim >= STRONG_RETRIEVAL_SIM or lex >= STRONG_TOPIC_WORDS:
+        result["verdict"] = "partial"
+        result["note"] = (result.get("note", "") + "; " if result.get("note") else "") + (
+            f"retrieval evidence is strong (similarity {best_sim:.2f}, topic words {lex:.0%}) so the topic stays answerable with a caution"
+        )
+    else:
+        result["note"] = (result.get("note", "") + "; " if result.get("note") else "") + f"no verified quote and weak retrieval (similarity {best_sim:.2f}, topic words {lex:.0%})"
     return result
 
 
@@ -266,9 +284,9 @@ async def run(ctx: BuildContext) -> dict:
             return r
 
     topics = list(await asyncio.gather(*[one(m) for m in req["must_answer"]]))
-    unverified = [t for t in topics if t["verdict"] == "unverified"]
-    if topics and len(unverified) * 2 > len(topics):
-        raise StageFailed(f"the judge model gave no usable verdict for {len(unverified)} of {len(topics)} topics; refusing to guess coverage")
+    unusable = [t for t in topics if t.get("model_verdict") == "unusable"]
+    if unusable:
+        await ctx.emit(f"The judge gave no usable output for {len(unusable)} of {len(topics)} topic(s); those verdicts rest on retrieval evidence alone.", level="warning")
     for t in topics:
         await ctx.emit(f"{t['id']} '{t['topic']}': {t['verdict']}" + (f" (quote verified in {t['document']})" if t.get("verified") else ""), kind="groundability", payload={"topic": t["topic"], "verdict": t["verdict"]})
 

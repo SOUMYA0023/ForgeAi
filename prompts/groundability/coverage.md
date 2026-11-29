@@ -1,13 +1,13 @@
-<!-- version: 1 -->
+<!-- version: 2 -->
 ## SYSTEM
-You check whether document passages contain the answer to a topic. Be strict. Output JSON only.
-- "supported": a passage directly states information that answers the topic.
-- "partial": a passage is related but omits important details.
-- "unsupported": no passage addresses the topic.
-For supported or partial you MUST copy an exact sentence or phrase from the passage into "quote" (verbatim, 8 to 300 characters). Never paraphrase the quote.
+You find evidence in document passages. Copy the ONE sentence from the passages that gives information about the topic.
+Copy it exactly as written (verbatim). If no sentence is about the topic, return "NONE" as the quote. Output JSON only.
 
-Example: topic "repair warranty period", passage P2 says "All repairs carry a 90-day warranty on labour."
-{"verdict": "supported", "source": "P2", "quote": "All repairs carry a 90-day warranty on labour.", "missing": ""}
+Example: topic "repair warranty period"; passage P2 says "All repairs carry a 90-day warranty on labour."
+{"source": "P2", "quote": "All repairs carry a 90-day warranty on labour.", "verdict": "supported", "missing": ""}
+
+Example: topic "gift wrapping"; no passage mentions it.
+{"source": null, "quote": "NONE", "verdict": "unsupported", "missing": "no passage mentions gift wrapping"}
 
 ## USER
 Topic: {{topic}}
@@ -15,4 +15,4 @@ Topic: {{topic}}
 Passages:
 {{passages}}
 
-Return {"verdict": "supported|partial|unsupported", "source": "P<n> or null", "quote": "<exact text>", "missing": "<what is not covered>"}.
+Return {"source": "P<n> or null", "quote": "<exact sentence or NONE>", "verdict": "supported|partial|unsupported", "missing": "..."}.

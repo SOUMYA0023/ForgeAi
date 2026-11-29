@@ -7,6 +7,8 @@ from app.factory.context import BuildContext
 from app.factory.intake import inventory_text
 from app.llm.structured import generate_structured
 
+MAX_MUST_ANSWER = 12
+
 
 class RequirementsDraft(BaseModel):
     agent_name: str = Field(..., min_length=2, max_length=80)
@@ -41,7 +43,8 @@ def _fallback(brief: str, inventory: list[dict]):
 
 def with_ids(draft: RequirementsDraft, intake: dict) -> dict:
     req = draft.model_dump()
-    req["must_answer"] = [{"id": f"MA-{i + 1}", "topic": t} for i, t in enumerate(dict.fromkeys(draft.must_answer))]
+    # Cap the topic list: small models sometimes list every section heading, which multiplies checks without adding signal
+    req["must_answer"] = [{"id": f"MA-{i + 1}", "topic": t} for i, t in enumerate(list(dict.fromkeys(draft.must_answer))[:MAX_MUST_ANSWER])]
     req["capabilities"] = [{"id": f"CAP-{i + 1}", "capability": t} for i, t in enumerate(dict.fromkeys(draft.capabilities))]
     req["must_refuse"] = [{"id": f"MR-{i + 1}", "topic": t, "reason": "requested by brief or intake"} for i, t in enumerate(dict.fromkeys(draft.must_refuse))]
     req["live_data_needs"] = [{"id": f"LD-{i + 1}", "need": t} for i, t in enumerate(dict.fromkeys(draft.live_data_needs))]

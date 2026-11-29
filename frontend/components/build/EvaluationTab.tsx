@@ -17,7 +17,7 @@ export function Metrics({ s }: { s: Scores }) {
     ["Holdout", `${s.by_split.holdout?.passed ?? 0}/${s.by_split.holdout?.total ?? 0}`],
     ["Fact recall", pct(s.fact_recall)],
     ["Citation precision", pct(s.citation_precision)],
-    ["Groundedness", pct(s.groundedness_rate)],
+    ["Grounded claims", pct(s.groundedness_rate)],
     ["Refusal accuracy", pct(s.refusal_accuracy)],
     ["False refusals", pct(s.false_refusal_rate)],
   ];
@@ -25,7 +25,7 @@ export function Metrics({ s }: { s: Scores }) {
     <dl className="grid grid-cols-2 border-l border-t border-rule sm:grid-cols-4 lg:grid-cols-8">
       {items.map(([k, v]) => (
         <div key={k} className="border-b border-r border-rule bg-sheet px-3 py-2">
-          <dt className="label">{k}</dt>
+          <dt className="label break-words leading-tight">{k}</dt>
           <dd className="mt-1 font-mono text-lg tabular">{v}</dd>
         </div>
       ))}

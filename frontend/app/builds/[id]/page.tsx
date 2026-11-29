@@ -150,7 +150,7 @@ export default function BuildPage() {
           tiles={tiles}
           iterations={iterations}
           height={200}
-          caption={`${connected ? "live" : active ? "reconnecting" : "replay"} · ${b.documents.length} document(s) · ${tiles.length} case result(s) on the belt`}
+          caption={`${!active ? "finished" : connected ? "live" : "reconnecting"} · ${b.documents.length} document(s) · ${tiles.length} case result(s) on the belt`}
         />
         <div className="mt-3">
           <StageLine stations={stations} />

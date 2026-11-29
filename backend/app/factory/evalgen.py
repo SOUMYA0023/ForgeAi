@@ -28,6 +28,9 @@ HOLDOUT_FRACTION = 0.3
 DUP_COSINE = 0.9
 # Share of the question's content words a quote must contain to count as an answer to it
 ANSWER_QUOTE_RELEVANCE = 0.4
+# Question-to-fact cosine (bge-small) a key fact needs to count as answering the question.
+# Measured: answering facts 0.76-0.92, same-passage-but-unrelated facts 0.59-0.69.
+FACT_QUESTION_SIM = 0.72
 
 
 class AnswerableDraft(BaseModel):
@@ -143,8 +146,18 @@ async def gen_answerable(chunk: ChunkRow, scope: str) -> tuple[dict | None, dict
         fact_log.append({"fact": f, "verified": good, "method": how})
         if good:
             facts.append(f)
+    if facts:
+        # Each kept fact must answer the question, not merely come from the same passage
+        vecs = await embed([draft.question] + facts)
+        on_topic = []
+        for f, v in zip(facts, vecs[1:]):
+            sim = cosine(vecs[0], v)
+            next(x for x in fact_log if x["fact"] == f)["question_similarity"] = round(sim, 3)
+            if sim >= FACT_QUESTION_SIM:
+                on_topic.append(f)
+        facts = on_topic
     if not facts:
-        return None, {**log, "dropped": "no key fact supported by the quote", "facts": fact_log}
+        return None, {**log, "dropped": "no key fact both supported by the quote and answering the question", "facts": fact_log}
     if len(draft.question.strip()) < 15:
         return None, {**log, "dropped": "question too short"}
     if leaks_answer(draft.question, facts, draft.supporting_quote):

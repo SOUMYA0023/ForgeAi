@@ -78,11 +78,27 @@ async def test_empty_judge_output_never_counts_as_unsupported(monkeypatch):
             return False
 
     monkeypatch.setattr(groundability, "session_scope", lambda: S())
+    async def fake_embed(texts):
+        return [[1.0, 0.0] for _ in texts]
+
+    monkeypatch.setattr(groundability, "embed", fake_embed)
     r = await groundability.assess_topic(None, "temporary password validity", ["d1"], "h")
-    assert r["verdict"] == "unverified"
+    # strong retrieval (0.8) keeps the topic answerable even though the judge said nothing
+    assert r["verdict"] == "partial" and r["model_verdict"] == "unusable"
     req = {"must_answer": [{"id": "MA-1", "topic": "x"}], "must_refuse": [], "capabilities": [], "acknowledge_gaps": [], "conflict_rules": [], "risks": []}
     final, _ = groundability.apply_consequences(req, [{**r, "id": "MA-1", "topic": "x"}], [], [], [], [])
     assert final["must_answer"] and not final["must_refuse"]
+
+    # weak retrieval and no quote: only then is a topic unsupported
+    async def weak(*a, **k):
+        from app.retrieval.search import RetrievedChunk
+
+        return [RetrievedChunk("c1", "d1", "Doc", "doc.md", None, None, None, None, "Office opening hours are 8 to 5.", 0.41, 0.0, 0.01)]
+
+    monkeypatch.setattr(groundability, "hybrid_search", weak)
+    fake.set_responder("groundability/coverage", {"source": None, "quote": "NONE", "verdict": "unsupported"})
+    r2 = await groundability.assess_topic(None, "salary bands per grade", ["d1"], "h")
+    assert r2["verdict"] == "unsupported"
     get_settings.cache_clear()
 
 

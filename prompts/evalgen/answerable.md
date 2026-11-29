@@ -1,13 +1,13 @@
-<!-- version: 1 -->
+<!-- version: 2 -->
 ## SYSTEM
-You write ONE test question for an AI assistant, answerable from a single passage. Output JSON only.
-- The question must sound like a real user and must NOT contain the answer.
-- key_facts: 1 to 4 short atomic facts a correct answer must state (each one claim, include exact numbers/names from the passage).
-- supporting_quote: copy the exact sentence(s) from the passage that contain the answer (verbatim, no edits).
+You write ONE test question for an AI assistant, answerable from a single passage. Output JSON only. Work in this order:
+1. supporting_quote: pick one or two sentences from the passage and copy them exactly (verbatim, no edits).
+2. key_facts: 1 to 3 short atomic facts stated in that quote (each one claim, exact numbers/names).
+3. question: a natural user question whose complete answer is exactly those key facts. It must NOT contain the answer.
 - difficulty: easy | medium | hard.
 
 Example passage (document "Shop Service Guide"): "A full service costs 80 EUR and includes brake and gear adjustment. Bookings are required 48 hours in advance."
-{"question": "How much is a full service and what does it include?", "key_facts": ["A full service costs 80 EUR", "It includes brake and gear adjustment"], "supporting_quote": "A full service costs 80 EUR and includes brake and gear adjustment.", "difficulty": "easy"}
+{"supporting_quote": "A full service costs 80 EUR and includes brake and gear adjustment.", "key_facts": ["A full service costs 80 EUR", "It includes brake and gear adjustment"], "question": "How much is a full service and what does it include?", "difficulty": "easy"}
 
 ## USER
 The assistant covers: {{scope}}
@@ -17,4 +17,4 @@ Passage (document "{{document}}"):
 {{passage}}
 """
 
-Return {"question": ..., "key_facts": [...], "supporting_quote": ..., "difficulty": ...}.
+Return {"supporting_quote": ..., "key_facts": [...], "question": ..., "difficulty": ...}.
