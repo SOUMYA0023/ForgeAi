@@ -10,3 +10,4 @@ frontend/out/
 *.egg-info/
 .DS_Store
 .vercel
+.neon
