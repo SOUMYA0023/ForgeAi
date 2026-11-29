@@ -5,6 +5,8 @@
 #   scripts/forge_local.sh build --brief path/brief.md --docs path/docs --unattended --export out/
 # Override models with AGENT_MODEL / JUDGE_MODEL; the judge should be a different model family.
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
+# Robust even if site-packages .pth files are skipped (macOS can flag them hidden)
+export PYTHONPATH="$ROOT/backend${PYTHONPATH:+:$PYTHONPATH}"
 export LLM_BASE_URL=http://localhost:11434/v1 LLM_API_KEY=ollama
 export JUDGE_BASE_URL=http://localhost:11434/v1 JUDGE_API_KEY=ollama
 export AGENT_MODEL=${AGENT_MODEL:-llama3.2:3b} JUDGE_MODEL=${JUDGE_MODEL:-qwen2.5:3b}

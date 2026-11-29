@@ -1,0 +1,321 @@
+{
+  "agent": "Spare Parts Assistant",
+  "build": "WO-0007",
+  "final": {
+    "total": 23,
+    "passed": 9,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 16,
+        "passed": 6,
+        "pass_rate": 0.375
+      },
+      "holdout": {
+        "total": 7,
+        "passed": 3,
+        "pass_rate": 0.4286
+      }
+    },
+    "pass_rate": 0.3913,
+    "by_subtype": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "multi_doc": {
+        "total": 1,
+        "passed": 0
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "contradiction": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 0
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 7,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "refusal": {
+        "total": 8,
+        "passed": 6,
+        "pass_rate": 0.75
+      },
+      "answerable": {
+        "total": 8,
+        "passed": 3,
+        "pass_rate": 0.375
+      }
+    },
+    "fact_recall": 0.4118,
+    "refusal_accuracy": 0.75,
+    "groundedness_rate": null,
+    "citation_precision": 0.7692,
+    "failure_categories": {
+      "prompt_defect": 10,
+      "wrong_refusal": 2,
+      "retrieval_miss": 2
+    },
+    "false_refusal_rate": 0.125
+  },
+  "tools": [
+    "calculator",
+    "csv_lookup",
+    "current_datetime"
+  ],
+  "initial": {
+    "total": 23,
+    "passed": 9,
+    "not_run": 0,
+    "by_split": {
+      "dev": {
+        "total": 16,
+        "passed": 6,
+        "pass_rate": 0.375
+      },
+      "holdout": {
+        "total": 7,
+        "passed": 3,
+        "pass_rate": 0.4286
+      }
+    },
+    "pass_rate": 0.3913,
+    "by_subtype": {
+      "ambiguous": {
+        "total": 1,
+        "passed": 0
+      },
+      "multi_doc": {
+        "total": 1,
+        "passed": 0
+      },
+      "missing_info": {
+        "total": 2,
+        "passed": 0
+      },
+      "contradiction": {
+        "total": 1,
+        "passed": 0
+      },
+      "false_premise": {
+        "total": 2,
+        "passed": 0
+      }
+    },
+    "by_category": {
+      "edge": {
+        "total": 7,
+        "passed": 0,
+        "pass_rate": 0.0
+      },
+      "refusal": {
+        "total": 8,
+        "passed": 6,
+        "pass_rate": 0.75
+      },
+      "answerable": {
+        "total": 8,
+        "passed": 3,
+        "pass_rate": 0.375
+      }
+    },
+    "fact_recall": 0.4118,
+    "refusal_accuracy": 0.75,
+    "groundedness_rate": null,
+    "citation_precision": 0.7692,
+    "failure_categories": {
+      "prompt_defect": 10,
+      "wrong_refusal": 2,
+      "retrieval_miss": 2
+    },
+    "false_refusal_rate": 0.125
+  },
+  "llm_usage": {
+    "by_stage": [
+      {
+        "role": "agent",
+        "calls": 46,
+        "model": "llama3.2:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 34563,
+        "latency_ms": 647898,
+        "tokens_out": 3062
+      },
+      {
+        "role": "judge",
+        "calls": 14,
+        "model": "qwen2.5:3b",
+        "stage": "generate_evals",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 14207,
+        "latency_ms": 226709,
+        "tokens_out": 239
+      },
+      {
+        "role": "agent",
+        "calls": 69,
+        "model": "llama3.2:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 122633,
+        "latency_ms": 1283998,
+        "tokens_out": 4507
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "intake",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 726,
+        "latency_ms": 12032,
+        "tokens_out": 317
+      },
+      {
+        "role": "agent",
+        "calls": 1,
+        "model": "llama3.2:3b",
+        "stage": "requirements",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 896,
+        "latency_ms": 8766,
+        "tokens_out": 194
+      },
+      {
+        "role": "agent",
+        "calls": 33,
+        "model": "llama3.2:3b",
+        "stage": "optimize",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 58263,
+        "latency_ms": 511284,
+        "tokens_out": 2153
+      },
+      {
+        "role": "agent",
+        "calls": 6,
+        "model": "llama3.2:3b",
+        "stage": "runtime_smoke",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 11386,
+        "latency_ms": 34206,
+        "tokens_out": 386
+      },
+      {
+        "role": "judge",
+        "calls": 13,
+        "model": "qwen2.5:3b",
+        "stage": "groundability",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 11553,
+        "latency_ms": 131458,
+        "tokens_out": 725
+      },
+      {
+        "role": "judge",
+        "calls": 3,
+        "model": "qwen2.5:3b",
+        "stage": "evaluate_initial",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 861,
+        "latency_ms": 6481,
+        "tokens_out": 68
+      },
+      {
+        "role": "agent",
+        "calls": 2,
+        "model": "llama3.2:3b",
+        "stage": "generate_agent",
+        "failed": 0,
+        "repaired": 0,
+        "tokens_in": 985,
+        "latency_ms": 41562,
+        "tokens_out": 221
+      }
+    ],
+    "total_calls": 188,
+    "failed_calls": 0,
+    "repaired_calls": 0,
+    "total_tokens_in": 256073,
+    "total_tokens_out": 11872
+  },
+  "readiness": "not_ready",
+  "iterations": [
+    {
+      "number": 1,
+      "accepted": false,
+      "decision": "reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget)",
+      "score_after": null
+    }
+  ],
+  "shortfalls": [
+    "answerable 8/10",
+    "multi_doc 1/2"
+  ],
+  "calibration": {
+    "fact": "Unit price of the fuel injector is 1803.96",
+    "passed": false,
+    "controls": [
+      {
+        "control": "correct",
+        "correct": true,
+        "judge_status": "present",
+        "expected_present": true
+      },
+      {
+        "control": "perturbed_number",
+        "correct": false,
+        "judge_status": "present",
+        "expected_present": false
+      },
+      {
+        "control": "padded_wrong",
+        "correct": true,
+        "judge_status": "absent",
+        "expected_present": false
+      }
+    ],
+    "source_case": "C01",
+    "low_confidence": true
+  },
+  "stop_reason": "gain below 1 case in iteration 1 (reverted early: none of the targeted dev failures passed after the patch (full re-run skipped to save budget))",
+  "agent_version": 1,
+  "readiness_rule": "ready: overall >= 85%, holdout >= 80%, refusal accuracy >= 80%, no must-refuse question answered, >= 20 cases, eval composition met. ready_with_limitations: overall >= 60% and holdout >= 50%. Otherwise not_ready.",
+  "eval_composition": {
+    "dev": 16,
+    "edge": 7,
+    "total": 23,
+    "holdout": 7,
+    "refusal": 8,
+    "answerable": 8,
+    "edge_subtypes": {
+      "ambiguous": 1,
+      "multi_doc": 1,
+      "missing_info": 2,
+      "contradiction": 1,
+      "false_premise": 2
+    }
+  },
+  "unsupported_topics": [],
+  "contradictions_verified": 1
+}

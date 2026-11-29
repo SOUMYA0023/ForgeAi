@@ -15,6 +15,45 @@ class Filter(BaseModel):
     value: str | float | int
 
 
+_OP_ALIASES = {"==": "=", "eq": "=", "equals": "=", "is": "=", "ne": "!=", "<>": "!=", "lt": "<", "lte": "<=", "gt": ">", "gte": ">=", "like": "contains", "includes": "contains", "has": "contains"}
+_RESERVED = {"file", "filters", "filter", "columns", "sort_by", "descending", "limit", "column", "op", "operator", "value"}
+
+
+def normalize_args(raw) -> dict:
+    """Small models rarely emit the exact schema. Normalise the common shapes deterministically before validation:
+    a single filter object, top-level column/op/value, {"part_number": "X"} shorthand, operator aliases, string limits."""
+    a = dict(raw or {}) if isinstance(raw, dict) else {}
+    filters = a.get("filters", a.get("filter"))
+    if isinstance(filters, dict):
+        filters = [filters] if "column" in filters else [{"column": k, "op": "=", "value": v} for k, v in filters.items()]
+    filters = list(filters or [])
+    if "column" in a and "value" in a:
+        filters.append({"column": a["column"], "op": a.get("op") or a.get("operator") or "=", "value": a["value"]})
+    for k, v in list(a.items()):
+        if k not in _RESERVED and isinstance(v, (str, int, float)):
+            filters.append({"column": k, "op": "=", "value": v})
+    clean = []
+    for f in filters:
+        if isinstance(f, dict) and "column" in f and "value" in f:
+            op = str(f.get("op") or f.get("operator") or "=").strip().lower()
+            clean.append({"column": str(f["column"]), "op": _OP_ALIASES.get(op, op), "value": f["value"]})
+    out = {"filters": clean}
+    for k in ("file", "sort_by", "descending"):
+        if a.get(k) not in (None, ""):
+            out[k] = a[k]
+    cols = a.get("columns")
+    if isinstance(cols, str):
+        cols = [c.strip() for c in cols.split(",") if c.strip()]
+    if cols:
+        out["columns"] = cols
+    if a.get("limit") not in (None, ""):
+        try:
+            out["limit"] = max(1, min(50, int(a["limit"])))
+        except (TypeError, ValueError):
+            pass
+    return out
+
+
 class CsvLookupInput(BaseModel):
     file: str | None = Field(None, description="Document name or filename; optional when the agent has one table")
     filters: list[Filter] = Field(default_factory=list, max_length=8)
@@ -131,6 +170,9 @@ class CsvLookupTool(Tool):
     ]
     requirements = {"requires_csv": True}
     timeout_s = 5.0
+
+    def normalize(self, args):
+        return normalize_args(args)
 
     async def run(self, args, ctx):
         table = _resolve_table(ctx.csv_tables, args.get("file"))

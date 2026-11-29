@@ -38,7 +38,7 @@ async def test_csv_lookup_rejects_unknown_column_and_injection():
 
 
 async def test_csv_lookup_invalid_input_and_no_tables():
-    r = await REGISTRY["csv_lookup"].execute({"limit": 500}, ToolContext(csv_tables=[TABLE]))
+    r = await REGISTRY["csv_lookup"].execute({"filters": [{"column": "code", "op": "~~", "value": 1}]}, ToolContext(csv_tables=[TABLE]))
     assert not r.ok and "invalid input" in r.error
     r = await REGISTRY["csv_lookup"].execute({}, ToolContext())
     assert not r.ok and "no CSV" in r.error
@@ -63,3 +63,15 @@ async def test_tool_timeout(monkeypatch):
     monkeypatch.setattr(type(tool), "timeout_s", 0.05)
     r = await tool.execute({"expression": "1+1"}, ToolContext())
     assert not r.ok and "timed out" in r.error
+
+
+async def test_csv_lookup_accepts_small_model_argument_shapes():
+    ctx = ToolContext(csv_tables=[TABLE])
+    for args in (
+        {"filters": {"column": "code", "op": "==", "value": "B-2"}},
+        {"column": "code", "value": "B-2"},
+        {"code": "B-2"},
+        {"filter": {"code": "B-2"}, "limit": "5"},
+    ):
+        r = await REGISTRY["csv_lookup"].execute(args, ctx)
+        assert r.ok and r.output["rows"][0]["name"] == "Nut", (args, r.error)

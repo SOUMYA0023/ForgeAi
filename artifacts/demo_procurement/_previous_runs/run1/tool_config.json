@@ -1,0 +1,41 @@
+{
+  "rejected": [
+    {
+      "name": "weather",
+      "reason": "not proposed: no requirement needs it",
+      "proposed_by": null,
+      "justification": null
+    }
+  ],
+  "selected": [
+    {
+      "name": "calculator",
+      "proposed_by": "signal_match",
+      "requirement": "calculate order totals",
+      "justification": "Requirement CAP-1 ('calculate order totals') needs it: tool 'calculator' matches 'compute totals or sums' (sim 0.82); related data found (sim 0.63)",
+      "requirement_ref": "CAP-1",
+      "signal_similarity": 0.816
+    },
+    {
+      "name": "csv_lookup",
+      "proposed_by": "signal_match",
+      "requirement": "look up parts by equipment",
+      "justification": "Requirement CAP-3 ('look up parts by equipment') needs it: tool 'csv_lookup' matches 'look up items by a category or attribute' (sim 0.74); related data found (sim 0.70)",
+      "requirement_ref": "CAP-3",
+      "signal_similarity": 0.738
+    },
+    {
+      "name": "current_datetime",
+      "proposed_by": "signal_match",
+      "requirement": "estimate expected delivery date",
+      "justification": "Requirement CAP-4 ('estimate expected delivery date') needs it: tool 'current_datetime' matches 'expected arrival or completion date from a lead time' (sim 0.81); related data found (sim 0.65)",
+      "requirement_ref": "CAP-4",
+      "signal_similarity": 0.809
+    }
+  ],
+  "generation": {
+    "fallback": false,
+    "repaired": false
+  },
+  "model_proposals": []
+}

@@ -283,10 +283,10 @@ async def calibrate(case: dict) -> dict:
         n = nums[0]
         wrong = int(n * 2 + 3) if float(n).is_integer() else round(n * 2 + 3, 2)
         n_str = str(int(n)) if float(n).is_integer() else str(n)
-        perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?![\d.])", str(wrong), quote, count=1)
+        perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), quote, count=1)
         if perturbed == quote:
             perturbed = quote + f" (Correction: the figure is {wrong}.)"
-            perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?![\d.])", str(wrong), perturbed)
+            perturbed = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), perturbed)
     else:
         perturbed = "This is not covered; the opposite applies in every case."
     padding = (
@@ -297,7 +297,7 @@ async def calibrate(case: dict) -> dict:
     stated = fact.rstrip(".") + "."
     perturbed_fact = stated
     if nums:
-        perturbed_fact = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?![\d.])", str(wrong), stated, count=1)
+        perturbed_fact = re.sub(rf"(?<![\d.]){re.escape(n_str)}(?!\.?\d)", str(wrong), stated, count=1)
     controls = [
         {"name": "correct", "answer": stated, "expect_present": True},
         {"name": "perturbed_number", "answer": perturbed_fact if nums else perturbed, "expect_present": False},

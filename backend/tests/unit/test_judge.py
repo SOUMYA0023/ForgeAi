@@ -111,3 +111,23 @@ async def test_short_answer_uses_question_context_but_numbers_must_be_in_answer(
     assert bad["status"] == "absent"
     echo = await judge.check_fact(f, "They get a response.", low_confidence=True, question=q)
     assert echo["status"] != "present"
+
+
+async def test_calibration_perturbs_a_number_followed_by_a_period(monkeypatch):
+    monkeypatch.setenv("LLM_PROVIDER", "fake")
+    from app.core.config import get_settings
+
+    get_settings.cache_clear()
+    fake.reset()
+    seen = []
+
+    def record(_n, messages):
+        ans = messages[-1]["content"].split('ANSWER:\n"""\n')[1].split('"""')[0]
+        seen.append(ans)
+        return '{"present": "no", "quote": ""}'
+
+    fake.set_responder("judge/fact_check", record)
+    case = {"case_id": "C01", "key_facts": ["Unit price of the fuel injector is 1803.96"], "supporting_quotes": [{"quote": "unit_price: 1803.96"}]}
+    await judge.calibrate(case)
+    assert "1803.96" not in seen[1]  # the perturbed control really changes the number
+    get_settings.cache_clear()

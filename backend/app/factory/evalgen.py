@@ -16,7 +16,7 @@ from sqlalchemy import select
 from app.db.models import Chunk, Document, EvalCase
 from app.db.session import session_scope
 from app.factory.context import BuildContext
-from app.factory.verify import fact_status, numbers_in, overlap_ratio, quote_in
+from app.factory.verify import codes_in, fact_status, numbers_in, overlap_ratio, quote_in
 from app.ingestion.embedder import cosine, embed
 from app.llm.prompts import truncate
 from app.llm.structured import generate_structured
@@ -150,10 +150,12 @@ async def gen_answerable(chunk: ChunkRow, scope: str) -> tuple[dict | None, dict
         # Each kept fact must answer the question, not merely come from the same passage
         vecs = await embed([draft.question] + facts)
         on_topic = []
+        qcodes = codes_in(draft.question)
         for f, v in zip(facts, vecs[1:]):
             sim = cosine(vecs[0], v)
             next(x for x in fact_log if x["fact"] == f)["question_similarity"] = round(sim, 3)
-            if sim >= FACT_QUESTION_SIM:
+            # A fact about the same identifier the question names (e.g. a part number from a table row) answers it
+            if sim >= FACT_QUESTION_SIM or (qcodes and qcodes & codes_in(f + " " + draft.supporting_quote)):
                 on_topic.append(f)
         facts = on_topic
     if not facts:

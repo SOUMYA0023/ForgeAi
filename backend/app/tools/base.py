@@ -56,10 +56,14 @@ class Tool:
     async def run(self, args: dict, ctx: ToolContext) -> Any:
         raise NotImplementedError
 
+    def normalize(self, args):
+        """Hook for tools to repair common small-model argument shapes before validation."""
+        return args or {}
+
     async def execute(self, args: dict, ctx: ToolContext) -> ToolResult:
         start = time.monotonic()
         try:
-            parsed = self.input_model.model_validate(args or {})
+            parsed = self.input_model.model_validate(self.normalize(args))
         except ValidationError as e:
             errs = "; ".join(f"{'.'.join(str(x) for x in er['loc'])}: {er['msg']}" for er in e.errors()[:5])
             return ToolResult(tool=self.name, ok=False, input=args or {}, error=f"invalid input: {errs}", ms=0)

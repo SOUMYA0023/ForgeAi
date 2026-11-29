@@ -1,0 +1,58 @@
+{
+  "build_id": "291ac77668ec456ea7c8eb958becbf19",
+  "serial": "WO-0007",
+  "status": "completed",
+  "readiness": "not_ready",
+  "final_score": 0.3913,
+  "unattended": true,
+  "models": {
+    "agent_model": "llama3.2:3b",
+    "judge_model": "qwen2.5:3b",
+    "llm_base_url": "http://localhost:11434/v1",
+    "llm_provider": "openai",
+    "judge_base_url": "http://localhost:11434/v1"
+  },
+  "budget": {},
+  "created_at": "2026-11-29T15:22:32.170879+00:00",
+  "started_at": "2026-11-29T15:22:32.201889+00:00",
+  "finished_at": "2026-11-29T15:47:22.448890+00:00",
+  "error": null,
+  "notes": [
+    "Demo run 1, unattended, local models llama3.2:3b (agent) + qwen2.5:3b (judge). An earlier attempt was stopped mid-run when the unseen-fixture runs showed the groundability guard over-excluding topics on 3B judges; the factory was fixed (code now decides coverage from verified quotes plus retrieval evidence; capabilities must be asked for in the brief) and this is the first complete run. Earlier attempts were stopped before completion while factory defects found on real runs were fixed (groundability over-exclusion, few-shot copying, CSV tool matching); all three committed runs use the same factory version."
+  ],
+  "budget_final": {
+    "calls": 188,
+    "tokens": 267945,
+    "minutes": 24.84,
+    "max_calls": 600,
+    "max_tokens": 900000,
+    "max_minutes": 180.0,
+    "exhausted_reason": null
+  },
+  "brief_sha": "cd99611f44156f9d",
+  "documents": [
+    {
+      "id": "c0085a41f3624f6a9a3611be7721376d",
+      "filename": "hellas_spares_terms.pdf",
+      "sha256": "edcf5bc87f202aeb4f023352f2e2c88ec681d474fd84a429bfc0fac3094bd095"
+    },
+    {
+      "id": "d94d3201aab7428ab7a595856b2a86d4",
+      "filename": "nordic_marine_supply_terms.pdf",
+      "sha256": "fdb16094ea638012ee079987932623784154fe94a9183d024f95d5e5eac53a7c"
+    },
+    {
+      "id": "a017e62a00fb4dcda88ab0dda26bf1af",
+      "filename": "procurement_rules.md",
+      "sha256": "b4088496aa71f64a0341b65bbe92f43e03bb1675efee4d9cd19b85c08afa893b"
+    },
+    {
+      "id": "b6596d3a9f6c4dd08d9c09e96402bf10",
+      "filename": "spare_parts_list.csv",
+      "sha256": "1139b303b736c54cc50b662b490271572935344e619013d9615be4555722bbc5"
+    }
+  ],
+  "agent_id": "aad47487f39e4a8697d4e5a12a28fc46",
+  "agent_current_version": 1,
+  "is_demo": true
+}
