@@ -109,7 +109,7 @@ class OpenAICompatibleClient:
             "seed": 7,
         }
         if "openrouter.ai" in self.base_url:
-            # Reasoning models spend hidden tokens before answering; keep effort low and leave headroom
+            # Reasoning models spend hidden tokens before answering; keep effort low and add token headroom
             payload["reasoning"] = {"effort": "low"}
             payload["max_tokens"] = max_tokens + 800
         key = (self.base_url, self.model)
